@@ -127,8 +127,8 @@ export const ExpensesPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.expenses.title}</h1>
-          <p className="text-gray-500 mt-1">{t.expenses.subtitle}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.expenses.title}</h1>
+          <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.expenses.subtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Dialog open={isBudgetOpen} onOpenChange={setIsBudgetOpen}>
@@ -289,28 +289,28 @@ export const ExpensesPage: React.FC = () => {
       </div>
 
       {/* Stats */}
-      <Card className="p-5 bg-white rounded-2xl shadow-sm">
+      <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm text-gray-600">{t.expenses.totalExpenses}</p>
+            <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.expenses.totalExpenses}</p>
             <AmountText
               amount={totalExpense}
-              className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+              className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
             />
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">
               {t.expenses.transactions(monthlyExpenses.length)}
             </p>
           </div>
-          <div className="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center">
-            <TrendingDown className="w-5 h-5 text-red-600" />
+          <div className="w-10 h-10 bg-red-50 dark:bg-red-500/10 rounded-xl flex items-center justify-center">
+            <TrendingDown className="w-5 h-5 text-red-600 dark:text-red-400" />
           </div>
         </div>
       </Card>
 
       {/* Category Budgets */}
       {Object.keys(categoryBudgets).length > 0 && (
-        <Card className="p-4 sm:p-6 bg-white rounded-2xl shadow-sm">
-          <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4">
+        <Card className="p-4 sm:p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+          <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-foreground mb-4">
             {t.expenses.budgetOverview}
           </h3>
           <div className="space-y-4">
@@ -323,10 +323,10 @@ export const ExpensesPage: React.FC = () => {
               return (
                 <div key={category}>
                   <div className="flex items-center justify-between mb-2 gap-2">
-                    <span className="text-sm font-medium text-gray-700 truncate">
+                    <span className="text-sm font-medium text-gray-700 dark:text-foreground truncate">
                       {t.expenses.categories[category] ?? category}
                     </span>
-                    <span className="text-sm text-gray-500 whitespace-nowrap">
+                    <span className="text-sm text-gray-500 dark:text-muted-foreground whitespace-nowrap">
                       Rp {formatAmount(spent)} / Rp {formatAmount(budget)}
                     </span>
                   </div>
@@ -341,7 +341,7 @@ export const ExpensesPage: React.FC = () => {
                     }`}
                   />
                   {isOverBudget && (
-                    <div className="flex items-center gap-1 mt-1 text-xs text-red-600">
+                    <div className="flex items-center gap-1 mt-1 text-xs text-red-600 dark:text-red-400">
                       <AlertCircle className="w-3 h-3" />
                       <span>{t.expenses.overBudget(formatAmount(spent - budget))}</span>
                     </div>
@@ -354,41 +354,41 @@ export const ExpensesPage: React.FC = () => {
       )}
 
       {/* Expense List */}
-      <Card className="p-6 bg-white rounded-2xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.expenses.allExpenses}</h3>
+      <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.expenses.allExpenses}</h3>
         <div className="space-y-3">
           {expenses.length === 0 ? (
-            <p className="text-center text-gray-400 py-8">{t.expenses.noRecords}</p>
+            <p className="text-center text-gray-400 dark:text-muted-foreground py-8">{t.expenses.noRecords}</p>
           ) : (
             expenses.map((expense) => (
               <div
                 key={expense.id}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 dark:bg-muted/60 rounded-xl hover:bg-gray-100 dark:hover:bg-muted transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6 text-red-600" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-50 dark:bg-red-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 dark:text-red-400" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-gray-900 truncate">
+                    <p className="font-semibold text-gray-900 dark:text-foreground truncate">
                       {t.expenses.categories[expense.category] ?? expense.category}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-500 dark:text-muted-foreground">
                       {format(parseISO(expense.date), 'MMM dd, yyyy')}
                       {expense.walletId && (() => {
                         const w = wallets.find((w) => w.id === expense.walletId);
-                        return w ? <span className="ml-2 text-xs text-indigo-500">· {w.name}</span> : null;
+                        return w ? <span className="ml-2 text-xs text-indigo-500 dark:text-indigo-400">· {w.name}</span> : null;
                       })()}
                     </p>
                     {expense.note && (
-                      <p className="text-sm text-gray-600 mt-1 truncate">{expense.note}</p>
+                      <p className="text-sm text-gray-600 dark:text-muted-foreground mt-1 truncate">{expense.note}</p>
                     )}
                     {expense.tags && expense.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-1">
                         {expense.tags.map((tag, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded-full"
+                            className="px-2 py-0.5 bg-gray-200 dark:bg-muted text-gray-700 dark:text-foreground text-xs rounded-full"
                           >
                             {tag}
                           </span>
@@ -401,14 +401,14 @@ export const ExpensesPage: React.FC = () => {
                   <AmountText
                     amount={expense.amount}
                     prefix="-"
-                    className="text-lg sm:text-xl font-bold text-red-600 whitespace-nowrap"
+                    className="text-lg sm:text-xl font-bold text-red-600 dark:text-red-400 whitespace-nowrap"
                   />
                   <button
                     onClick={() => handleDelete(expense.id)}
-                    className="p-2.5 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2.5 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors"
                     aria-label="Delete expense"
                   >
-                    <Trash2 className="w-4 h-4 text-red-500" />
+                    <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                   </button>
                 </div>
               </div>

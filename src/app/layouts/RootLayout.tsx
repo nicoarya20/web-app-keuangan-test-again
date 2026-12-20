@@ -10,7 +10,7 @@ export const RootLayout: React.FC = () => {
   const { isOpen, dismiss } = useWhatsNew();
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-background">
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       <div className="lg:pl-64">

@@ -2,10 +2,16 @@ import { RouterProvider } from 'react-router';
 import { router } from './routes.tsx';
 import { FinanceProvider } from './context/FinanceContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { BalanceVisibilityProvider } from './context/BalanceVisibilityContext'
 import { NotificationProvider } from './context/NotificationContext';
 import { useSession } from '../lib/auth';
 import { Toaster } from './components/ui/sonner';
+
+function ThemedToaster() {
+  const { theme } = useTheme();
+  return <Toaster position="top-right" theme={theme} />;
+}
 
 export default function App() {
   const { data: session, isPending } = useSession();
@@ -19,15 +25,17 @@ export default function App() {
   }
 
   return (
-    <LanguageProvider>
-      <BalanceVisibilityProvider>
-        <FinanceProvider session={session}>
-          <NotificationProvider>
-            <RouterProvider router={router} />
-            <Toaster position="top-right" />
-          </NotificationProvider>
-        </FinanceProvider>
-      </BalanceVisibilityProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <BalanceVisibilityProvider>
+          <FinanceProvider session={session}>
+            <NotificationProvider>
+              <RouterProvider router={router} />
+              <ThemedToaster />
+            </NotificationProvider>
+          </FinanceProvider>
+        </BalanceVisibilityProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

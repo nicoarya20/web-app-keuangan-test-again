@@ -93,8 +93,8 @@ export const IncomePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.income.title}</h1>
-          <p className="text-gray-500 mt-1">{t.income.subtitle}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.income.title}</h1>
+          <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.income.subtitle}</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -206,74 +206,74 @@ export const IncomePage: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.income.totalIncome}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.income.totalIncome}</p>
               <AmountText
                 amount={totalIncome}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.income.allTime}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.income.allTime}</p>
             </div>
-            <div className="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-green-600" />
+            <div className="w-10 h-10 bg-green-50 dark:bg-green-500/10 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </Card>
 
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.income.monthlyRecurring}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.income.monthlyRecurring}</p>
               <AmountText
                 amount={monthlyRecurring}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.income.expectedMonthly}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.income.expectedMonthly}</p>
             </div>
-            <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-              <CalendarIcon className="w-5 h-5 text-indigo-600" />
+            <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center">
+              <CalendarIcon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             </div>
           </div>
         </Card>
       </div>
 
       {/* Income List */}
-      <Card className="p-6 bg-white rounded-2xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.income.allIncome}</h3>
+      <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.income.allIncome}</h3>
         <div className="space-y-3">
           {incomes.length === 0 ? (
-            <p className="text-center text-gray-400 py-8">{t.income.noRecords}</p>
+            <p className="text-center text-gray-400 dark:text-muted-foreground py-8">{t.income.noRecords}</p>
           ) : (
             incomes.map((income) => (
               <div
                 key={income.id}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 dark:bg-muted/60 rounded-xl hover:bg-gray-100 dark:hover:bg-muted transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 dark:bg-green-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="font-semibold text-gray-900 truncate">
+                      <p className="font-semibold text-gray-900 dark:text-foreground truncate">
                         {t.income.categories[income.category] ?? income.category}
                       </p>
                       {income.recurring && (
-                        <span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 text-xs rounded-full">
                           {t.income.recurringBadge}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-500 dark:text-muted-foreground">
                       {format(parseISO(income.date), 'MMM dd, yyyy')}
                     </p>
                     {income.walletId && walletMap[income.walletId] && (
-                      <p className="text-xs text-green-600 mt-0.5">{walletMap[income.walletId]}</p>
+                      <p className="text-xs text-green-600 dark:text-green-400 mt-0.5">{walletMap[income.walletId]}</p>
                     )}
                     {income.note && (
-                      <p className="text-sm text-gray-600 mt-1 truncate">{income.note}</p>
+                      <p className="text-sm text-gray-600 dark:text-muted-foreground mt-1 truncate">{income.note}</p>
                     )}
                   </div>
                 </div>
@@ -281,14 +281,14 @@ export const IncomePage: React.FC = () => {
                   <AmountText
                     amount={income.amount}
                     prefix="+"
-                    className="text-lg sm:text-xl font-bold text-green-600 whitespace-nowrap"
+                    className="text-lg sm:text-xl font-bold text-green-600 dark:text-green-400 whitespace-nowrap"
                   />
                   <button
                     onClick={() => handleDelete(income.id)}
-                    className="p-2.5 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2.5 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors"
                     aria-label="Delete income"
                   >
-                    <Trash2 className="w-4 h-4 text-red-500" />
+                    <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                   </button>
                 </div>
               </div>
