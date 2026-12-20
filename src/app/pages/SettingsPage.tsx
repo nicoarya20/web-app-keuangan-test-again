@@ -38,7 +38,7 @@ export const SettingsPage: React.FC = () => {
     try {
       await api.user.updateTelegram(session.user.id, chatId.trim())
       setIsConnected(true)
-      showFeedback('success', 'Chat ID berhasil disimpan. Rekap akan dikirim tiap tanggal 1.')
+      showFeedback('success', 'Chat ID berhasil disimpan. Rekap mingguan akan dikirim tiap hari Jumat pukul 17.00 WIB.')
     } catch {
       showFeedback('error', 'Gagal menyimpan. Pastikan Chat ID benar.')
     } finally {
@@ -88,9 +88,9 @@ export const SettingsPage: React.FC = () => {
             <Send className="w-5 h-5 text-sky-600" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-gray-900">Rekap Bulanan Telegram</h2>
+            <h2 className="text-base font-semibold text-gray-900">Rekap Mingguan Telegram</h2>
             <p className="text-sm text-gray-500">
-              Terima ringkasan pengeluaran otomatis setiap tanggal 1.
+              Terima ringkasan keuangan 7 hari terakhir otomatis setiap hari Jumat pukul 17.00 WIB.
             </p>
           </div>
           {!loading && (

@@ -7,8 +7,8 @@
   ],
   "crons": [
     {
-      "path": "/api/cron/monthly-recap",
-      "schedule": "0 8 1 * *"
+      "path": "/api/cron/weekly-recap",
+      "schedule": "0 10 * * 5"
     }
   ]
 }

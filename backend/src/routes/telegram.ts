@@ -36,7 +36,7 @@ router.post('/test', async (c) => {
   if (!chatId) return c.json({ error: 'Telegram belum terhubung' }, 400)
 
   await sendMessage(Number(chatId),
-    `✅ <b>Test berhasil!</b>\n\nBot Telegram kamu sudah terhubung ke FinanceApp.\nRekap bulanan akan dikirim otomatis setiap tanggal 1.`
+    `✅ <b>Test berhasil!</b>\n\nBot Telegram kamu sudah terhubung ke FinanceApp.\nRekap mingguan akan dikirim otomatis setiap hari Jumat pukul 17.00 WIB.`
   )
   return c.json({ ok: true })
 })
@@ -51,7 +51,7 @@ router.post('/webhook', async (c) => {
   const text: string = message.text?.trim() ?? ''
 
   if (text === '/start' || text.startsWith('/start ')) {
-    await sendMessage(chatId, `👋 Halo!\n\nChat ID kamu adalah:\n\n<code>${chatId}</code>\n\nCopy angka di atas, lalu paste ke halaman <b>Settings</b> di FinanceApp untuk mengaktifkan rekap bulanan Telegram.`)
+    await sendMessage(chatId, `👋 Halo!\n\nChat ID kamu adalah:\n\n<code>${chatId}</code>\n\nCopy angka di atas, lalu paste ke halaman <b>Settings</b> di FinanceApp untuk mengaktifkan rekap mingguan Telegram.`)
   }
 
   return c.json({ ok: true })
