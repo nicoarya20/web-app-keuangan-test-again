@@ -6,17 +6,20 @@ const router = new Hono()
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN!
 const CRON_SECRET = process.env.CRON_SECRET
 
-// GET /api/cron/monthly-recap — dipanggil Vercel Cron tiap tanggal 1 jam 08.00 UTC
-router.get('/monthly-recap', async (c) => {
+// GET /api/cron/weekly-recap — dipanggil Vercel Cron tiap Jumat jam 10.00 UTC (17.00 WIB)
+router.get('/weekly-recap', async (c) => {
   const isVercelCron = c.req.header('x-vercel-cron') === '1'
   const hasSecret = CRON_SECRET && c.req.header('x-cron-secret') === CRON_SECRET
   if (!isVercelCron && !hasSecret) return c.json({ error: 'Unauthorized' }, 401)
 
-  const now = new Date()
-  const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
-  const monthStart = new Date(prevMonth.getFullYear(), prevMonth.getMonth(), 1).toISOString()
-  const monthEnd = new Date(prevMonth.getFullYear(), prevMonth.getMonth() + 1, 0, 23, 59, 59).toISOString()
-  const monthLabel = prevMonth.toLocaleString('id-ID', { month: 'long', year: 'numeric' })
+  // Rolling window: 7 hari terakhir dari waktu cron jalan
+  const weekEnd = new Date()
+  const weekStart = new Date(weekEnd.getTime() - 7 * 24 * 60 * 60 * 1000)
+  const weekStartISO = weekStart.toISOString()
+  const weekEndISO = weekEnd.toISOString()
+  const fmt = (d: Date, withYear = false) =>
+    d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', ...(withYear ? { year: 'numeric' as const } : {}) })
+  const periodLabel = `${fmt(weekStart)} – ${fmt(weekEnd, true)}`
 
   const { rows: users } = await db.query<{ id: string; name: string | null; telegramChatId: string }>(
     `SELECT id, name, "telegramChatId" FROM users WHERE "telegramChatId" IS NOT NULL`
@@ -33,14 +36,14 @@ router.get('/monthly-recap', async (c) => {
          WHERE "userId" = $1 AND date >= $2 AND date <= $3
          GROUP BY category
          ORDER BY total DESC`,
-        [user.id, monthStart, monthEnd]
+        [user.id, weekStartISO, weekEndISO]
       )
 
       const { rows: incomeRows } = await db.query<{ total: number }>(
         `SELECT COALESCE(SUM(amount), 0) as total
          FROM incomes
          WHERE "userId" = $1 AND date >= $2 AND date <= $3`,
-        [user.id, monthStart, monthEnd]
+        [user.id, weekStartISO, weekEndISO]
       )
 
       const totalExpense = expenseRows.reduce((sum, r) => sum + Number(r.total), 0)
@@ -50,7 +53,7 @@ router.get('/monthly-recap', async (c) => {
 
       const rp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`
 
-      let msg = `📊 <b>Rekap Keuangan ${monthLabel}</b>\n\n`
+      let msg = `📊 <b>Rekap Keuangan ${periodLabel}</b>\n\n`
       msg += `💰 Pemasukan: <b>${rp(totalIncome)}</b>\n`
       msg += `💸 Pengeluaran: <b>${rp(totalExpense)}</b>\n`
       msg += `${sisa >= 0 ? '✅' : '⚠️'} Sisa: <b>${rp(sisa)}</b>`
@@ -73,7 +76,7 @@ router.get('/monthly-recap', async (c) => {
     }
   }
 
-  return c.json({ ok: true, sent, errors, month: monthLabel })
+  return c.json({ ok: true, sent, errors, period: periodLabel })
 })
 
 async function sendTelegram(chatId: string, text: string) {

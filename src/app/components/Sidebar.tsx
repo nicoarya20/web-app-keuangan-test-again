@@ -51,23 +51,23 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed top-0 left-0 h-screen w-64 bg-white border-r border-gray-200 z-50 transition-transform duration-300',
+          'fixed top-0 left-0 h-screen w-64 bg-white dark:bg-card border-r border-gray-200 dark:border-border z-50 transition-transform duration-300',
           'lg:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-gray-200">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-gray-200 dark:border-border">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center">
                 <PiggyBank className="w-5 h-5 text-white" />
               </div>
-              <span className="text-lg font-bold text-gray-900">FinanceApp</span>
+              <span className="text-lg font-bold text-gray-900 dark:text-foreground">FinanceApp</span>
             </div>
             <button
               onClick={onClose}
-              className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-muted rounded-lg transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -88,8 +88,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
                       className={cn(
                         'flex items-center gap-3 px-3 py-3 sm:py-2.5 rounded-xl transition-all duration-200',
                         isActive
-                          ? 'bg-indigo-50 text-indigo-600 font-medium'
-                          : 'text-gray-700 hover:bg-gray-50'
+                          ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium'
+                          : 'text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-muted/60'
                       )}
                     >
                       <Icon className="w-5 h-5" />
@@ -102,14 +102,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
           </nav>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-gray-200">
+          <div className="px-6 py-4 border-t border-gray-200 dark:border-border">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
-                <User className="w-5 h-5 text-indigo-600" />
+              <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-500/15 rounded-xl flex items-center justify-center">
+                <User className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-gray-900 truncate">{userName}</p>
-                <p className="text-xs text-gray-500 truncate">{userEmail}</p>
+                <p className="text-sm font-medium text-gray-900 dark:text-foreground truncate">{userName}</p>
+                <p className="text-xs text-gray-500 dark:text-muted-foreground truncate">{userEmail}</p>
               </div>
             </div>
           </div>

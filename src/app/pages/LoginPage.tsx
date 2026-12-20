@@ -50,10 +50,10 @@ export default function LoginPage() {
           <button
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="w-full py-3 px-4 bg-white hover:bg-gray-50 disabled:bg-white/70 text-gray-800 font-medium rounded-lg transition-colors flex items-center justify-center gap-3 shadow-sm"
+            className="w-full py-3 px-4 bg-white dark:bg-card hover:bg-gray-50 dark:hover:bg-muted/60 disabled:bg-white/70 text-gray-800 dark:text-foreground font-medium rounded-lg transition-colors flex items-center justify-center gap-3 shadow-sm"
           >
             {loading ? (
-              <Loader2 className="w-5 h-5 animate-spin text-gray-600" />
+              <Loader2 className="w-5 h-5 animate-spin text-gray-600 dark:text-muted-foreground" />
             ) : (
               /* Google logo SVG */
               <svg className="w-5 h-5" viewBox="0 0 24 24">

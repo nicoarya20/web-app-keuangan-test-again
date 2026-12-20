@@ -114,6 +114,30 @@ For non-trivial features, follow the `MIND/` workflow:
 
 ## Git Conventions
 
+### Auto-Branch Rule (MANDATORY — applies to every code change)
+
+- **Before ANY change** to code, config, or docs (edit, add, delete, rename,
+  refactor, add/remove feature, bugfix — no matter how small), automatically
+  create a **new branch** for that task first. The user does **not** need to
+  ask for a branch; never wait for a reminder and never do the work without
+  branching first.
+- **Never** edit directly on `main`/`master`, and never reuse a branch created
+  for a previous task. If the current branch was already created for _this_
+  task in the same session, continue on it; a new topic/task gets a new branch.
 - **Branch format:** `tasks/[task-name]/[description]/[date-time]`
+  - `[task-name]`: short kebab-case name of the area/feature being worked on
+    (e.g. `telegram-weekly-recap`, `wallet-page`, `project-workflow`)
+  - `[description]`: short kebab-case summary of what will be done
+    (e.g. `change-monthly-to-weekly-friday-1700-wib`)
+  - `[date-time]`: `YYYYMMDD-HHMMSS` at creation time
+    (e.g. `tasks/telegram-weekly-recap/change-to-weekly-friday/20261220-171923`)
+- Derivation is automatic: read the task itself and name the branch after it —
+  do not ask the user to name the branch unless the task is genuinely ambiguous.
+- Announce the new branch name to the user when starting the task.
+- Branch creation is automatic and needs no confirmation. **Commit, push,
+  PR, and merge still only happen when the user explicitly asks** — creating
+  the branch does not imply committing or pushing.
+- Exceptions (no branch needed): read-only analysis, questions, and commands
+  that do not modify any file.
 - Run `npm run build` (and `cd backend && npm run build`) to verify no TypeScript errors before committing
 - Commit after a successful build

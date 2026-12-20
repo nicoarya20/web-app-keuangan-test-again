@@ -135,8 +135,8 @@ export const SavingsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.savings.title}</h1>
-          <p className="text-gray-500 mt-1">{t.savings.subtitle}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.savings.title}</h1>
+          <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.savings.subtitle}</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -280,58 +280,58 @@ export const SavingsPage: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.savings.totalAmount}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.savings.totalAmount}</p>
               <AmountText
                 amount={totalAmount}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.savings.allSavingsSubtitle}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.savings.allSavingsSubtitle}</p>
             </div>
-            <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
-              <PiggyBank className="w-5 h-5 text-purple-600" />
+            <div className="w-10 h-10 bg-purple-50 dark:bg-purple-500/10 rounded-xl flex items-center justify-center">
+              <PiggyBank className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
         </Card>
 
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.savings.savings}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.savings.savings}</p>
               <AmountText
                 amount={totalSavings}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.savings.safeDeposits}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.savings.safeDeposits}</p>
             </div>
-            <div className="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center">
-              <PiggyBank className="w-5 h-5 text-green-600" />
+            <div className="w-10 h-10 bg-green-50 dark:bg-green-500/10 rounded-xl flex items-center justify-center">
+              <PiggyBank className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </Card>
 
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.savings.investments}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.savings.investments}</p>
               <AmountText
                 amount={totalInvestments}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.savings.growthAssets}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.savings.growthAssets}</p>
             </div>
-            <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-indigo-600" />
+            <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             </div>
           </div>
         </Card>
       </div>
 
       {/* Growth Chart */}
-      <Card className="p-6 bg-white rounded-2xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.savings.growthVisualization}</h3>
+      <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.savings.growthVisualization}</h3>
         {growthData.length > 0 ? (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={growthData}>
@@ -342,7 +342,7 @@ export const SavingsPage: React.FC = () => {
             </LineChart>
           </ResponsiveContainer>
         ) : (
-          <div className="h-64 flex items-center justify-center text-gray-400">
+          <div className="h-64 flex items-center justify-center text-gray-400 dark:text-muted-foreground">
             {t.savings.noSavingsData}
           </div>
         )}
@@ -350,12 +350,12 @@ export const SavingsPage: React.FC = () => {
 
       {/* Goals Breakdown */}
       {Object.keys(goalBreakdown).length > 0 && (
-        <Card className="p-6 bg-white rounded-2xl shadow-sm">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.savings.goalsBreakdown}</h3>
+        <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.savings.goalsBreakdown}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {Object.entries(goalBreakdown).map(([goal, amount]) => (
-              <div key={goal} className="p-3 sm:p-4 bg-purple-50 rounded-xl border border-purple-100">
-                <p className="text-xs sm:text-sm text-purple-700 font-medium truncate">{goal}</p>
+              <div key={goal} className="p-3 sm:p-4 bg-purple-50 dark:bg-purple-500/10 rounded-xl border border-purple-100">
+                <p className="text-xs sm:text-sm text-purple-700 dark:text-purple-400 font-medium truncate">{goal}</p>
                 <AmountText
                   amount={amount}
                   className="text-lg sm:text-xl font-bold text-purple-900 mt-1 break-words block"
@@ -367,43 +367,43 @@ export const SavingsPage: React.FC = () => {
       )}
 
       {/* Savings List */}
-      <Card className="p-6 bg-white rounded-2xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.savings.allSavingsInvestments}</h3>
+      <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.savings.allSavingsInvestments}</h3>
         <div className="space-y-3">
           {savings.length === 0 ? (
-            <p className="text-center text-gray-400 py-8">{t.savings.noRecords}</p>
+            <p className="text-center text-gray-400 dark:text-muted-foreground py-8">{t.savings.noRecords}</p>
           ) : (
             savings.map((saving) => (
               <div
                 key={saving.id}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-gray-50 dark:bg-muted/60 rounded-xl hover:bg-gray-100 dark:hover:bg-muted transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
                     className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                      saving.type === 'saving' ? 'bg-green-50' : 'bg-indigo-50'
+                      saving.type === 'saving' ? 'bg-green-50 dark:bg-green-500/10' : 'bg-indigo-50 dark:bg-indigo-500/10'
                     }`}
                   >
                     {saving.type === 'saving' ? (
-                      <PiggyBank className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                      <PiggyBank className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400" />
                     ) : (
-                      <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" />
+                      <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600 dark:text-indigo-400" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="font-semibold text-gray-900 truncate">{saving.goalName}</p>
+                      <p className="font-semibold text-gray-900 dark:text-foreground truncate">{saving.goalName}</p>
                       <span
                         className={`px-2 py-0.5 text-xs rounded-full ${
                           saving.type === 'saving'
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-indigo-100 text-indigo-700'
+                            ? 'bg-green-100 dark:bg-green-500/15 text-green-700 dark:text-green-400'
+                            : 'bg-indigo-100 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400'
                         }`}
                       >
                         {getSavingTypeLabel(saving.type)}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-500 dark:text-muted-foreground">
                       {format(parseISO(saving.date), 'MMM dd, yyyy')}
                     </p>
                   </div>
@@ -412,7 +412,7 @@ export const SavingsPage: React.FC = () => {
                   <AmountText
                     amount={saving.amount}
                     prefix="+"
-                    className="text-lg sm:text-xl font-bold text-purple-600 whitespace-nowrap"
+                    className="text-lg sm:text-xl font-bold text-purple-600 dark:text-purple-400 whitespace-nowrap"
                   />
                   <button
                     onClick={() => setEditTarget({
@@ -422,17 +422,17 @@ export const SavingsPage: React.FC = () => {
                       date: saving.date,
                       type: saving.type,
                     })}
-                    className="p-2.5 hover:bg-purple-50 rounded-lg transition-colors"
+                    className="p-2.5 hover:bg-purple-50 dark:hover:bg-purple-500/10 rounded-lg transition-colors"
                     aria-label="Edit saving"
                   >
-                    <Pencil className="w-4 h-4 text-purple-500" />
+                    <Pencil className="w-4 h-4 text-purple-500 dark:text-purple-400" />
                   </button>
                   <button
                     onClick={() => handleDelete(saving.id)}
-                    className="p-2.5 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2.5 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors"
                     aria-label="Delete saving"
                   >
-                    <Trash2 className="w-4 h-4 text-red-500" />
+                    <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                   </button>
                 </div>
               </div>

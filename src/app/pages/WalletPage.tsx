@@ -18,9 +18,9 @@ import { useIdempotencyKey } from '../../lib/useIdempotencyKey';
 const WALLET_TYPES = ['cash', 'ewallet', 'bank'] as const;
 const WALLET_ICONS: Record<string, string> = { cash: '💰', ewallet: '📱', bank: '🏦' };
 const WALLET_COLORS: Record<string, string> = {
-  cash: 'bg-amber-50 border-amber-200',
-  ewallet: 'bg-blue-50 border-blue-200',
-  bank: 'bg-emerald-50 border-emerald-200',
+  cash: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30',
+  ewallet: 'bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/30',
+  bank: 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30',
 };
 
 export const WalletPage: React.FC = () => {
@@ -220,8 +220,8 @@ export const WalletPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.wallet.title}</h1>
-            <p className="text-gray-500 mt-1">{t.wallet.subtitle}</p>
+            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.wallet.title}</h1>
+            <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.wallet.subtitle}</p>
           </div>
           <Dialog open={isWalletOpen} onOpenChange={setIsWalletOpen}>
             <DialogTrigger asChild>
@@ -310,12 +310,12 @@ export const WalletPage: React.FC = () => {
 
         {/* Wallet Cards */}
         <div>
-          <h2 className="text-base sm:text-lg font-semibold text-gray-900 mb-3">
+          <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-foreground mb-3">
             {t.wallet.yourWallets}
           </h2>
           {wallets.length === 0 ? (
-            <Card className="p-8 bg-white rounded-2xl shadow-sm">
-              <p className="text-center text-gray-400">{t.wallet.noWallets}</p>
+            <Card className="p-8 bg-white dark:bg-card rounded-2xl shadow-sm">
+              <p className="text-center text-gray-400 dark:text-muted-foreground">{t.wallet.noWallets}</p>
             </Card>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -342,9 +342,9 @@ export const WalletPage: React.FC = () => {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="text-xl">{icon}</span>
-                              <h3 className="font-semibold text-gray-900 truncate">{wallet.name}</h3>
+                              <h3 className="font-semibold text-gray-900 dark:text-foreground truncate">{wallet.name}</h3>
                             </div>
-                            <span className="inline-block px-2 py-0.5 text-xs rounded-full mt-1 bg-white/80 text-gray-600 border border-gray-200">
+                            <span className="inline-block px-2 py-0.5 text-xs rounded-full mt-1 bg-white/80 text-gray-600 dark:text-muted-foreground border border-gray-200 dark:border-border">
                               {typeLabel}
                             </span>
                           </div>
@@ -353,21 +353,21 @@ export const WalletPage: React.FC = () => {
                             className="p-2 hover:bg-white/80 rounded-lg transition-colors flex-shrink-0"
                             aria-label="Delete wallet"
                           >
-                            <Trash2 className="w-4 h-4 text-red-500" />
+                            <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                           </button>
                         </div>
 
                         {/* Balance */}
                         <div>
-                          <p className="text-xs text-gray-600">{t.wallet.currentBalance}</p>
+                          <p className="text-xs text-gray-600 dark:text-muted-foreground">{t.wallet.currentBalance}</p>
                           <AmountText
                             amount={wallet.currentBalance}
                             className={`text-xl sm:text-2xl font-bold mt-1 break-words block ${
-                              wallet.currentBalance < 0 ? 'text-red-600' : 'text-gray-900'
+                              wallet.currentBalance < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-foreground'
                             }`}
                           />
                           {wallet.currentBalance < 0 && (
-                            <span className="inline-block mt-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-700 border border-red-200">
+                            <span className="inline-block mt-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30">
                               {t.wallet.debtRunning}
                             </span>
                           )}
@@ -375,11 +375,11 @@ export const WalletPage: React.FC = () => {
 
                         {/* Summary */}
                         <div className="flex items-center gap-4 text-xs">
-                          <div className="flex items-center gap-1 text-green-600">
+                          <div className="flex items-center gap-1 text-green-600 dark:text-green-400">
                             <TrendingUp className="w-3 h-3" />
                             <AmountText amount={totalIn} prefix="+" />
                           </div>
-                          <div className="flex items-center gap-1 text-red-600">
+                          <div className="flex items-center gap-1 text-red-600 dark:text-red-400">
                             <TrendingDown className="w-3 h-3" />
                             <AmountText amount={totalOut} prefix="-" />
                           </div>
@@ -416,7 +416,7 @@ export const WalletPage: React.FC = () => {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="rounded-xl text-xs px-2 border-indigo-200 text-indigo-600 hover:bg-indigo-50"
+                            className="rounded-xl text-xs px-2 border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10"
                             onClick={() => {
                               setTransferForm({
                                 fromWalletId: wallet.id,
@@ -438,7 +438,7 @@ export const WalletPage: React.FC = () => {
                         {wallet.transactions.length > 0 && (
                           <button
                             onClick={() => toggleExpand(wallet.id)}
-                            className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700 transition-colors w-full justify-center"
+                            className="flex items-center gap-1 text-xs text-gray-500 dark:text-muted-foreground hover:text-gray-700 dark:hover:text-foreground transition-colors w-full justify-center"
                           >
                             {isExpanded ? (
                               <ChevronUp className="w-3 h-3" />
@@ -455,14 +455,14 @@ export const WalletPage: React.FC = () => {
 
                     {/* Transaction History */}
                     {isExpanded && wallet.transactions.length > 0 && (
-                      <Card className="p-3 bg-white rounded-2xl shadow-sm">
+                      <Card className="p-3 bg-white dark:bg-card rounded-2xl shadow-sm">
                         <div className="space-y-2">
                           {wallet.transactions.map((tx) => {
                             const isTransfer = tx.type === 'transfer_out' || tx.type === 'transfer_in';
                             const isPositive = tx.type === 'topup' || tx.type === 'transfer_in';
-                            const iconBg = isTransfer ? 'bg-indigo-100' : isPositive ? 'bg-green-100' : 'bg-red-100';
-                            const iconColor = isTransfer ? 'text-indigo-600' : isPositive ? 'text-green-600' : 'text-red-600';
-                            const amountColor = isPositive ? 'text-green-600' : 'text-red-600';
+                            const iconBg = isTransfer ? 'bg-indigo-100 dark:bg-indigo-500/15' : isPositive ? 'bg-green-100 dark:bg-green-500/15' : 'bg-red-100 dark:bg-red-500/15';
+                            const iconColor = isTransfer ? 'text-indigo-600 dark:text-indigo-400' : isPositive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
+                            const amountColor = isPositive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
                             const label = tx.type === 'transfer_out'
                               ? t.wallet.transferOut
                               : tx.type === 'transfer_in'
@@ -474,7 +474,7 @@ export const WalletPage: React.FC = () => {
                             return (
                               <div
                                 key={tx.id}
-                                className="flex items-center justify-between gap-2 p-2.5 bg-gray-50 rounded-xl"
+                                className="flex items-center justify-between gap-2 p-2.5 bg-gray-50 dark:bg-muted/60 rounded-xl"
                               >
                                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg}`}>
@@ -492,9 +492,9 @@ export const WalletPage: React.FC = () => {
                                       prefix={isPositive ? '+' : '-'}
                                       className={`text-xs font-semibold ${amountColor}`}
                                     />
-                                    {label && <p className="text-xs text-indigo-500">{label}</p>}
-                                    {tx.note && <p className="text-xs text-gray-500 truncate">{tx.note}</p>}
-                                    <p className="text-xs text-gray-400">
+                                    {label && <p className="text-xs text-indigo-500 dark:text-indigo-400">{label}</p>}
+                                    {tx.note && <p className="text-xs text-gray-500 dark:text-muted-foreground truncate">{tx.note}</p>}
+                                    <p className="text-xs text-gray-400 dark:text-muted-foreground">
                                       {format(parseISO(tx.date), 'MMM dd, yyyy')}
                                     </p>
                                   </div>
@@ -502,7 +502,7 @@ export const WalletPage: React.FC = () => {
                                 {!isTransfer && (
                                   <button
                                     onClick={() => handleDeleteTx(wallet.id, tx.id)}
-                                    className="p-1.5 hover:bg-red-100 rounded-md transition-colors flex-shrink-0"
+                                    className="p-1.5 hover:bg-red-100 dark:hover:bg-red-500/15 rounded-md transition-colors flex-shrink-0"
                                     aria-label="Delete transaction"
                                   >
                                     <Trash2 className="w-3 h-3 text-red-400" />
@@ -615,7 +615,7 @@ export const WalletPage: React.FC = () => {
             <DialogHeader>
               <DialogTitle>{t.wallet.topUpBalance}</DialogTitle>
               {topUpTarget && (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-muted-foreground">
                   {WALLET_ICONS[topUpTarget.walletType]} {topUpTarget.name}
                 </p>
               )}
@@ -689,7 +689,7 @@ export const WalletPage: React.FC = () => {
             <DialogHeader>
               <DialogTitle>{t.wallet.recordExpense}</DialogTitle>
               {selectedWallet && (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-muted-foreground">
                   {WALLET_ICONS[selectedWallet.walletType]} {selectedWallet.name}
                 </p>
               )}

@@ -259,28 +259,28 @@ var init_logger = __esm({
       error: TTY_COLORS.fg.red,
       debug: TTY_COLORS.fg.magenta
     };
-    formatMessage = (level, message2, colorsEnabled) => {
+    formatMessage = (level, message3, colorsEnabled) => {
       const timestamp = (/* @__PURE__ */ new Date()).toISOString();
-      if (colorsEnabled) return `${TTY_COLORS.dim}${timestamp}${TTY_COLORS.reset} ${levelColors[level]}${level.toUpperCase()}${TTY_COLORS.reset} ${TTY_COLORS.bright}[Better Auth]:${TTY_COLORS.reset} ${message2}`;
-      return `${timestamp} ${level.toUpperCase()} [Better Auth]: ${message2}`;
+      if (colorsEnabled) return `${TTY_COLORS.dim}${timestamp}${TTY_COLORS.reset} ${levelColors[level]}${level.toUpperCase()}${TTY_COLORS.reset} ${TTY_COLORS.bright}[Better Auth]:${TTY_COLORS.reset} ${message3}`;
+      return `${timestamp} ${level.toUpperCase()} [Better Auth]: ${message3}`;
     };
     createLogger = (options) => {
       const enabled = options?.disabled !== true;
       const logLevel = options?.level ?? "warn";
       const colorsEnabled = options?.disableColors !== void 0 ? !options.disableColors : getColorDepth() !== 1;
-      const LogFunc = (level, message2, args = []) => {
+      const LogFunc = (level, message3, args = []) => {
         if (!enabled || !shouldPublishLog(logLevel, level)) return;
-        const formattedMessage = formatMessage(level, message2, colorsEnabled);
+        const formattedMessage = formatMessage(level, message3, colorsEnabled);
         if (!options || typeof options.log !== "function") {
           if (level === "error") console.error(formattedMessage, ...args);
           else if (level === "warn") console.warn(formattedMessage, ...args);
           else console.log(formattedMessage, ...args);
           return;
         }
-        options.log(level === "success" ? "info" : level, message2, ...args);
+        options.log(level === "success" ? "info" : level, message3, ...args);
       };
       return {
-        ...Object.fromEntries(levels.map((level) => [level, (...[message2, ...args]) => LogFunc(level, message2, args)])),
+        ...Object.fromEntries(levels.map((level) => [level, (...[message3, ...args]) => LogFunc(level, message3, args)])),
         get level() {
           return logLevel;
         }
@@ -478,19 +478,19 @@ var init_error = __esm({
       }
     };
     ValidationError = class extends InternalAPIError {
-      constructor(message2, issues) {
+      constructor(message3, issues) {
         super(400, {
-          message: message2,
+          message: message3,
           code: "VALIDATION_ERROR"
         });
-        this.message = message2;
+        this.message = message3;
         this.issues = issues;
         this.issues = issues;
       }
     };
     BetterCallError = class extends Error {
-      constructor(message2) {
-        super(message2);
+      constructor(message3) {
+        super(message3);
         this.name = "BetterCallError";
       }
     };
@@ -506,10 +506,10 @@ var init_error2 = __esm({
     init_codes();
     init_error();
     BetterAuthError = class extends Error {
-      constructor(message2, options) {
-        super(message2, options);
+      constructor(message3, options) {
+        super(message3, options);
         this.name = "BetterAuthError";
-        this.message = message2;
+        this.message = message3;
         this.stack = "";
       }
     };
@@ -2510,8 +2510,8 @@ var init_dist = __esm({
           };
           function convertWhereClause(where, model, join, select) {
             const baseRecords = (() => {
-              const table = activeDb[model];
-              if (!table) {
+              const table2 = activeDb[model];
+              if (!table2) {
                 logger2.error(`[MemoryAdapter] Model ${model} not found in the DB`, Object.keys(activeDb));
                 throw new Error(`Model ${model} not found`);
               }
@@ -2552,7 +2552,7 @@ var init_dist = __esm({
                     return record2[field] === value;
                 }
               };
-              let records = table.filter((record2) => {
+              let records = table2.filter((record2) => {
                 if (!where.length || where.length === 0) return true;
                 let result = evalClause(record2, where[0]);
                 for (const clause of where) {
@@ -2639,10 +2639,10 @@ var init_dist = __esm({
                 if (limit !== void 0) paginatedRecords = paginatedRecords.slice(0, limit);
                 return paginatedRecords;
               }
-              let table = applySortToRecords(res, sortBy, model);
-              if (offset !== void 0) table = table.slice(offset);
-              if (limit !== void 0) table = table.slice(0, limit);
-              return table || [];
+              let table2 = applySortToRecords(res, sortBy, model);
+              if (offset !== void 0) table2 = table2.slice(offset);
+              if (limit !== void 0) table2 = table2.slice(0, limit);
+              return table2 || [];
             },
             count: async ({ model, where }) => {
               if (where) return convertWhereClause(where, model).length;
@@ -2658,15 +2658,15 @@ var init_dist = __esm({
             },
             delete: async ({ model, where }) => {
               if (where.length === 0) return;
-              const table = activeDb[model];
+              const table2 = activeDb[model];
               const res = convertWhereClause(where, model);
-              activeDb[model] = table.filter((record2) => !res.includes(record2));
+              activeDb[model] = table2.filter((record2) => !res.includes(record2));
             },
             deleteMany: async ({ model, where }) => {
-              const table = activeDb[model];
+              const table2 = activeDb[model];
               const res = convertWhereClause(where, model);
               let count = 0;
-              activeDb[model] = table.filter((record2) => {
+              activeDb[model] = table2.filter((record2) => {
                 if (res.includes(record2)) {
                   count++;
                   return false;
@@ -2676,10 +2676,10 @@ var init_dist = __esm({
               return count;
             },
             consumeOne: async ({ model, where }) => {
-              const table = activeDb[model];
+              const table2 = activeDb[model];
               const target = convertWhereClause(where, model)[0];
               if (!target) return null;
-              activeDb[model] = table.filter((record2) => record2 !== target);
+              activeDb[model] = table2.filter((record2) => record2 !== target);
               return target;
             },
             incrementOne: async ({ model, where, increment, set }) => {
@@ -2736,7 +2736,7 @@ function isBuffer(obj) {
 function isFunction2(obj) {
   return typeof obj === "function";
 }
-function isObject3(obj) {
+function isObject4(obj) {
   return typeof obj === "object" && obj !== null;
 }
 function freeze(obj) {
@@ -2772,10 +2772,10 @@ var init_alter_table_node = __esm({
       is(node) {
         return node.kind === "AlterTableNode";
       },
-      create(table) {
+      create(table2) {
         return freeze({
           kind: "AlterTableNode",
-          table
+          table: table2
         });
       },
       cloneWithTableProps(node, props) {
@@ -2882,10 +2882,10 @@ var init_create_table_node = __esm({
       is(node) {
         return node.kind === "CreateTableNode";
       },
-      create(table) {
+      create(table2) {
         return freeze({
           kind: "CreateTableNode",
-          table,
+          table: table2,
           columns: freeze([])
         });
       },
@@ -3019,10 +3019,10 @@ var init_drop_table_node = __esm({
       is(node) {
         return node.kind === "DropTableNode";
       },
-      create(table, params) {
+      create(table2, params) {
         return freeze({
           kind: "DropTableNode",
-          table,
+          table: table2,
           ...params
         });
       },
@@ -3066,16 +3066,16 @@ var init_table_node = __esm({
       is(node) {
         return node.kind === "TableNode";
       },
-      create(table) {
+      create(table2) {
         return freeze({
           kind: "TableNode",
-          table: SchemableIdentifierNode.create(table)
+          table: SchemableIdentifierNode.create(table2)
         });
       },
-      createWithSchema(schema2, table) {
+      createWithSchema(schema2, table2) {
         return freeze({
           kind: "TableNode",
-          table: SchemableIdentifierNode.createWithSchema(schema2, table)
+          table: SchemableIdentifierNode.createWithSchema(schema2, table2)
         });
       }
     });
@@ -3084,7 +3084,7 @@ var init_table_node = __esm({
 
 // node_modules/kysely/dist/operation-node/operation-node-source.js
 function isOperationNodeSource(obj) {
-  return isObject3(obj) && isFunction2(obj.toOperationNode);
+  return isObject4(obj) && isFunction2(obj.toOperationNode);
 }
 var init_operation_node_source = __esm({
   "node_modules/kysely/dist/operation-node/operation-node-source.js"() {
@@ -3094,10 +3094,10 @@ var init_operation_node_source = __esm({
 
 // node_modules/kysely/dist/expression/expression.js
 function isExpression(obj) {
-  return isObject3(obj) && "expressionType" in obj && isOperationNodeSource(obj);
+  return isObject4(obj) && "expressionType" in obj && isOperationNodeSource(obj);
 }
 function isAliasedExpression(obj) {
-  return isObject3(obj) && "expression" in obj && isString(obj.alias) && isOperationNodeSource(obj);
+  return isObject4(obj) && "expression" in obj && isString(obj.alias) && isOperationNodeSource(obj);
 }
 var init_expression = __esm({
   "node_modules/kysely/dist/expression/expression.js"() {
@@ -3209,19 +3209,19 @@ var init_join_node = __esm({
       is(node) {
         return node.kind === "JoinNode";
       },
-      create(joinType, table) {
+      create(joinType, table2) {
         return freeze({
           kind: "JoinNode",
           joinType,
-          table,
+          table: table2,
           on: void 0
         });
       },
-      createWithOn(joinType, table, on) {
+      createWithOn(joinType, table2, on) {
         return freeze({
           kind: "JoinNode",
           joinType,
-          table,
+          table: table2,
           on: OnNode.create(on)
         });
       },
@@ -3416,17 +3416,17 @@ var init_reference_node = __esm({
       is(node) {
         return node.kind === "ReferenceNode";
       },
-      create(column, table) {
+      create(column, table2) {
         return freeze({
           kind: "ReferenceNode",
-          table,
+          table: table2,
           column
         });
       },
-      createSelectAll(table) {
+      createSelectAll(table2) {
         return freeze({
           kind: "ReferenceNode",
-          table,
+          table: table2,
           column: SelectAllNode.create()
         });
       }
@@ -3436,7 +3436,7 @@ var init_reference_node = __esm({
 
 // node_modules/kysely/dist/dynamic/dynamic-reference-builder.js
 function isDynamicReferenceBuilder(obj) {
-  return isObject3(obj) && isOperationNodeSource(obj) && isString(obj.dynamicReference);
+  return isObject4(obj) && isOperationNodeSource(obj) && isString(obj.dynamicReference);
 }
 var DynamicReferenceBuilder;
 var init_dynamic_reference_builder = __esm({
@@ -3624,12 +3624,12 @@ var init_order_by_item_builder = __esm({
 });
 
 // node_modules/kysely/dist/util/log-once.js
-function logOnce(message2) {
-  if (LOGGED_MESSAGES.has(message2)) {
+function logOnce(message3) {
+  if (LOGGED_MESSAGES.has(message3)) {
     return;
   }
-  LOGGED_MESSAGES.add(message2);
-  console.log(message2);
+  LOGGED_MESSAGES.add(message3);
+  console.log(message3);
 }
 var LOGGED_MESSAGES;
 var init_log_once = __esm({
@@ -3856,12 +3856,12 @@ function parseOrderedColumnName(column) {
   }
 }
 function parseStringReferenceWithTableAndSchema(parts) {
-  const [schema2, table, column] = parts;
-  return ReferenceNode.create(ColumnNode.create(column), TableNode.createWithSchema(schema2, table));
+  const [schema2, table2, column] = parts;
+  return ReferenceNode.create(ColumnNode.create(column), TableNode.createWithSchema(schema2, table2));
 }
 function parseStringReferenceWithTable(parts) {
-  const [table, column] = parts;
-  return ReferenceNode.create(ColumnNode.create(column), TableNode.create(table));
+  const [table2, column] = parts;
+  return ReferenceNode.create(ColumnNode.create(column), TableNode.create(table2));
 }
 function trim(str) {
   return str.trim();
@@ -4926,10 +4926,10 @@ var init_selection_node = __esm({
           selection: SelectAllNode.create()
         });
       },
-      createSelectAllFromTable(table) {
+      createSelectAllFromTable(table2) {
         return freeze({
           kind: "SelectionNode",
-          selection: ReferenceNode.createSelectAll(table)
+          selection: ReferenceNode.createSelectAll(table2)
         });
       }
     });
@@ -4955,20 +4955,20 @@ function parseSelectExpression(selection) {
     return SelectionNode.create(parseAliasedExpression(selection));
   }
 }
-function parseSelectAll(table) {
-  if (!table) {
+function parseSelectAll(table2) {
+  if (!table2) {
     return [SelectionNode.createSelectAll()];
-  } else if (Array.isArray(table)) {
-    return table.map(parseSelectAllArg);
+  } else if (Array.isArray(table2)) {
+    return table2.map(parseSelectAllArg);
   } else {
-    return [parseSelectAllArg(table)];
+    return [parseSelectAllArg(table2)];
   }
 }
-function parseSelectAllArg(table) {
-  if (isString(table)) {
-    return SelectionNode.createSelectAllFromTable(parseTable(table));
+function parseSelectAllArg(table2) {
+  if (isString(table2)) {
+    return SelectionNode.createSelectAllFromTable(parseTable(table2));
   }
-  throw new Error(`invalid value selectAll expression: ${JSON.stringify(table)}`);
+  throw new Error(`invalid value selectAll expression: ${JSON.stringify(table2)}`);
 }
 var init_select_parser = __esm({
   "node_modules/kysely/dist/parser/select-parser.js"() {
@@ -6434,10 +6434,10 @@ var init_insert_query_builder = __esm({
           queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      outputAll(table) {
+      outputAll(table2) {
         return new _InsertQueryBuilder({
           ...this.#props,
-          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       /**
@@ -6874,10 +6874,10 @@ var init_delete_query_builder = __esm({
           queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectArg(selection))
         });
       }
-      returningAll(table) {
+      returningAll(table2) {
         return new _a3({
           ...this.#props,
-          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       output(args) {
@@ -6886,10 +6886,10 @@ var init_delete_query_builder = __esm({
           queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      outputAll(table) {
+      outputAll(table2) {
         return new _a3({
           ...this.#props,
-          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       /**
@@ -7443,10 +7443,10 @@ var init_update_query_builder = __esm({
           queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectArg(selection))
         });
       }
-      returningAll(table) {
+      returningAll(table2) {
         return new _a4({
           ...this.#props,
-          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       output(args) {
@@ -7455,10 +7455,10 @@ var init_update_query_builder = __esm({
           queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      outputAll(table) {
+      outputAll(table2) {
         return new _a4({
           ...this.#props,
-          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       /**
@@ -7896,9 +7896,9 @@ function cteBuilderFactory(expressionNode) {
 function parseCommonTableExpressionName(name) {
   if (name.includes("(")) {
     const parts = name.split(/[\(\)]/);
-    const table = parts[0];
+    const table2 = parts[0];
     const columns = parts[1].split(",").map((it) => it.trim());
-    return CommonTableExpressionNameNode.create(table, columns);
+    return CommonTableExpressionNameNode.create(table2, columns);
   } else {
     return CommonTableExpressionNameNode.create(name);
   }
@@ -8963,7 +8963,7 @@ var init_operation_node_transformer = __esm({
 
 // node_modules/kysely/dist/operation-node/operation-node.js
 function isOperationNode(thing) {
-  return isObject3(thing) && isString(thing.kind);
+  return isObject4(thing) && isString(thing.kind);
 }
 var init_operation_node = __esm({
   "node_modules/kysely/dist/operation-node/operation-node.js"() {
@@ -9038,12 +9038,12 @@ var init_with_schema_transformer = __esm({
           this.#ctes.add(cte);
         }
         const tables = this.#collectSchemableIds(node);
-        for (const table of tables) {
-          this.#schemableIds.add(table);
+        for (const table2 of tables) {
+          this.#schemableIds.add(table2);
         }
         const transformed = super.transformNodeImpl(node, queryId);
-        for (const table of tables) {
-          this.#schemableIds.delete(table);
+        for (const table2 of tables) {
+          this.#schemableIds.delete(table2);
         }
         for (const cte of ctes) {
           this.#ctes.delete(cte);
@@ -9142,14 +9142,14 @@ var init_with_schema_transformer = __esm({
           return this.#collectSchemableId(node.node.table, schemableIds);
         }
         if (ListNode.is(node)) {
-          for (const table of node.items) {
-            this.#collectSchemableIdsFromTableExpr(table, schemableIds);
+          for (const table2 of node.items) {
+            this.#collectSchemableIdsFromTableExpr(table2, schemableIds);
           }
           return;
         }
         if (UsingNode.is(node)) {
-          for (const table of node.tables) {
-            this.#collectSchemableIdsFromTableExpr(table, schemableIds);
+          for (const table2 of node.tables) {
+            this.#collectSchemableIdsFromTableExpr(table2, schemableIds);
           }
           return;
         }
@@ -9692,10 +9692,10 @@ var init_merge_query_builder = __esm({
           queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      returningAll(table) {
+      returningAll(table2) {
         return new _MergeQueryBuilder({
           ...this.#props,
-          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       output(args) {
@@ -9704,10 +9704,10 @@ var init_merge_query_builder = __esm({
           queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      outputAll(table) {
+      outputAll(table2) {
         return new _MergeQueryBuilder({
           ...this.#props,
-          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table2))
         });
       }
     };
@@ -9881,10 +9881,10 @@ var init_merge_query_builder = __esm({
           queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      returningAll(table) {
+      returningAll(table2) {
         return new _WheneableMergeQueryBuilder({
           ...this.#props,
-          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithReturning(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       output(args) {
@@ -9893,10 +9893,10 @@ var init_merge_query_builder = __esm({
           queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectArg(args))
         });
       }
-      outputAll(table) {
+      outputAll(table2) {
         return new _WheneableMergeQueryBuilder({
           ...this.#props,
-          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table))
+          queryNode: QueryNode.cloneWithOutput(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       #whenNotMatched(args, refRight = false, bySource = false) {
@@ -10373,11 +10373,11 @@ var init_query_creator = __esm({
        *   .executeTakeFirstOrThrow()
        * ```
        */
-      insertInto(table) {
+      insertInto(table2) {
         return new InsertQueryBuilder({
           queryId: createQueryId(),
           executor: this.#props.executor,
-          queryNode: InsertQueryNode.create(parseTable(table), this.#props.withNode)
+          queryNode: InsertQueryNode.create(parseTable(table2), this.#props.withNode)
         });
       }
       /**
@@ -10416,11 +10416,11 @@ var init_query_creator = __esm({
        * replace into `person` (`first_name`, `last_name`) values (?, ?)
        * ```
        */
-      replaceInto(table) {
+      replaceInto(table2) {
         return new InsertQueryBuilder({
           queryId: createQueryId(),
           executor: this.#props.executor,
-          queryNode: InsertQueryNode.create(parseTable(table), this.#props.withNode, true)
+          queryNode: InsertQueryNode.create(parseTable(table2), this.#props.withNode, true)
         });
       }
       /**
@@ -10816,9 +10816,9 @@ function createQueryCreator() {
     executor: NOOP_QUERY_EXECUTOR
   });
 }
-function createJoinBuilder(joinType, table) {
+function createJoinBuilder(joinType, table2) {
   return new JoinBuilder({
-    joinNode: JoinNode.create(joinType, parseTableExpression(table))
+    joinNode: JoinNode.create(joinType, parseTableExpression(table2))
   });
 }
 function createOverBuilder() {
@@ -11262,10 +11262,10 @@ var init_select_query_builder = __esm({
           queryNode: QueryNode.cloneWithEndModifier(this.#props.queryNode, SelectModifierNode.create("NoWait"))
         });
       }
-      selectAll(table) {
+      selectAll(table2) {
         return new _a5({
           ...this.#props,
-          queryNode: SelectQueryNode.cloneWithSelections(this.#props.queryNode, parseSelectAll(table))
+          queryNode: SelectQueryNode.cloneWithSelections(this.#props.queryNode, parseSelectAll(table2))
         });
       }
       innerJoin(...args) {
@@ -11855,9 +11855,9 @@ function createFunctionModule() {
     count(column) {
       return agg("count", [column]);
     },
-    countAll(table) {
+    countAll(table2) {
       return new AggregateFunctionBuilder({
-        aggregateFunctionNode: AggregateFunctionNode.create("count", parseSelectAll(table))
+        aggregateFunctionNode: AggregateFunctionNode.create("count", parseSelectAll(table2))
       });
     },
     max(column) {
@@ -11872,16 +11872,16 @@ function createFunctionModule() {
     any(column) {
       return fn("any", [column]);
     },
-    jsonAgg(table) {
+    jsonAgg(table2) {
       return new AggregateFunctionBuilder({
         aggregateFunctionNode: AggregateFunctionNode.create("json_agg", [
-          isString(table) ? parseTable(table) : table.toOperationNode()
+          isString(table2) ? parseTable(table2) : table2.toOperationNode()
         ])
       });
     },
-    toJson(table) {
+    toJson(table2) {
       return new ExpressionWrapper(FunctionNode.create("to_json", [
-        isString(table) ? parseTable(table) : table.toOperationNode()
+        isString(table2) ? parseTable(table2) : table2.toOperationNode()
       ]));
     }
   });
@@ -12463,11 +12463,11 @@ function createExpressionBuilder(executor = NOOP_QUERY_EXECUTOR) {
   const eb = Object.assign(binary2, {
     fn: void 0,
     eb: void 0,
-    selectFrom(table) {
+    selectFrom(table2) {
       return createSelectQueryBuilder({
         queryId: createQueryId(),
         executor,
-        queryNode: SelectQueryNode.createFrom(parseTableExpressionOrList(table))
+        queryNode: SelectQueryNode.createFrom(parseTableExpressionOrList(table2))
       });
     },
     case(reference) {
@@ -12484,8 +12484,8 @@ function createExpressionBuilder(executor = NOOP_QUERY_EXECUTOR) {
     jsonPath() {
       return new JSONPathBuilder(JSONPathNode.create());
     },
-    table(table) {
-      return new ExpressionWrapper(parseTable(table));
+    table(table2) {
+      return new ExpressionWrapper(parseTable(table2));
     },
     val(value) {
       return new ExpressionWrapper(parseValueExpression(value));
@@ -12605,7 +12605,7 @@ var init_expression_parser = __esm({
 
 // node_modules/kysely/dist/dynamic/dynamic-table-builder.js
 function isAliasedDynamicTableBuilder(obj) {
-  return isObject3(obj) && isOperationNodeSource(obj) && isString(obj.table) && isString(obj.alias);
+  return isObject4(obj) && isOperationNodeSource(obj) && isString(obj.table) && isString(obj.alias);
 }
 var DynamicTableBuilder, AliasedDynamicTableBuilder;
 var init_dynamic_table_builder = __esm({
@@ -12620,8 +12620,8 @@ var init_dynamic_table_builder = __esm({
       get table() {
         return this.#table;
       }
-      constructor(table) {
-        this.#table = table;
+      constructor(table2) {
+        this.#table = table2;
       }
       as(alias) {
         return new AliasedDynamicTableBuilder(this.#table, alias);
@@ -12636,8 +12636,8 @@ var init_dynamic_table_builder = __esm({
       get alias() {
         return this.#alias;
       }
-      constructor(table, alias) {
-        this.#table = table;
+      constructor(table2, alias) {
+        this.#table = table2;
         this.#alias = alias;
       }
       toOperationNode() {
@@ -12648,27 +12648,27 @@ var init_dynamic_table_builder = __esm({
 });
 
 // node_modules/kysely/dist/parser/table-parser.js
-function parseTableExpressionOrList(table) {
-  if (isReadonlyArray(table)) {
-    return table.map((it) => parseTableExpression(it));
+function parseTableExpressionOrList(table2) {
+  if (isReadonlyArray(table2)) {
+    return table2.map((it) => parseTableExpression(it));
   } else {
-    return [parseTableExpression(table)];
+    return [parseTableExpression(table2)];
   }
 }
-function parseTableExpression(table) {
-  if (isString(table)) {
-    return parseAliasedTable(table);
-  } else if (isAliasedDynamicTableBuilder(table)) {
-    return table.toOperationNode();
+function parseTableExpression(table2) {
+  if (isString(table2)) {
+    return parseAliasedTable(table2);
+  } else if (isAliasedDynamicTableBuilder(table2)) {
+    return table2.toOperationNode();
   } else {
-    return parseAliasedExpression(table);
+    return parseAliasedExpression(table2);
   }
 }
 function parseAliasedTable(from) {
   const ALIAS_SEPARATOR = " as ";
   if (from.includes(ALIAS_SEPARATOR)) {
-    const [table, alias] = from.split(ALIAS_SEPARATOR).map(trim2);
-    return AliasNode.create(parseTable(table), IdentifierNode.create(alias));
+    const [table2, alias] = from.split(ALIAS_SEPARATOR).map(trim2);
+    return AliasNode.create(parseTable(table2), IdentifierNode.create(alias));
   } else {
     return parseTable(from);
   }
@@ -12676,8 +12676,8 @@ function parseAliasedTable(from) {
 function parseTable(from) {
   const SCHEMA_SEPARATOR = ".";
   if (from.includes(SCHEMA_SEPARATOR)) {
-    const [schema2, table] = from.split(SCHEMA_SEPARATOR).map(trim2);
-    return TableNode.createWithSchema(schema2, table);
+    const [schema2, table2] = from.split(SCHEMA_SEPARATOR).map(trim2);
+    return TableNode.createWithSchema(schema2, table2);
   } else {
     return TableNode.create(from);
   }
@@ -12842,10 +12842,10 @@ var init_references_node = __esm({
       is(node) {
         return node.kind === "ReferencesNode";
       },
-      create(table, columns) {
+      create(table2, columns) {
         return freeze({
           kind: "ReferencesNode",
-          table,
+          table: table2,
           columns: freeze([...columns])
         });
       },
@@ -14671,11 +14671,11 @@ var init_create_index_builder = __esm({
       /**
        * Specifies the table for the index.
        */
-      on(table) {
+      on(table2) {
         return new _CreateIndexBuilder({
           ...this.#props,
           node: CreateIndexNode.cloneWith(this.#props.node, {
-            table: parseTable(table)
+            table: parseTable(table2)
           })
         });
       }
@@ -15346,11 +15346,11 @@ var init_drop_index_builder = __esm({
        * Specifies the table the index was created for. This is not needed
        * in all dialects.
        */
-      on(table) {
+      on(table2) {
         return new _DropIndexBuilder({
           ...this.#props,
           node: DropIndexNode.cloneWith(this.#props.node, {
-            table: parseTable(table)
+            table: parseTable(table2)
           })
         });
       }
@@ -16317,11 +16317,11 @@ var init_schema_module = __esm({
        *   .execute()
        * ```
        */
-      createTable(table) {
+      createTable(table2) {
         return new CreateTableBuilder({
           queryId: createQueryId(),
           executor: this.#executor,
-          node: CreateTableNode.create(parseTable(table))
+          node: CreateTableNode.create(parseTable(table2))
         });
       }
       /**
@@ -16335,11 +16335,11 @@ var init_schema_module = __esm({
        *   .execute()
        * ```
        */
-      dropTable(table) {
+      dropTable(table2) {
         return new DropTableBuilder({
           queryId: createQueryId(),
           executor: this.#executor,
-          node: DropTableNode.create(parseTable(table))
+          node: DropTableNode.create(parseTable(table2))
         });
       }
       /**
@@ -16428,11 +16428,11 @@ var init_schema_module = __esm({
        *   .execute()
        * ```
        */
-      alterTable(table) {
+      alterTable(table2) {
         return new AlterTableBuilder({
           queryId: createQueryId(),
           executor: this.#executor,
-          node: AlterTableNode.create(parseTable(table))
+          node: AlterTableNode.create(parseTable(table2))
         });
       }
       /**
@@ -16714,8 +16714,8 @@ var init_dynamic = __esm({
        * const person = await getRowByColumn('person', 'first_name', 'Arnold')
        * ```
        */
-      table(table) {
-        return new DynamicTableBuilder(table);
+      table(table2) {
+        return new DynamicTableBuilder(table2);
       }
     };
   }
@@ -17102,7 +17102,7 @@ var init_log = __esm({
 
 // node_modules/kysely/dist/util/compilable.js
 function isCompilable(value) {
-  return isObject3(value) && isFunction2(value.compile);
+  return isObject4(value) && isFunction2(value.compile);
 }
 var init_compilable = __esm({
   "node_modules/kysely/dist/util/compilable.js"() {
@@ -17112,7 +17112,7 @@ var init_compilable = __esm({
 
 // node_modules/kysely/dist/kysely.js
 function isKyselyProps(obj) {
-  return isObject3(obj) && isObject3(obj.config) && isObject3(obj.driver) && isObject3(obj.executor) && isObject3(obj.dialect);
+  return isObject4(obj) && isObject4(obj.config) && isObject4(obj.driver) && isObject4(obj.executor) && isObject4(obj.dialect);
 }
 function assertNotCommittedOrRolledBack(state) {
   if (state.isCommitted) {
@@ -20148,7 +20148,7 @@ ${stackExtension}`;
   return err;
 }
 function isStackHolder(obj) {
-  return isObject3(obj) && isString(obj.stack);
+  return isObject4(obj) && isString(obj.stack);
 }
 var init_stack_trace_utils = __esm({
   "node_modules/kysely/dist/util/stack-trace-utils.js"() {
@@ -20158,7 +20158,7 @@ var init_stack_trace_utils = __esm({
 
 // node_modules/kysely/dist/dialect/mysql/mysql-driver.js
 function isOkPacket(obj) {
-  return isObject3(obj) && "insertId" in obj && "affectedRows" in obj;
+  return isObject4(obj) && "insertId" in obj && "affectedRows" in obj;
 }
 var PRIVATE_RELEASE_METHOD, MysqlDriver, MysqlConnection;
 var init_mysql_driver = __esm({
@@ -20312,7 +20312,7 @@ var init_mysql_driver = __esm({
             };
           }
         } catch (error3) {
-          if (isObject3(error3) && "code" in error3 && // @ts-ignore
+          if (isObject4(error3) && "code" in error3 && // @ts-ignore
           error3.code === "ERR_STREAM_PREMATURE_CLOSE") {
             return;
           }
@@ -20500,18 +20500,18 @@ var init_mysql_introspector = __esm({
       }
       #parseTableMetadata(columns) {
         return columns.reduce((tables, it) => {
-          let table = tables.find((tbl) => tbl.name === it.TABLE_NAME);
-          if (!table) {
-            table = freeze({
+          let table2 = tables.find((tbl) => tbl.name === it.TABLE_NAME);
+          if (!table2) {
+            table2 = freeze({
               name: it.TABLE_NAME,
               isView: it.TABLE_TYPE === "VIEW",
               isForeign: it.ENGINE === "FEDERATED",
               schema: it.TABLE_SCHEMA,
               columns: []
             });
-            tables.push(table);
+            tables.push(table2);
           }
-          table.columns.push(freeze({
+          table2.columns.push(freeze({
             name: it.COLUMN_NAME,
             dataType: it.DATA_TYPE,
             isNullable: it.IS_NULLABLE === "YES",
@@ -20801,19 +20801,19 @@ var init_postgres_introspector = __esm({
             schema2 = /* @__PURE__ */ new Map();
             schemas.set(column.schema, schema2);
           }
-          let table = schema2.get(column.table);
-          if (!table) {
-            table = freeze({
+          let table2 = schema2.get(column.table);
+          if (!table2) {
+            table2 = freeze({
               columns: [],
               isForeign: column.table_type === "f",
               isView: column.table_type === "v",
               name: column.table,
               schema: column.schema
             });
-            schema2.set(column.table, table);
-            tables.push(table);
+            schema2.set(column.table, table2);
+            tables.push(table2);
           }
-          table.columns.push(freeze({
+          table2.columns.push(freeze({
             comment: column.column_description ?? void 0,
             dataType: column.type,
             dataTypeSchema: column.type_schema,
@@ -21321,14 +21321,14 @@ var init_mssql_introspector = __esm({
         const tableDictionary = {};
         for (const rawColumn of rawColumns) {
           const key = `${rawColumn.table_schema_name}.${rawColumn.table_name}`;
-          const table = tableDictionary[key] = tableDictionary[key] || freeze({
+          const table2 = tableDictionary[key] = tableDictionary[key] || freeze({
             columns: [],
             isForeign: false,
             isView: rawColumn.table_type === "V ",
             name: rawColumn.table_name,
             schema: rawColumn.table_schema_name ?? void 0
           });
-          table.columns.push(freeze({
+          table2.columns.push(freeze({
             dataType: rawColumn.type_name,
             dataTypeSchema: rawColumn.type_schema_name ?? void 0,
             hasDefaultValue: rawColumn.column_default_object_id > 0 || rawColumn.column_generated_always_type !== "NOT_APPLICABLE" || rawColumn.column_is_identity || rawColumn.column_is_computed || rawColumn.column_is_rowguidcol,
@@ -21924,12 +21924,12 @@ var init_bun_sqlite_dialect_BW9W1_Ps = __esm({
         const tables = await query.execute();
         return Promise.all(tables.map(({ name }) => this.#getTableMetadata(name)));
       }
-      async #getTableMetadata(table) {
+      async #getTableMetadata(table2) {
         const db2 = this.#db;
-        const autoIncrementCol = (await db2.selectFrom("sqlite_master").where("name", "=", table).select("sql").$castTo().execute())[0]?.sql?.split(/[\(\),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.[0]?.replace(/["`]/g, "");
+        const autoIncrementCol = (await db2.selectFrom("sqlite_master").where("name", "=", table2).select("sql").$castTo().execute())[0]?.sql?.split(/[\(\),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.[0]?.replace(/["`]/g, "");
         return {
-          name: table,
-          columns: (await db2.selectFrom(sql`pragma_table_info(${table})`.as("table_info")).select([
+          name: table2,
+          columns: (await db2.selectFrom(sql`pragma_table_info(${table2})`.as("table_info")).select([
             "name",
             "type",
             "notnull",
@@ -22096,12 +22096,12 @@ var init_node_sqlite_dialect = __esm({
         const tables = await query.execute();
         return Promise.all(tables.map(({ name }) => this.#getTableMetadata(name)));
       }
-      async #getTableMetadata(table) {
+      async #getTableMetadata(table2) {
         const db2 = this.#db;
-        const autoIncrementCol = (await db2.selectFrom("sqlite_master").where("name", "=", table).select("sql").$castTo().execute())[0]?.sql?.split(/[\(\),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.[0]?.replace(/["`]/g, "");
+        const autoIncrementCol = (await db2.selectFrom("sqlite_master").where("name", "=", table2).select("sql").$castTo().execute())[0]?.sql?.split(/[\(\),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.[0]?.replace(/["`]/g, "");
         return {
-          name: table,
-          columns: (await db2.selectFrom(sql`pragma_table_info(${table})`.as("table_info")).select([
+          name: table2,
+          columns: (await db2.selectFrom(sql`pragma_table_info(${table2})`.as("table_info")).select([
             "name",
             "type",
             "notnull",
@@ -22229,19 +22229,19 @@ var init_d1_sqlite_dialect_BLC8LXE6 = __esm({
         if (!options.withInternalKyselyTables) query = query.where("name", "!=", DEFAULT_MIGRATION_TABLE2).where("name", "!=", DEFAULT_MIGRATION_LOCK_TABLE2);
         const tables = await query.execute();
         if (tables.length === 0) return [];
-        const statements = tables.map((table) => this.#d1.prepare("SELECT * FROM pragma_table_info(?)").bind(table.name));
+        const statements = tables.map((table2) => this.#d1.prepare("SELECT * FROM pragma_table_info(?)").bind(table2.name));
         const batchResults = await this.#d1.batch(statements);
-        return tables.map((table, index) => {
+        return tables.map((table2, index) => {
           const columnInfo = batchResults[index]?.results ?? [];
-          let autoIncrementCol = table.sql?.split(/[(),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.filter(Boolean)?.[0]?.replace(/["`]/g, "");
+          let autoIncrementCol = table2.sql?.split(/[(),]/)?.find((it) => it.toLowerCase().includes("autoincrement"))?.split(/\s+/)?.filter(Boolean)?.[0]?.replace(/["`]/g, "");
           if (!autoIncrementCol) {
             const pkCols = columnInfo.filter((r) => r.pk > 0);
             const singlePk = pkCols.length === 1 ? pkCols[0] : void 0;
             if (singlePk && singlePk.type.toLowerCase() === "integer") autoIncrementCol = singlePk.name;
           }
           return {
-            name: table.name,
-            isView: table.type === "view",
+            name: table2.name,
+            isView: table2.type === "view",
             isForeign: false,
             columns: columnInfo.map((col) => ({
               name: col.name,
@@ -23033,9 +23033,9 @@ var require_postgres_date = __commonJS({
       if (type === "Z") {
         return 0;
       }
-      var sign2 = type === "-" ? -1 : 1;
+      var sign3 = type === "-" ? -1 : 1;
       var offset = parseInt(zone[2], 10) * 3600 + parseInt(zone[3] || 0, 10) * 60 + parseInt(zone[4] || 0, 10);
-      return offset * sign2 * 1e3;
+      return offset * sign3 * 1e3;
     }
     function bcYearToNegativeYear(year2) {
       return -(year2 - 1);
@@ -23400,11 +23400,11 @@ var require_pg_int8 = __commonJS({
     function readInt8(buffer) {
       var high = buffer.readInt32BE(0);
       var low = buffer.readUInt32BE(4);
-      var sign2 = "";
+      var sign3 = "";
       if (high < 0) {
         high = ~high + (low === 0);
         low = ~low + 1 >>> 0;
-        sign2 = "-";
+        sign3 = "-";
       }
       var result = "";
       var carry;
@@ -23420,7 +23420,7 @@ var require_pg_int8 = __commonJS({
         low = t / BASE >>> 0;
         digits = "" + (t - BASE * low);
         if (low === 0 && high === 0) {
-          return sign2 + digits + result;
+          return sign3 + digits + result;
         }
         pad = "";
         l = 6 - digits.length;
@@ -23436,7 +23436,7 @@ var require_pg_int8 = __commonJS({
         low = t / BASE >>> 0;
         digits = "" + (t - BASE * low);
         if (low === 0 && high === 0) {
-          return sign2 + digits + result;
+          return sign3 + digits + result;
         }
         pad = "";
         l = 6 - digits.length;
@@ -23452,7 +23452,7 @@ var require_pg_int8 = __commonJS({
         low = t / BASE >>> 0;
         digits = "" + (t - BASE * low);
         if (low === 0 && high === 0) {
-          return sign2 + digits + result;
+          return sign3 + digits + result;
         }
         pad = "";
         l = 6 - digits.length;
@@ -23465,7 +23465,7 @@ var require_pg_int8 = __commonJS({
         carry = high % BASE;
         t = 4294967296 * carry + low;
         digits = "" + t % BASE;
-        return sign2 + digits + result;
+        return sign3 + digits + result;
       }
     }
     module.exports = readInt8;
@@ -23514,7 +23514,7 @@ var require_binaryParsers = __commonJS({
     };
     var parseFloatFromBits = function(data, precisionBits, exponentBits) {
       var bias = Math.pow(2, exponentBits - 1) - 1;
-      var sign2 = parseBits(data, 1);
+      var sign3 = parseBits(data, 1);
       var exponent = parseBits(data, exponentBits, 1);
       if (exponent === 0) {
         return 0;
@@ -23535,11 +23535,11 @@ var require_binaryParsers = __commonJS({
       var mantissa = parseBits(data, precisionBits, exponentBits + 1, false, parsePrecisionBits);
       if (exponent == Math.pow(2, exponentBits + 1) - 1) {
         if (mantissa === 0) {
-          return sign2 === 0 ? Infinity : -Infinity;
+          return sign3 === 0 ? Infinity : -Infinity;
         }
         return NaN;
       }
-      return (sign2 === 0 ? 1 : -1) * Math.pow(2, exponent - bias) * mantissa;
+      return (sign3 === 0 ? 1 : -1) * Math.pow(2, exponent - bias) * mantissa;
     };
     var parseInt16 = function(value) {
       if (parseBits(value, 1) == 1) {
@@ -23560,8 +23560,8 @@ var require_binaryParsers = __commonJS({
       return parseFloatFromBits(value, 52, 11);
     };
     var parseNumeric = function(value) {
-      var sign2 = parseBits(value, 16, 32);
-      if (sign2 == 49152) {
+      var sign3 = parseBits(value, 16, 32);
+      if (sign3 == 49152) {
         return NaN;
       }
       var weight = Math.pow(1e4, parseBits(value, 16, 16));
@@ -23573,12 +23573,12 @@ var require_binaryParsers = __commonJS({
         weight /= 1e4;
       }
       var scale = Math.pow(10, parseBits(value, 16, 48));
-      return (sign2 === 0 ? 1 : -1) * Math.round(result * scale) / scale;
+      return (sign3 === 0 ? 1 : -1) * Math.round(result * scale) / scale;
     };
     var parseDate2 = function(isUTC, value) {
-      var sign2 = parseBits(value, 1);
+      var sign3 = parseBits(value, 1);
       var rawValue = parseBits(value, 63, 1);
-      var result = new Date((sign2 === 0 ? 1 : -1) * rawValue / 1e3 + 9466848e5);
+      var result = new Date((sign3 === 0 ? 1 : -1) * rawValue / 1e3 + 9466848e5);
       if (!isUTC) {
         result.setTime(result.getTime() + result.getTimezoneOffset() * 6e4);
       }
@@ -25050,8 +25050,8 @@ var require_messages = __commonJS({
       length: 4
     };
     var DatabaseError2 = class extends Error {
-      constructor(message2, length, name) {
-        super(message2);
+      constructor(message3, length, name) {
+        super(message3);
         this.length = length;
         this.name = name;
       }
@@ -25166,9 +25166,9 @@ var require_messages = __commonJS({
     };
     exports.DataRowMessage = DataRowMessage;
     var NoticeMessage = class {
-      constructor(length, message2) {
+      constructor(length, message3) {
         this.length = length;
-        this.message = message2;
+        this.message = message3;
         this.name = "notice";
       }
     };
@@ -25458,8 +25458,8 @@ var require_serializer = __commonJS({
         /* code.copyFromChunk */
       );
     };
-    var copyFail = (message2) => {
-      return cstringMessage(102, message2);
+    var copyFail = (message3) => {
+      return cstringMessage(102, message3);
     };
     var codeOnlyBuffer = (code) => Buffer.from([code, 0, 0, 0, 4]);
     var flushBuffer = codeOnlyBuffer(
@@ -25594,8 +25594,8 @@ var require_parser = __commonJS({
           const length = this.buffer.readUInt32BE(offset + CODE_LENGTH);
           const fullMessageLength = CODE_LENGTH + length;
           if (fullMessageLength + offset <= bufferFullLength) {
-            const message2 = this.handlePacket(offset + HEADER_LENGTH, code, length, this.buffer);
-            callback(message2);
+            const message3 = this.handlePacket(offset + HEADER_LENGTH, code, length, this.buffer);
+            callback(message3);
             offset += fullMessageLength;
           } else {
             break;
@@ -25640,80 +25640,80 @@ var require_parser = __commonJS({
       handlePacket(offset, code, length, bytes) {
         const { reader } = this;
         reader.setBuffer(offset, bytes);
-        let message2;
+        let message3;
         switch (code) {
           case 50:
-            message2 = messages_1.bindComplete;
+            message3 = messages_1.bindComplete;
             break;
           case 49:
-            message2 = messages_1.parseComplete;
+            message3 = messages_1.parseComplete;
             break;
           case 51:
-            message2 = messages_1.closeComplete;
+            message3 = messages_1.closeComplete;
             break;
           case 110:
-            message2 = messages_1.noData;
+            message3 = messages_1.noData;
             break;
           case 115:
-            message2 = messages_1.portalSuspended;
+            message3 = messages_1.portalSuspended;
             break;
           case 99:
-            message2 = messages_1.copyDone;
+            message3 = messages_1.copyDone;
             break;
           case 87:
-            message2 = messages_1.replicationStart;
+            message3 = messages_1.replicationStart;
             break;
           case 73:
-            message2 = messages_1.emptyQuery;
+            message3 = messages_1.emptyQuery;
             break;
           case 68:
-            message2 = parseDataRowMessage(reader);
+            message3 = parseDataRowMessage(reader);
             break;
           case 67:
-            message2 = parseCommandCompleteMessage(reader);
+            message3 = parseCommandCompleteMessage(reader);
             break;
           case 90:
-            message2 = parseReadyForQueryMessage(reader);
+            message3 = parseReadyForQueryMessage(reader);
             break;
           case 65:
-            message2 = parseNotificationMessage(reader);
+            message3 = parseNotificationMessage(reader);
             break;
           case 82:
-            message2 = parseAuthenticationResponse(reader, length);
+            message3 = parseAuthenticationResponse(reader, length);
             break;
           case 83:
-            message2 = parseParameterStatusMessage(reader);
+            message3 = parseParameterStatusMessage(reader);
             break;
           case 75:
-            message2 = parseBackendKeyData(reader);
+            message3 = parseBackendKeyData(reader);
             break;
           case 69:
-            message2 = parseErrorMessage(reader, "error");
+            message3 = parseErrorMessage(reader, "error");
             break;
           case 78:
-            message2 = parseErrorMessage(reader, "notice");
+            message3 = parseErrorMessage(reader, "notice");
             break;
           case 84:
-            message2 = parseRowDescriptionMessage(reader);
+            message3 = parseRowDescriptionMessage(reader);
             break;
           case 116:
-            message2 = parseParameterDescriptionMessage(reader);
+            message3 = parseParameterDescriptionMessage(reader);
             break;
           case 71:
-            message2 = parseCopyInMessage(reader);
+            message3 = parseCopyInMessage(reader);
             break;
           case 72:
-            message2 = parseCopyOutMessage(reader);
+            message3 = parseCopyOutMessage(reader);
             break;
           case 100:
-            message2 = parseCopyData(reader, length);
+            message3 = parseCopyData(reader, length);
             break;
           default:
             return new messages_1.DatabaseError("received invalid response: " + code.toString(16), length, "error");
         }
         reader.setBuffer(0, emptyBuffer);
-        message2.length = length;
-        return message2;
+        message3.length = length;
+        return message3;
       }
     };
     exports.Parser = Parser;
@@ -25734,11 +25734,11 @@ var require_parser = __commonJS({
     var parseCopyMessage = (reader, messageName) => {
       const isBinary = reader.byte() !== 0;
       const columnCount = reader.int16();
-      const message2 = new messages_1.CopyResponse(LATEINIT_LENGTH, messageName, isBinary, columnCount);
+      const message3 = new messages_1.CopyResponse(LATEINIT_LENGTH, messageName, isBinary, columnCount);
       for (let i = 0; i < columnCount; i++) {
-        message2.columnTypes[i] = reader.int16();
+        message3.columnTypes[i] = reader.int16();
       }
-      return message2;
+      return message3;
     };
     var parseNotificationMessage = (reader) => {
       const processId = reader.int32();
@@ -25748,11 +25748,11 @@ var require_parser = __commonJS({
     };
     var parseRowDescriptionMessage = (reader) => {
       const fieldCount = reader.int16();
-      const message2 = new messages_1.RowDescriptionMessage(LATEINIT_LENGTH, fieldCount);
+      const message3 = new messages_1.RowDescriptionMessage(LATEINIT_LENGTH, fieldCount);
       for (let i = 0; i < fieldCount; i++) {
-        message2.fields[i] = parseField(reader);
+        message3.fields[i] = parseField(reader);
       }
-      return message2;
+      return message3;
     };
     var parseField = (reader) => {
       const name = reader.cstring();
@@ -25766,11 +25766,11 @@ var require_parser = __commonJS({
     };
     var parseParameterDescriptionMessage = (reader) => {
       const parameterCount = reader.int16();
-      const message2 = new messages_1.ParameterDescriptionMessage(LATEINIT_LENGTH, parameterCount);
+      const message3 = new messages_1.ParameterDescriptionMessage(LATEINIT_LENGTH, parameterCount);
       for (let i = 0; i < parameterCount; i++) {
-        message2.dataTypeIDs[i] = reader.int32();
+        message3.dataTypeIDs[i] = reader.int32();
       }
-      return message2;
+      return message3;
     };
     var parseDataRowMessage = (reader) => {
       const fieldCount = reader.int16();
@@ -25793,7 +25793,7 @@ var require_parser = __commonJS({
     };
     var parseAuthenticationResponse = (reader, length) => {
       const code = reader.int32();
-      const message2 = {
+      const message3 = {
         name: "authenticationOk",
         length
       };
@@ -25801,42 +25801,42 @@ var require_parser = __commonJS({
         case 0:
           break;
         case 3:
-          if (message2.length === 8) {
-            message2.name = "authenticationCleartextPassword";
+          if (message3.length === 8) {
+            message3.name = "authenticationCleartextPassword";
           }
           break;
         case 5:
-          if (message2.length === 12) {
-            message2.name = "authenticationMD5Password";
+          if (message3.length === 12) {
+            message3.name = "authenticationMD5Password";
             const salt = reader.bytes(4);
             return new messages_1.AuthenticationMD5Password(LATEINIT_LENGTH, salt);
           }
           break;
         case 10:
           {
-            message2.name = "authenticationSASL";
-            message2.mechanisms = [];
+            message3.name = "authenticationSASL";
+            message3.mechanisms = [];
             let mechanism;
             do {
               mechanism = reader.cstring();
               if (mechanism) {
-                message2.mechanisms.push(mechanism);
+                message3.mechanisms.push(mechanism);
               }
             } while (mechanism);
           }
           break;
         case 11:
-          message2.name = "authenticationSASLContinue";
-          message2.data = reader.string(length - 8);
+          message3.name = "authenticationSASLContinue";
+          message3.data = reader.string(length - 8);
           break;
         case 12:
-          message2.name = "authenticationSASLFinal";
-          message2.data = reader.string(length - 8);
+          message3.name = "authenticationSASLFinal";
+          message3.data = reader.string(length - 8);
           break;
         default:
           throw new Error("Unknown authenticationOk message type " + code);
       }
-      return message2;
+      return message3;
     };
     var parseErrorMessage = (reader, name) => {
       const fields = {};
@@ -25846,24 +25846,24 @@ var require_parser = __commonJS({
         fieldType = reader.string(1);
       }
       const messageValue = fields.M;
-      const message2 = name === "notice" ? new messages_1.NoticeMessage(LATEINIT_LENGTH, messageValue) : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
-      message2.severity = fields.S;
-      message2.code = fields.C;
-      message2.detail = fields.D;
-      message2.hint = fields.H;
-      message2.position = fields.P;
-      message2.internalPosition = fields.p;
-      message2.internalQuery = fields.q;
-      message2.where = fields.W;
-      message2.schema = fields.s;
-      message2.table = fields.t;
-      message2.column = fields.c;
-      message2.dataType = fields.d;
-      message2.constraint = fields.n;
-      message2.file = fields.F;
-      message2.line = fields.L;
-      message2.routine = fields.R;
-      return message2;
+      const message3 = name === "notice" ? new messages_1.NoticeMessage(LATEINIT_LENGTH, messageValue) : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
+      message3.severity = fields.S;
+      message3.code = fields.C;
+      message3.detail = fields.D;
+      message3.hint = fields.H;
+      message3.position = fields.P;
+      message3.internalPosition = fields.p;
+      message3.internalQuery = fields.q;
+      message3.where = fields.W;
+      message3.schema = fields.s;
+      message3.table = fields.t;
+      message3.column = fields.c;
+      message3.dataType = fields.d;
+      message3.constraint = fields.n;
+      message3.file = fields.F;
+      message3.line = fields.L;
+      message3.routine = fields.R;
+      return message3;
     };
   }
 });
@@ -28215,13 +28215,13 @@ var getPattern = (label, next) => {
   }
   return null;
 };
-var tryDecode = (str, decoder2) => {
+var tryDecode = (str, decoder3) => {
   try {
-    return decoder2(str);
+    return decoder3(str);
   } catch {
     return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match2) => {
       try {
-        return decoder2(match2);
+        return decoder3(match2);
       } catch {
         return match2;
       }
@@ -29873,20 +29873,20 @@ var SmartRouter = class {
     let i = 0;
     let res;
     for (; i < len; i++) {
-      const router11 = routers[i];
+      const router14 = routers[i];
       try {
         for (let i2 = 0, len2 = routes.length; i2 < len2; i2++) {
-          router11.add(...routes[i2]);
+          router14.add(...routes[i2]);
         }
-        res = router11.match(method, path2);
+        res = router14.match(method, path2);
       } catch (e) {
         if (e instanceof UnsupportedPathError) {
           continue;
         }
         throw e;
       }
-      this.match = router11.match.bind(router11);
-      this.#routers = [router11];
+      this.match = router14.match.bind(router14);
+      this.#routers = [router14];
       this.#routes = void 0;
       break;
     }
@@ -30188,9 +30188,9 @@ var errorHandler2 = async (c, next) => {
     if (e.code === "23505") return c.json({ error: "Duplicate record" }, 409);
     if (e.code === "23503") return c.json({ error: "Record not found (foreign key violation)" }, 404);
     if (e.code === "23502") return c.json({ error: "Missing required field" }, 400);
-    const message2 = error3 instanceof Error ? error3.message : "Internal server error";
-    console.error(`[Error] ${e.code ?? ""} ${message2}`);
-    return c.json({ error: message2 }, 500);
+    const message3 = error3 instanceof Error ? error3.message : "Internal server error";
+    console.error(`[Error] ${e.code ?? ""} ${message3}`);
+    return c.json({ error: message3 }, 500);
   }
 };
 
@@ -30466,10 +30466,10 @@ function abytes(value, length, title = "") {
     const prefix = title && `"${title}" `;
     const ofLen = needsLen ? ` of length ${length}` : "";
     const got = bytes ? `length=${len}` : `type=${typeof value}`;
-    const message2 = prefix + "expected Uint8Array" + ofLen + ", got " + got;
+    const message3 = prefix + "expected Uint8Array" + ofLen + ", got " + got;
     if (!bytes)
-      throw new TypeError(message2);
-    throw new RangeError(message2);
+      throw new TypeError(message3);
+    throw new RangeError(message3);
   }
   return value;
 }
@@ -30594,7 +30594,7 @@ var _HMAC = class {
   }
 };
 var hmac = /* @__PURE__ */ (() => {
-  const hmac_ = ((hash, key, message2) => new _HMAC(hash, key).update(message2).digest());
+  const hmac_ = ((hash, key, message3) => new _HMAC(hash, key).update(message3).digest());
   hmac_.create = (hash, key) => new _HMAC(hash, key);
   return hmac_;
 })();
@@ -30904,14 +30904,14 @@ var sha256 = /* @__PURE__ */ createHasher(
   /* @__PURE__ */ oidNist(1)
 );
 
-// node_modules/jose/dist/webapi/util/base64url.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/util/base64url.js
 var base64url_exports = {};
 __export(base64url_exports, {
   decode: () => decode,
   encode: () => encode2
 });
 
-// node_modules/jose/dist/webapi/lib/buffer_utils.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/buffer_utils.js
 var encoder = new TextEncoder();
 var decoder = new TextDecoder();
 var MAX_INT32 = 2 ** 32;
@@ -30956,7 +30956,7 @@ function encode(string4) {
   return bytes;
 }
 
-// node_modules/jose/dist/webapi/lib/base64.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/base64.js
 function encodeBase64(input) {
   if (Uint8Array.prototype.toBase64) {
     return input.toBase64();
@@ -30980,7 +30980,7 @@ function decodeBase64(encoded) {
   return bytes;
 }
 
-// node_modules/jose/dist/webapi/util/base64url.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/util/base64url.js
 function decode(input) {
   if (Uint8Array.fromBase64) {
     return Uint8Array.fromBase64(typeof input === "string" ? input : decoder.decode(input), {
@@ -31009,7 +31009,7 @@ function encode2(input) {
   return encodeBase64(unencoded).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
-// node_modules/jose/dist/webapi/lib/crypto_key.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/crypto_key.js
 var unusable = (name, prop = "algorithm.name") => new TypeError(`CryptoKey does not support this operation, its ${prop} must be ${name}`);
 var isAlgorithm = (algorithm2, name) => algorithm2.name === name;
 function getHashLength(hash) {
@@ -31147,7 +31147,7 @@ function checkEncCryptoKey(key, alg2, usage) {
   checkUsage(key, usage);
 }
 
-// node_modules/jose/dist/webapi/lib/invalid_key_input.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/invalid_key_input.js
 function message(msg, actual, ...types3) {
   types3 = types3.filter(Boolean);
   if (types3.length > 2) {
@@ -31172,12 +31172,12 @@ function message(msg, actual, ...types3) {
 var invalidKeyInput = (actual, ...types3) => message("Key must be ", actual, ...types3);
 var withAlg = (alg2, actual, ...types3) => message(`Key for the ${alg2} algorithm must be `, actual, ...types3);
 
-// node_modules/jose/dist/webapi/util/errors.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/util/errors.js
 var JOSEError = class extends Error {
   static code = "ERR_JOSE_GENERIC";
   code = "ERR_JOSE_GENERIC";
-  constructor(message2, options) {
-    super(message2, options);
+  constructor(message3, options) {
+    super(message3, options);
     this.name = this.constructor.name;
     Error.captureStackTrace?.(this, this.constructor);
   }
@@ -31188,8 +31188,8 @@ var JWTClaimValidationFailed = class extends JOSEError {
   claim;
   reason;
   payload;
-  constructor(message2, payload, claim = "unspecified", reason = "unspecified") {
-    super(message2, { cause: { claim, reason, payload } });
+  constructor(message3, payload, claim = "unspecified", reason = "unspecified") {
+    super(message3, { cause: { claim, reason, payload } });
     this.claim = claim;
     this.reason = reason;
     this.payload = payload;
@@ -31201,8 +31201,8 @@ var JWTExpired = class extends JOSEError {
   claim;
   reason;
   payload;
-  constructor(message2, payload, claim = "unspecified", reason = "unspecified") {
-    super(message2, { cause: { claim, reason, payload } });
+  constructor(message3, payload, claim = "unspecified", reason = "unspecified") {
+    super(message3, { cause: { claim, reason, payload } });
     this.claim = claim;
     this.reason = reason;
     this.payload = payload;
@@ -31219,8 +31219,8 @@ var JOSENotSupported = class extends JOSEError {
 var JWEDecryptionFailed = class extends JOSEError {
   static code = "ERR_JWE_DECRYPTION_FAILED";
   code = "ERR_JWE_DECRYPTION_FAILED";
-  constructor(message2 = "decryption operation failed", options) {
-    super(message2, options);
+  constructor(message3 = "decryption operation failed", options) {
+    super(message3, options);
   }
 };
 var JWEInvalid = class extends JOSEError {
@@ -31239,41 +31239,15 @@ var JWKInvalid = class extends JOSEError {
   static code = "ERR_JWK_INVALID";
   code = "ERR_JWK_INVALID";
 };
-var JWKSInvalid = class extends JOSEError {
-  static code = "ERR_JWKS_INVALID";
-  code = "ERR_JWKS_INVALID";
-};
-var JWKSNoMatchingKey = class extends JOSEError {
-  static code = "ERR_JWKS_NO_MATCHING_KEY";
-  code = "ERR_JWKS_NO_MATCHING_KEY";
-  constructor(message2 = "no applicable key found in the JSON Web Key Set", options) {
-    super(message2, options);
-  }
-};
-var JWKSMultipleMatchingKeys = class extends JOSEError {
-  [Symbol.asyncIterator];
-  static code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
-  code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
-  constructor(message2 = "multiple matching keys found in the JSON Web Key Set", options) {
-    super(message2, options);
-  }
-};
-var JWKSTimeout = class extends JOSEError {
-  static code = "ERR_JWKS_TIMEOUT";
-  code = "ERR_JWKS_TIMEOUT";
-  constructor(message2 = "request timed out", options) {
-    super(message2, options);
-  }
-};
 var JWSSignatureVerificationFailed = class extends JOSEError {
   static code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
   code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
-  constructor(message2 = "signature verification failed", options) {
-    super(message2, options);
+  constructor(message3 = "signature verification failed", options) {
+    super(message3, options);
   }
 };
 
-// node_modules/jose/dist/webapi/lib/is_key_like.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/is_key_like.js
 function assertCryptoKey(key) {
   if (!isCryptoKey(key)) {
     throw new Error("CryptoKey instance expected");
@@ -31291,7 +31265,7 @@ var isCryptoKey = (key) => {
 var isKeyObject = (key) => key?.[Symbol.toStringTag] === "KeyObject";
 var isKeyLike = (key) => isCryptoKey(key) || isKeyObject(key);
 
-// node_modules/jose/dist/webapi/lib/content_encryption.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/content_encryption.js
 function cekLength(alg2) {
   switch (alg2) {
     case "A128GCM":
@@ -31361,8 +31335,8 @@ async function cbcEncrypt(enc2, plaintext, cek, iv, aad) {
     name: "AES-CBC"
   }, encKey, plaintext));
   const macData = concat(aad, iv, ciphertext, uint64be(aad.length << 3));
-  const tag2 = await cbcHmacTag(macKey, macData, keySize);
-  return { ciphertext, tag: tag2, iv };
+  const tag3 = await cbcHmacTag(macKey, macData, keySize);
+  return { ciphertext, tag: tag3, iv };
 }
 async function timingSafeEqual(a, b) {
   if (!(a instanceof Uint8Array)) {
@@ -31382,13 +31356,13 @@ async function timingSafeEqual(a, b) {
   }
   return out === 0;
 }
-async function cbcDecrypt(enc2, cek, ciphertext, iv, tag2, aad) {
+async function cbcDecrypt(enc2, cek, ciphertext, iv, tag3, aad) {
   const { encKey, macKey, keySize } = await cbcKeySetup(enc2, cek, "decrypt");
   const macData = concat(aad, iv, ciphertext, uint64be(aad.length << 3));
   const expectedTag = await cbcHmacTag(macKey, macData, keySize);
   let macCheckPassed;
   try {
-    macCheckPassed = await timingSafeEqual(tag2, expectedTag);
+    macCheckPassed = await timingSafeEqual(tag3, expectedTag);
   } catch {
   }
   if (!macCheckPassed) {
@@ -31418,11 +31392,11 @@ async function gcmEncrypt(enc2, plaintext, cek, iv, aad) {
     name: "AES-GCM",
     tagLength: 128
   }, encKey, plaintext));
-  const tag2 = encrypted.slice(-16);
+  const tag3 = encrypted.slice(-16);
   const ciphertext = encrypted.slice(0, -16);
-  return { ciphertext, tag: tag2, iv };
+  return { ciphertext, tag: tag3, iv };
 }
-async function gcmDecrypt(enc2, cek, ciphertext, iv, tag2, aad) {
+async function gcmDecrypt(enc2, cek, ciphertext, iv, tag3, aad) {
   let encKey;
   if (cek instanceof Uint8Array) {
     encKey = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["decrypt"]);
@@ -31436,7 +31410,7 @@ async function gcmDecrypt(enc2, cek, ciphertext, iv, tag2, aad) {
       iv,
       name: "AES-GCM",
       tagLength: 128
-    }, encKey, concat(ciphertext, tag2)));
+    }, encKey, concat(ciphertext, tag3)));
   } catch {
     throw new JWEDecryptionFailed();
   }
@@ -31470,14 +31444,14 @@ async function encrypt(enc2, plaintext, cek, iv, aad) {
       throw new JOSENotSupported(unsupportedEnc);
   }
 }
-async function decrypt(enc2, cek, ciphertext, iv, tag2, aad) {
+async function decrypt(enc2, cek, ciphertext, iv, tag3, aad) {
   if (!isCryptoKey(cek) && !(cek instanceof Uint8Array)) {
     throw new TypeError(invalidKeyInput(cek, "CryptoKey", "KeyObject", "Uint8Array", "JSON Web Key"));
   }
   if (!iv) {
     throw new JWEInvalid("JWE Initialization Vector missing");
   }
-  if (!tag2) {
+  if (!tag3) {
     throw new JWEInvalid("JWE Authentication Tag missing");
   }
   checkIvLength(enc2, iv);
@@ -31487,19 +31461,19 @@ async function decrypt(enc2, cek, ciphertext, iv, tag2, aad) {
     case "A256CBC-HS512":
       if (cek instanceof Uint8Array)
         checkCekLength(cek, parseInt(enc2.slice(-3), 10));
-      return cbcDecrypt(enc2, cek, ciphertext, iv, tag2, aad);
+      return cbcDecrypt(enc2, cek, ciphertext, iv, tag3, aad);
     case "A128GCM":
     case "A192GCM":
     case "A256GCM":
       if (cek instanceof Uint8Array)
         checkCekLength(cek, parseInt(enc2.slice(1, 4), 10));
-      return gcmDecrypt(enc2, cek, ciphertext, iv, tag2, aad);
+      return gcmDecrypt(enc2, cek, ciphertext, iv, tag3, aad);
     default:
       throw new JOSENotSupported(unsupportedEnc);
   }
 }
 
-// node_modules/jose/dist/webapi/lib/helpers.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/helpers.js
 var unprotected = Symbol();
 function assertNotSet(value, name) {
   if (value) {
@@ -31518,7 +31492,7 @@ async function digest(algorithm2, data) {
   return new Uint8Array(await crypto.subtle.digest(subtleDigest, data));
 }
 
-// node_modules/jose/dist/webapi/lib/type_checks.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/type_checks.js
 var isObjectLike = (value) => typeof value === "object" && value !== null;
 function isObject(input) {
   if (!isObjectLike(input) || Object.prototype.toString.call(input) !== "[object Object]") {
@@ -31559,7 +31533,7 @@ var isPrivateJWK = (key) => key.kty !== "oct" && (key.kty === "AKP" && typeof ke
 var isPublicJWK = (key) => key.kty !== "oct" && key.d === void 0 && key.priv === void 0;
 var isSecretJWK = (key) => key.kty === "oct" && typeof key.k === "string";
 
-// node_modules/jose/dist/webapi/lib/aeskw.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/aeskw.js
 function checkKeySize(key, alg2) {
   if (key.algorithm.length !== parseInt(alg2.slice(1, 4), 10)) {
     throw new TypeError(`Invalid key size for alg: ${alg2}`);
@@ -31585,7 +31559,7 @@ async function unwrap(alg2, key, encryptedKey) {
   return new Uint8Array(await crypto.subtle.exportKey("raw", cryptoKeyCek));
 }
 
-// node_modules/jose/dist/webapi/lib/ecdhes.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/ecdhes.js
 function lengthAndInput(input) {
   return concat(uint32be(input.length), input);
 }
@@ -31636,7 +31610,7 @@ function allowed(key) {
   }
 }
 
-// node_modules/jose/dist/webapi/lib/pbes2kw.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/pbes2kw.js
 function getCryptoKey2(key, alg2) {
   if (key instanceof Uint8Array) {
     return crypto.subtle.importKey("raw", key, "PBKDF2", false, [
@@ -31675,7 +31649,7 @@ async function unwrap2(alg2, key, encryptedKey, p2c, p2s) {
   return unwrap(alg2.slice(-6), derived, encryptedKey);
 }
 
-// node_modules/jose/dist/webapi/lib/signing.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/signing.js
 function checkKeyLength(alg2, key) {
   if (alg2.startsWith("RS") || alg2.startsWith("PS")) {
     const { modulusLength } = key.algorithm;
@@ -31741,7 +31715,7 @@ async function verify(alg2, key, signature, data) {
   }
 }
 
-// node_modules/jose/dist/webapi/lib/rsaes.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/rsaes.js
 var subtleAlgorithm2 = (alg2) => {
   switch (alg2) {
     case "RSA-OAEP":
@@ -31764,7 +31738,7 @@ async function decrypt2(alg2, key, encryptedKey) {
   return new Uint8Array(await crypto.subtle.decrypt(subtleAlgorithm2(alg2), key, encryptedKey));
 }
 
-// node_modules/jose/dist/webapi/lib/jwk_to_key.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/jwk_to_key.js
 var unsupportedAlg = 'Invalid or unsupported JWK "alg" (Algorithm) Parameter value';
 function subtleMapping(jwk) {
   let algorithm2;
@@ -31872,30 +31846,30 @@ async function jwkToKey(jwk) {
   return crypto.subtle.importKey("jwk", keyData, algorithm2, jwk.ext ?? (jwk.d || jwk.priv ? false : true), jwk.key_ops ?? keyUsages);
 }
 
-// node_modules/jose/dist/webapi/lib/normalize_key.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/normalize_key.js
 var unusableForAlg = "given KeyObject instance cannot be used for this algorithm";
 var cache;
 var handleJWK = async (key, jwk, alg2, freeze2 = false) => {
   cache ||= /* @__PURE__ */ new WeakMap();
-  let cached2 = cache.get(key);
-  if (cached2?.[alg2]) {
-    return cached2[alg2];
+  let cached3 = cache.get(key);
+  if (cached3?.[alg2]) {
+    return cached3[alg2];
   }
   const cryptoKey = await jwkToKey({ ...jwk, alg: alg2 });
   if (freeze2)
     Object.freeze(key);
-  if (!cached2) {
+  if (!cached3) {
     cache.set(key, { [alg2]: cryptoKey });
   } else {
-    cached2[alg2] = cryptoKey;
+    cached3[alg2] = cryptoKey;
   }
   return cryptoKey;
 };
 var handleKeyObject = (keyObject, alg2) => {
   cache ||= /* @__PURE__ */ new WeakMap();
-  let cached2 = cache.get(keyObject);
-  if (cached2?.[alg2]) {
-    return cached2[alg2];
+  let cached3 = cache.get(keyObject);
+  if (cached3?.[alg2]) {
+    return cached3[alg2];
   }
   const isPublic = keyObject.type === "public";
   const extractable = isPublic ? true : false;
@@ -31968,12 +31942,12 @@ var handleKeyObject = (keyObject, alg2) => {
     }, extractable, [isPublic ? "verify" : "sign"]);
   }
   if (keyObject.asymmetricKeyType === "ec") {
-    const nist = /* @__PURE__ */ new Map([
+    const nist2 = /* @__PURE__ */ new Map([
       ["prime256v1", "P-256"],
       ["secp384r1", "P-384"],
       ["secp521r1", "P-521"]
     ]);
-    const namedCurve = nist.get(keyObject.asymmetricKeyDetails?.namedCurve);
+    const namedCurve = nist2.get(keyObject.asymmetricKeyDetails?.namedCurve);
     if (!namedCurve) {
       throw new TypeError(unusableForAlg);
     }
@@ -31994,10 +31968,10 @@ var handleKeyObject = (keyObject, alg2) => {
   if (!cryptoKey) {
     throw new TypeError(unusableForAlg);
   }
-  if (!cached2) {
+  if (!cached3) {
     cache.set(keyObject, { [alg2]: cryptoKey });
   } else {
-    cached2[alg2] = cryptoKey;
+    cached3[alg2] = cryptoKey;
   }
   return cryptoKey;
 };
@@ -32033,7 +32007,7 @@ async function normalizeKey(key, alg2) {
   throw new Error("unreachable");
 }
 
-// node_modules/jose/dist/webapi/key/import.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/key/import.js
 async function importJWK(jwk, alg2, options) {
   if (!isObject(jwk)) {
     throw new TypeError("JWK must be an object");
@@ -32069,7 +32043,7 @@ async function importJWK(jwk, alg2, options) {
   }
 }
 
-// node_modules/jose/dist/webapi/lib/key_to_jwk.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/key_to_jwk.js
 async function keyToJWK(key) {
   if (isKeyObject(key)) {
     if (key.type === "secret") {
@@ -32098,12 +32072,12 @@ async function keyToJWK(key) {
   return jwk;
 }
 
-// node_modules/jose/dist/webapi/key/export.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/key/export.js
 async function exportJWK(key) {
   return keyToJWK(key);
 }
 
-// node_modules/jose/dist/webapi/lib/aesgcmkw.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/aesgcmkw.js
 async function wrap3(alg2, key, cek, iv) {
   const jweAlgorithm = alg2.slice(0, 7);
   const wrapped = await encrypt(jweAlgorithm, cek, key, iv, new Uint8Array());
@@ -32113,12 +32087,12 @@ async function wrap3(alg2, key, cek, iv) {
     tag: encode2(wrapped.tag)
   };
 }
-async function unwrap3(alg2, key, encryptedKey, iv, tag2) {
+async function unwrap3(alg2, key, encryptedKey, iv, tag3) {
   const jweAlgorithm = alg2.slice(0, 7);
-  return decrypt(jweAlgorithm, key, encryptedKey, iv, tag2, new Uint8Array());
+  return decrypt(jweAlgorithm, key, encryptedKey, iv, tag3, new Uint8Array());
 }
 
-// node_modules/jose/dist/webapi/lib/key_management.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/key_management.js
 var unsupportedAlgHeader = 'Invalid or unsupported "alg" (JWE Algorithm) header value';
 function assertEncryptedKey(encryptedKey) {
   if (encryptedKey === void 0)
@@ -32201,9 +32175,9 @@ async function decryptKeyManagement(alg2, key, encryptedKey, joseHeader, options
         throw new JWEInvalid(`JOSE Header "tag" (Authentication Tag) missing or invalid`);
       let iv;
       iv = decodeBase64url(joseHeader.iv, "iv", JWEInvalid);
-      let tag2;
-      tag2 = decodeBase64url(joseHeader.tag, "tag", JWEInvalid);
-      return unwrap3(alg2, key, encryptedKey, iv, tag2);
+      let tag3;
+      tag3 = decodeBase64url(joseHeader.tag, "tag", JWEInvalid);
+      return unwrap3(alg2, key, encryptedKey, iv, tag3);
     }
     default: {
       throw new JOSENotSupported(unsupportedAlgHeader);
@@ -32291,7 +32265,7 @@ async function encryptKeyManagement(alg2, enc2, key, providedCek, providedParame
   return { cek, encryptedKey, parameters };
 }
 
-// node_modules/jose/dist/webapi/lib/validate_crit.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/validate_crit.js
 function validateCrit(Err, recognizedDefault, recognizedOption, protectedHeader, joseHeader) {
   if (joseHeader.crit !== void 0 && protectedHeader?.crit === void 0) {
     throw new Err('"crit" (Critical) Header Parameter MUST be integrity protected');
@@ -32322,7 +32296,7 @@ function validateCrit(Err, recognizedDefault, recognizedOption, protectedHeader,
   return new Set(protectedHeader.crit);
 }
 
-// node_modules/jose/dist/webapi/lib/validate_algorithms.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/validate_algorithms.js
 function validateAlgorithms(option, algorithms) {
   if (algorithms !== void 0 && (!Array.isArray(algorithms) || algorithms.some((s) => typeof s !== "string"))) {
     throw new TypeError(`"${option}" option must be an array of strings`);
@@ -32333,7 +32307,7 @@ function validateAlgorithms(option, algorithms) {
   return new Set(algorithms);
 }
 
-// node_modules/jose/dist/webapi/lib/check_key_type.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/check_key_type.js
 var tag = (key) => key?.[Symbol.toStringTag];
 var jwkMatchesOp = (alg2, key, usage) => {
   if (key.use !== void 0) {
@@ -32453,7 +32427,7 @@ function checkKeyType(alg2, key, usage) {
   }
 }
 
-// node_modules/jose/dist/webapi/lib/deflate.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/deflate.js
 function supported(name) {
   if (typeof globalThis[name] === "undefined") {
     throw new JOSENotSupported(`JWE "zip" (Compression Algorithm) Header Parameter requires the ${name} API.`);
@@ -32501,7 +32475,7 @@ async function decompress(input, maxLength) {
   return concat(...chunks);
 }
 
-// node_modules/jose/dist/webapi/jwe/flattened/decrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwe/flattened/decrypt.js
 async function flattenedDecrypt(jwe, key, options) {
   if (!isObject(jwe)) {
     throw new JWEInvalid("Flattened JWE must be an object");
@@ -32593,12 +32567,12 @@ async function flattenedDecrypt(jwe, key, options) {
     cek = generateCek(enc2);
   }
   let iv;
-  let tag2;
+  let tag3;
   if (jwe.iv !== void 0) {
     iv = decodeBase64url(jwe.iv, "iv", JWEInvalid);
   }
   if (jwe.tag !== void 0) {
-    tag2 = decodeBase64url(jwe.tag, "tag", JWEInvalid);
+    tag3 = decodeBase64url(jwe.tag, "tag", JWEInvalid);
   }
   const protectedHeader = jwe.protected !== void 0 ? encode(jwe.protected) : new Uint8Array();
   let additionalData;
@@ -32608,7 +32582,7 @@ async function flattenedDecrypt(jwe, key, options) {
     additionalData = protectedHeader;
   }
   const ciphertext = decodeBase64url(jwe.ciphertext, "ciphertext", JWEInvalid);
-  const plaintext = await decrypt(enc2, cek, ciphertext, iv, tag2, additionalData);
+  const plaintext = await decrypt(enc2, cek, ciphertext, iv, tag3, additionalData);
   const result = { plaintext };
   if (joseHeader.zip === "DEF") {
     const maxDecompressedLength = options?.maxDecompressedLength ?? 25e4;
@@ -32642,7 +32616,7 @@ async function flattenedDecrypt(jwe, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/jwe/compact/decrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwe/compact/decrypt.js
 async function compactDecrypt(jwe, key, options) {
   if (jwe instanceof Uint8Array) {
     jwe = decoder.decode(jwe);
@@ -32650,7 +32624,7 @@ async function compactDecrypt(jwe, key, options) {
   if (typeof jwe !== "string") {
     throw new JWEInvalid("Compact JWE must be a string or Uint8Array");
   }
-  const { 0: protectedHeader, 1: encryptedKey, 2: iv, 3: ciphertext, 4: tag2, length } = jwe.split(".");
+  const { 0: protectedHeader, 1: encryptedKey, 2: iv, 3: ciphertext, 4: tag3, length } = jwe.split(".");
   if (length !== 5) {
     throw new JWEInvalid("Invalid Compact JWE");
   }
@@ -32658,7 +32632,7 @@ async function compactDecrypt(jwe, key, options) {
     ciphertext,
     iv: iv || void 0,
     protected: protectedHeader,
-    tag: tag2 || void 0,
+    tag: tag3 || void 0,
     encrypted_key: encryptedKey || void 0
   }, key, options);
   const result = { plaintext: decrypted.plaintext, protectedHeader: decrypted.protectedHeader };
@@ -32668,7 +32642,7 @@ async function compactDecrypt(jwe, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/jwe/flattened/encrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwe/flattened/encrypt.js
 var FlattenedEncrypt = class {
   #plaintext;
   #protectedHeader;
@@ -32792,15 +32766,15 @@ var FlattenedEncrypt = class {
         throw new JWEInvalid("Failed to compress plaintext", { cause });
       });
     }
-    const { ciphertext, tag: tag2, iv } = await encrypt(enc2, plaintext, cek, this.#iv, additionalData);
+    const { ciphertext, tag: tag3, iv } = await encrypt(enc2, plaintext, cek, this.#iv, additionalData);
     const jwe = {
       ciphertext: encode2(ciphertext)
     };
     if (iv) {
       jwe.iv = encode2(iv);
     }
-    if (tag2) {
-      jwe.tag = encode2(tag2);
+    if (tag3) {
+      jwe.tag = encode2(tag3);
     }
     if (encryptedKey) {
       jwe.encrypted_key = encode2(encryptedKey);
@@ -32821,7 +32795,7 @@ var FlattenedEncrypt = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jws/flattened/verify.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jws/flattened/verify.js
 async function flattenedVerify(jws, key, options) {
   if (!isObject(jws)) {
     throw new JWSInvalid("Flattened JWS must be an object");
@@ -32914,7 +32888,7 @@ async function flattenedVerify(jws, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/jws/compact/verify.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jws/compact/verify.js
 async function compactVerify(jws, key, options) {
   if (jws instanceof Uint8Array) {
     jws = decoder.decode(jws);
@@ -32934,7 +32908,7 @@ async function compactVerify(jws, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/lib/jwt_claims_set.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/lib/jwt_claims_set.js
 var epoch = (date4) => Math.floor(date4.getTime() / 1e3);
 var minute = 60;
 var hour = minute * 60;
@@ -32949,47 +32923,47 @@ function secs(str) {
   }
   const value = parseFloat(matched[2]);
   const unit = matched[3].toLowerCase();
-  let numericDate;
+  let numericDate2;
   switch (unit) {
     case "sec":
     case "secs":
     case "second":
     case "seconds":
     case "s":
-      numericDate = Math.round(value);
+      numericDate2 = Math.round(value);
       break;
     case "minute":
     case "minutes":
     case "min":
     case "mins":
     case "m":
-      numericDate = Math.round(value * minute);
+      numericDate2 = Math.round(value * minute);
       break;
     case "hour":
     case "hours":
     case "hr":
     case "hrs":
     case "h":
-      numericDate = Math.round(value * hour);
+      numericDate2 = Math.round(value * hour);
       break;
     case "day":
     case "days":
     case "d":
-      numericDate = Math.round(value * day);
+      numericDate2 = Math.round(value * day);
       break;
     case "week":
     case "weeks":
     case "w":
-      numericDate = Math.round(value * week);
+      numericDate2 = Math.round(value * week);
       break;
     default:
-      numericDate = Math.round(value * year);
+      numericDate2 = Math.round(value * year);
       break;
   }
   if (matched[1] === "-" || matched[4] === "ago") {
-    return -numericDate;
+    return -numericDate2;
   }
-  return numericDate;
+  return numericDate2;
 }
 function validateInput(label, input) {
   if (!Number.isFinite(input)) {
@@ -33159,7 +33133,7 @@ var JWTClaimsBuilder = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jwt/verify.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwt/verify.js
 async function jwtVerify(jwt, key, options) {
   const verified = await compactVerify(jwt, key, options);
   if (verified.protectedHeader.crit?.includes("b64") && verified.protectedHeader.b64 === false) {
@@ -33173,7 +33147,7 @@ async function jwtVerify(jwt, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/jwt/decrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwt/decrypt.js
 async function jwtDecrypt(jwt, key, options) {
   const decrypted = await compactDecrypt(jwt, key, options);
   const payload = validateClaimsSet(decrypted.protectedHeader, decrypted.plaintext, options);
@@ -33194,7 +33168,7 @@ async function jwtDecrypt(jwt, key, options) {
   return result;
 }
 
-// node_modules/jose/dist/webapi/jwe/compact/encrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwe/compact/encrypt.js
 var CompactEncrypt = class {
   #flattened;
   constructor(plaintext) {
@@ -33222,7 +33196,7 @@ var CompactEncrypt = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jws/flattened/sign.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jws/flattened/sign.js
 var FlattenedSign = class {
   #payload;
   #protectedHeader;
@@ -33302,7 +33276,7 @@ var FlattenedSign = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jws/compact/sign.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jws/compact/sign.js
 var CompactSign = class {
   #flattened;
   constructor(payload) {
@@ -33321,7 +33295,7 @@ var CompactSign = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jwt/sign.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwt/sign.js
 var SignJWT = class {
   #protectedHeader;
   #jwt;
@@ -33361,16 +33335,16 @@ var SignJWT = class {
     return this;
   }
   async sign(key, options) {
-    const sig = new CompactSign(this.#jwt.data());
-    sig.setProtectedHeader(this.#protectedHeader);
+    const sig2 = new CompactSign(this.#jwt.data());
+    sig2.setProtectedHeader(this.#protectedHeader);
     if (Array.isArray(this.#protectedHeader?.crit) && this.#protectedHeader.crit.includes("b64") && this.#protectedHeader.b64 === false) {
       throw new JWTInvalid("JWTs MUST NOT use unencoded payload");
     }
-    return sig.sign(key, options);
+    return sig2.sign(key, options);
   }
 };
 
-// node_modules/jose/dist/webapi/jwt/encrypt.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwt/encrypt.js
 var EncryptJWT = class {
   #cek;
   #iv;
@@ -33467,7 +33441,7 @@ var EncryptJWT = class {
   }
 };
 
-// node_modules/jose/dist/webapi/jwk/thumbprint.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/jwk/thumbprint.js
 var check = (value, description) => {
   if (typeof value !== "string" || !value) {
     throw new JWKInvalid(`${description} missing or invalid`);
@@ -33520,285 +33494,7 @@ async function calculateJwkThumbprint(key, digestAlgorithm) {
   return encode2(await digest(digestAlgorithm, data));
 }
 
-// node_modules/jose/dist/webapi/jwks/local.js
-function getKtyFromAlg(alg2) {
-  switch (typeof alg2 === "string" && alg2.slice(0, 2)) {
-    case "RS":
-    case "PS":
-      return "RSA";
-    case "ES":
-      return "EC";
-    case "Ed":
-      return "OKP";
-    case "ML":
-      return "AKP";
-    default:
-      throw new JOSENotSupported('Unsupported "alg" value for a JSON Web Key Set');
-  }
-}
-function isJWKSLike(jwks) {
-  return jwks && typeof jwks === "object" && Array.isArray(jwks.keys) && jwks.keys.every(isJWKLike);
-}
-function isJWKLike(key) {
-  return isObject(key);
-}
-var LocalJWKSet = class {
-  #jwks;
-  #cached = /* @__PURE__ */ new WeakMap();
-  constructor(jwks) {
-    if (!isJWKSLike(jwks)) {
-      throw new JWKSInvalid("JSON Web Key Set malformed");
-    }
-    this.#jwks = structuredClone(jwks);
-  }
-  jwks() {
-    return this.#jwks;
-  }
-  async getKey(protectedHeader, token) {
-    const { alg: alg2, kid } = { ...protectedHeader, ...token?.header };
-    const kty = getKtyFromAlg(alg2);
-    const candidates = this.#jwks.keys.filter((jwk2) => {
-      let candidate = kty === jwk2.kty;
-      if (candidate && typeof kid === "string") {
-        candidate = kid === jwk2.kid;
-      }
-      if (candidate && (typeof jwk2.alg === "string" || kty === "AKP")) {
-        candidate = alg2 === jwk2.alg;
-      }
-      if (candidate && typeof jwk2.use === "string") {
-        candidate = jwk2.use === "sig";
-      }
-      if (candidate && Array.isArray(jwk2.key_ops)) {
-        candidate = jwk2.key_ops.includes("verify");
-      }
-      if (candidate) {
-        switch (alg2) {
-          case "ES256":
-            candidate = jwk2.crv === "P-256";
-            break;
-          case "ES384":
-            candidate = jwk2.crv === "P-384";
-            break;
-          case "ES512":
-            candidate = jwk2.crv === "P-521";
-            break;
-          case "Ed25519":
-          case "EdDSA":
-            candidate = jwk2.crv === "Ed25519";
-            break;
-        }
-      }
-      return candidate;
-    });
-    const { 0: jwk, length } = candidates;
-    if (length === 0) {
-      throw new JWKSNoMatchingKey();
-    }
-    if (length !== 1) {
-      const error3 = new JWKSMultipleMatchingKeys();
-      const _cached = this.#cached;
-      error3[Symbol.asyncIterator] = async function* () {
-        for (const jwk2 of candidates) {
-          try {
-            yield await importWithAlgCache(_cached, jwk2, alg2);
-          } catch {
-          }
-        }
-      };
-      throw error3;
-    }
-    return importWithAlgCache(this.#cached, jwk, alg2);
-  }
-};
-async function importWithAlgCache(cache3, jwk, alg2) {
-  const cached2 = cache3.get(jwk) || cache3.set(jwk, {}).get(jwk);
-  if (cached2[alg2] === void 0) {
-    const key = await importJWK({ ...jwk, ext: true }, alg2);
-    if (key instanceof Uint8Array || key.type !== "public") {
-      throw new JWKSInvalid("JSON Web Key Set members must be public keys");
-    }
-    cached2[alg2] = key;
-  }
-  return cached2[alg2];
-}
-function createLocalJWKSet(jwks) {
-  const set = new LocalJWKSet(jwks);
-  const localJWKSet = async (protectedHeader, token) => set.getKey(protectedHeader, token);
-  Object.defineProperties(localJWKSet, {
-    jwks: {
-      value: () => structuredClone(set.jwks()),
-      enumerable: false,
-      configurable: false,
-      writable: false
-    }
-  });
-  return localJWKSet;
-}
-
-// node_modules/jose/dist/webapi/jwks/remote.js
-function isCloudflareWorkers() {
-  return typeof WebSocketPair !== "undefined" || typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers" || typeof EdgeRuntime !== "undefined" && EdgeRuntime === "vercel";
-}
-var USER_AGENT;
-if (typeof navigator === "undefined" || !navigator.userAgent?.startsWith?.("Mozilla/5.0 ")) {
-  const NAME = "jose";
-  const VERSION = "v6.2.3";
-  USER_AGENT = `${NAME}/${VERSION}`;
-}
-var customFetch = Symbol();
-async function fetchJwks(url, headers, signal, fetchImpl = fetch) {
-  const response = await fetchImpl(url, {
-    method: "GET",
-    signal,
-    redirect: "manual",
-    headers
-  }).catch((err) => {
-    if (err.name === "TimeoutError") {
-      throw new JWKSTimeout();
-    }
-    throw err;
-  });
-  if (response.status !== 200) {
-    throw new JOSEError("Expected 200 OK from the JSON Web Key Set HTTP response");
-  }
-  try {
-    return await response.json();
-  } catch {
-    throw new JOSEError("Failed to parse the JSON Web Key Set HTTP response as JSON");
-  }
-}
-var jwksCache = Symbol();
-function isFreshJwksCache(input, cacheMaxAge) {
-  if (typeof input !== "object" || input === null) {
-    return false;
-  }
-  if (!("uat" in input) || typeof input.uat !== "number" || Date.now() - input.uat >= cacheMaxAge) {
-    return false;
-  }
-  if (!("jwks" in input) || !isObject(input.jwks) || !Array.isArray(input.jwks.keys) || !Array.prototype.every.call(input.jwks.keys, isObject)) {
-    return false;
-  }
-  return true;
-}
-var RemoteJWKSet = class {
-  #url;
-  #timeoutDuration;
-  #cooldownDuration;
-  #cacheMaxAge;
-  #jwksTimestamp;
-  #pendingFetch;
-  #headers;
-  #customFetch;
-  #local;
-  #cache;
-  constructor(url, options) {
-    if (!(url instanceof URL)) {
-      throw new TypeError("url must be an instance of URL");
-    }
-    this.#url = new URL(url.href);
-    this.#timeoutDuration = typeof options?.timeoutDuration === "number" ? options?.timeoutDuration : 5e3;
-    this.#cooldownDuration = typeof options?.cooldownDuration === "number" ? options?.cooldownDuration : 3e4;
-    this.#cacheMaxAge = typeof options?.cacheMaxAge === "number" ? options?.cacheMaxAge : 6e5;
-    this.#headers = new Headers(options?.headers);
-    if (USER_AGENT && !this.#headers.has("User-Agent")) {
-      this.#headers.set("User-Agent", USER_AGENT);
-    }
-    if (!this.#headers.has("accept")) {
-      this.#headers.set("accept", "application/json");
-      this.#headers.append("accept", "application/jwk-set+json");
-    }
-    this.#customFetch = options?.[customFetch];
-    if (options?.[jwksCache] !== void 0) {
-      this.#cache = options?.[jwksCache];
-      if (isFreshJwksCache(options?.[jwksCache], this.#cacheMaxAge)) {
-        this.#jwksTimestamp = this.#cache.uat;
-        this.#local = createLocalJWKSet(this.#cache.jwks);
-      }
-    }
-  }
-  pendingFetch() {
-    return !!this.#pendingFetch;
-  }
-  coolingDown() {
-    return typeof this.#jwksTimestamp === "number" ? Date.now() < this.#jwksTimestamp + this.#cooldownDuration : false;
-  }
-  fresh() {
-    return typeof this.#jwksTimestamp === "number" ? Date.now() < this.#jwksTimestamp + this.#cacheMaxAge : false;
-  }
-  jwks() {
-    return this.#local?.jwks();
-  }
-  async getKey(protectedHeader, token) {
-    if (!this.#local || !this.fresh()) {
-      await this.reload();
-    }
-    try {
-      return await this.#local(protectedHeader, token);
-    } catch (err) {
-      if (err instanceof JWKSNoMatchingKey) {
-        if (this.coolingDown() === false) {
-          await this.reload();
-          return this.#local(protectedHeader, token);
-        }
-      }
-      throw err;
-    }
-  }
-  async reload() {
-    if (this.#pendingFetch && isCloudflareWorkers()) {
-      this.#pendingFetch = void 0;
-    }
-    this.#pendingFetch ||= fetchJwks(this.#url.href, this.#headers, AbortSignal.timeout(this.#timeoutDuration), this.#customFetch).then((json) => {
-      this.#local = createLocalJWKSet(json);
-      if (this.#cache) {
-        this.#cache.uat = Date.now();
-        this.#cache.jwks = json;
-      }
-      this.#jwksTimestamp = Date.now();
-      this.#pendingFetch = void 0;
-    }).catch((err) => {
-      this.#pendingFetch = void 0;
-      throw err;
-    });
-    await this.#pendingFetch;
-  }
-};
-function createRemoteJWKSet(url, options) {
-  const set = new RemoteJWKSet(url, options);
-  const remoteJWKSet = async (protectedHeader, token) => set.getKey(protectedHeader, token);
-  Object.defineProperties(remoteJWKSet, {
-    coolingDown: {
-      get: () => set.coolingDown(),
-      enumerable: true,
-      configurable: false
-    },
-    fresh: {
-      get: () => set.fresh(),
-      enumerable: true,
-      configurable: false
-    },
-    reload: {
-      value: () => set.reload(),
-      enumerable: true,
-      configurable: false,
-      writable: false
-    },
-    reloading: {
-      get: () => set.pendingFetch(),
-      enumerable: true,
-      configurable: false
-    },
-    jwks: {
-      value: () => set.jwks(),
-      enumerable: true,
-      configurable: false,
-      writable: false
-    }
-  });
-  return remoteJWKSet;
-}
-
-// node_modules/jose/dist/webapi/util/decode_protected_header.js
+// node_modules/better-auth/node_modules/jose/dist/webapi/util/decode_protected_header.js
 function decodeProtectedHeader(token) {
   let protectedB64u;
   if (typeof token === "string") {
@@ -33826,34 +33522,6 @@ function decodeProtectedHeader(token) {
   } catch {
     throw new TypeError("Invalid Token or Protected Header formatting");
   }
-}
-
-// node_modules/jose/dist/webapi/util/decode_jwt.js
-function decodeJwt(jwt) {
-  if (typeof jwt !== "string")
-    throw new JWTInvalid("JWTs must use Compact JWS serialization, JWT must be a string");
-  const { 1: payload, length } = jwt.split(".");
-  if (length === 5)
-    throw new JWTInvalid("Only JWTs using Compact JWS serialization can be decoded");
-  if (length !== 3)
-    throw new JWTInvalid("Invalid JWT");
-  if (!payload)
-    throw new JWTInvalid("JWTs must contain a payload");
-  let decoded;
-  try {
-    decoded = decode(payload);
-  } catch {
-    throw new JWTInvalid("Failed to base64url decode the payload");
-  }
-  let result;
-  try {
-    result = JSON.parse(decoder.decode(decoded));
-  } catch {
-    throw new JWTInvalid("Failed to parse the decoded payload as JSON");
-  }
-  if (!isObject(result))
-    throw new JWTInvalid("Invalid JWT Claims Set");
-  return result;
 }
 
 // node_modules/better-auth/dist/crypto/jwt.mjs
@@ -34131,8 +33799,8 @@ var base64Url = {
 function createHash(algorithm2, encoding) {
   return {
     digest: async (input) => {
-      const encoder3 = new TextEncoder();
-      const data = typeof input === "string" ? encoder3.encode(input) : input;
+      const encoder4 = new TextEncoder();
+      const data = typeof input === "string" ? encoder4.encode(input) : input;
       const hashBuffer = await getWebcryptoSubtle().digest(algorithm2, data);
       if (encoding === "hex") {
         const hashArray = Array.from(new Uint8Array(hashBuffer));
@@ -34175,10 +33843,10 @@ function abytes2(value, length, title = "") {
     const prefix = title && `"${title}" `;
     const ofLen = needsLen ? ` of length ${length}` : "";
     const got = bytes ? `length=${len}` : `type=${typeof value}`;
-    const message2 = prefix + "expected Uint8Array" + ofLen + ", got " + got;
+    const message3 = prefix + "expected Uint8Array" + ofLen + ", got " + got;
     if (!bytes)
-      throw new TypeError(message2);
-    throw new RangeError(message2);
+      throw new TypeError(message3);
+    throw new RangeError(message3);
   }
   return value;
 }
@@ -35009,23 +34677,23 @@ var _poly1305_aead = (xorStream) => (key, nonce, AAD) => {
       output.set(plaintext);
       const oPlain = output.subarray(0, -tagLength);
       xorStream(key, nonce, oPlain, oPlain, 1);
-      const tag2 = computeTag(xorStream, key, nonce, oPlain, AAD);
-      output.set(tag2, plength);
-      clean2(tag2);
+      const tag3 = computeTag(xorStream, key, nonce, oPlain, AAD);
+      output.set(tag3, plength);
+      clean2(tag3);
       return output;
     },
     decrypt(ciphertext, output) {
       output = getOutput(ciphertext.length - tagLength, output, false);
       const data = ciphertext.subarray(0, -tagLength);
       const passedTag = ciphertext.subarray(-tagLength);
-      const tag2 = computeTag(xorStream, key, nonce, data, AAD);
-      if (!equalBytes(passedTag, tag2)) {
-        clean2(tag2);
+      const tag3 = computeTag(xorStream, key, nonce, data, AAD);
+      if (!equalBytes(passedTag, tag3)) {
+        clean2(tag3);
         throw new Error("invalid tag");
       }
       output.set(ciphertext.subarray(0, -tagLength));
       xorStream(key, nonce, output, output, 1);
-      clean2(tag2);
+      clean2(tag3);
       return output;
     }
   };
@@ -35757,14 +35425,14 @@ function prefixIssues(path2, issues) {
     return iss;
   });
 }
-function unwrapMessage(message2) {
-  return typeof message2 === "string" ? message2 : message2?.message;
+function unwrapMessage(message3) {
+  return typeof message3 === "string" ? message3 : message3?.message;
 }
 function finalizeIssue(iss, ctx, config4) {
-  const message2 = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config4.customError?.(iss)) ?? unwrapMessage(config4.localeError?.(iss)) ?? "Invalid input";
+  const message3 = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config4.customError?.(iss)) ?? unwrapMessage(config4.localeError?.(iss)) ?? "Invalid input";
   const { inst: _inst, continue: _continue, input: _input, ...rest } = iss;
   rest.path ?? (rest.path = []);
-  rest.message = message2;
+  rest.message = message3;
   if (ctx?.reportInput) {
     rest.input = _input;
   }
@@ -37183,13 +36851,13 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     }
     return propValues;
   });
-  const isObject4 = isObject2;
+  const isObject5 = isObject2;
   const catchall = def.catchall;
   let value;
   inst._zod.parse = (payload, ctx) => {
     value ?? (value = _normalized.value);
     const input = payload.value;
-    if (!isObject4(input)) {
+    if (!isObject5(input)) {
       payload.issues.push({
         expected: "object",
         code: "invalid_type",
@@ -37316,7 +36984,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     return (payload, ctx) => fn(shape, payload, ctx);
   };
   let fastpass;
-  const isObject4 = isObject2;
+  const isObject5 = isObject2;
   const jit = !globalConfig.jitless;
   const allowsEval2 = allowsEval;
   const fastEnabled = jit && allowsEval2.value;
@@ -37325,7 +36993,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
   inst._zod.parse = (payload, ctx) => {
     value ?? (value = _normalized.value);
     const input = payload.value;
-    if (!isObject4(input)) {
+    if (!isObject5(input)) {
       payload.issues.push({
         expected: "object",
         code: "invalid_type",
@@ -41507,13 +41175,13 @@ var createRouter$1 = (endpoints, config4) => {
       return new Response(getHTML(schema2, openapi.scalar), { headers: { "Content-Type": "text/html" } });
     });
   }
-  const router11 = createRouter();
+  const router14 = createRouter();
   const middlewareRouter = createRouter();
   for (const endpoint of Object.values(endpoints)) {
     if (!endpoint.options || !endpoint.path) continue;
     if (endpoint.options?.metadata?.SERVER_ONLY) continue;
     const methods2 = Array.isArray(endpoint.options?.method) ? endpoint.options.method : [endpoint.options?.method];
-    for (const method of methods2) addRoute(router11, method, endpoint.path, endpoint);
+    for (const method of methods2) addRoute(router14, method, endpoint.path, endpoint);
   }
   if (config4?.routerMiddleware?.length) for (const { path: path2, middleware } of config4.routerMiddleware) addRoute(middlewareRouter, "*", path2, middleware);
   const basePath = config4?.basePath && config4.basePath !== "/" ? config4.basePath.replace(/\/+$/, "") : "";
@@ -41532,7 +41200,7 @@ var createRouter$1 = (endpoints, config4) => {
       status: 404,
       statusText: "Not Found"
     });
-    const route = findRoute(router11, request.method, path2);
+    const route = findRoute(router14, request.method, path2);
     if (path2.endsWith("/") !== route?.data?.path?.endsWith("/") && !config4?.skipTrailingSlashes) return new Response(null, {
       status: 404,
       statusText: "Not Found"
@@ -41745,8 +41413,8 @@ var binary = {
     if (!decoders.has(encoding)) {
       decoders.set(encoding, new TextDecoder(encoding));
     }
-    const decoder2 = decoders.get(encoding);
-    return decoder2.decode(data);
+    const decoder3 = decoders.get(encoding);
+    return decoder3.decode(data);
   },
   encode: encoder2.encode
 };
@@ -41791,7 +41459,7 @@ var hex = {
 
 // node_modules/@better-auth/utils/dist/hmac.mjs
 var createHMAC = (algorithm2 = "SHA-256", encoding = "none") => {
-  const hmac2 = {
+  const hmac3 = {
     importKey: async (key, keyUsage) => {
       return getWebcryptoSubtle().importKey(
         "raw",
@@ -41803,7 +41471,7 @@ var createHMAC = (algorithm2 = "SHA-256", encoding = "none") => {
     },
     sign: async (hmacKey, data) => {
       if (typeof hmacKey === "string") {
-        hmacKey = await hmac2.importKey(hmacKey, "sign");
+        hmacKey = await hmac3.importKey(hmacKey, "sign");
       }
       const signature = await getWebcryptoSubtle().sign(
         "HMAC",
@@ -41822,7 +41490,7 @@ var createHMAC = (algorithm2 = "SHA-256", encoding = "none") => {
     },
     verify: async (hmacKey, data, signature) => {
       if (typeof hmacKey === "string") {
-        hmacKey = await hmac2.importKey(hmacKey, "verify");
+        hmacKey = await hmac3.importKey(hmacKey, "verify");
       }
       if (encoding === "hex") {
         signature = hex.decode(signature);
@@ -41838,7 +41506,7 @@ var createHMAC = (algorithm2 = "SHA-256", encoding = "none") => {
       );
     }
   };
-  return hmac2;
+  return hmac3;
 };
 
 // node_modules/better-auth/dist/cookies/index.mjs
@@ -42032,8 +41700,8 @@ var StateError = class extends BetterAuthError {
   * Absent when the state could not be parsed at all.
   */
   errorURL;
-  constructor(message2, options) {
-    super(message2, options);
+  constructor(message3, options) {
+    super(message3, options);
     this.code = options.code;
     this.details = options.details;
     this.errorURL = options.errorURL;
@@ -42360,11 +42028,11 @@ function normalizePathname(requestUrl, basePath) {
 }
 
 // node_modules/@better-auth/core/dist/utils/deprecate.mjs
-function deprecate(fn, message2, logger3) {
+function deprecate(fn, message3, logger3) {
   let warned = false;
   return function(...args) {
     if (!warned) {
-      (logger3?.warn ?? console.warn)(`[Deprecation] ${message2}`);
+      (logger3?.warn ?? console.warn)(`[Deprecation] ${message3}`);
       warned = true;
     }
     return fn.apply(this, args);
@@ -43724,9 +43392,9 @@ var createInternalAdapter = (adapter, ctx) => {
     const now2 = Date.now();
     const validSessions = (safeJSONParse(listRaw) || []).filter((s) => s.expiresAt > now2);
     await Promise.all(validSessions.map(async ({ token }) => {
-      const cached2 = await secondaryStorage.get(token);
-      if (!cached2) return;
-      const parsed = safeJSONParse(cached2);
+      const cached3 = await secondaryStorage.get(token);
+      if (!cached3) return;
+      const parsed = safeJSONParse(cached3);
       if (!parsed) return;
       const sessionTTL = getTTLSeconds(parsed.session.expiresAt, now2);
       await secondaryStorage.set(token, JSON.stringify({
@@ -44285,9 +43953,9 @@ var createInternalAdapter = (adapter, ctx) => {
       const storageOption = getStorageOption(identifier, options.verification?.storeIdentifier);
       const storedIdentifier = await processIdentifier(identifier, storageOption);
       if (secondaryStorage) {
-        const cached2 = await secondaryStorage.get(`verification:${storedIdentifier}`);
-        if (cached2) {
-          const parsed = safeJSONParse(cached2);
+        const cached3 = await secondaryStorage.get(`verification:${storedIdentifier}`);
+        if (cached3) {
+          const parsed = safeJSONParse(cached3);
           if (parsed) return parsed;
         }
         if (storageOption && storageOption !== "plain") {
@@ -44362,10 +44030,10 @@ var createInternalAdapter = (adapter, ctx) => {
           });
         };
         for (const stored of identifiersToTry) {
-          const cached2 = await consumeCacheKey(`verification:${stored}`);
-          if (!cached2) continue;
+          const cached3 = await consumeCacheKey(`verification:${stored}`);
+          if (!cached3) continue;
           await Promise.all(identifiersToTry.filter((candidate) => candidate !== stored).map((candidate) => secondaryStorage.delete(`verification:${candidate}`)));
-          consumed = cached2;
+          consumed = cached3;
           break;
         }
       } else {
@@ -44465,9 +44133,9 @@ var createInternalAdapter = (adapter, ctx) => {
     updateVerificationByIdentifier: async (identifier, data) => {
       const storedIdentifier = await processIdentifier(identifier, getStorageOption(identifier, options.verification?.storeIdentifier));
       if (secondaryStorage) {
-        const cached2 = await secondaryStorage.get(`verification:${storedIdentifier}`);
-        if (cached2) {
-          const parsed = safeJSONParse(cached2);
+        const cached3 = await secondaryStorage.get(`verification:${storedIdentifier}`);
+        if (cached3) {
+          const parsed = safeJSONParse(cached3);
           if (parsed) {
             const updated = {
               ...parsed,
@@ -45698,8 +45366,8 @@ function getTimeout(options, controller) {
   };
 }
 var ValidationError2 = class _ValidationError extends Error {
-  constructor(issues, message2) {
-    super(message2 || JSON.stringify(issues, null, 2));
+  constructor(issues, message3) {
+    super(message3 || JSON.stringify(issues, null, 2));
     this.issues = issues;
     Object.setPrototypeOf(this, _ValidationError.prototype);
   }
@@ -46012,6 +45680,1475 @@ async function refreshAccessToken({ refreshToken: refreshToken2, options, tokenE
   return tokens;
 }
 
+// node_modules/jose/dist/webapi/lib/buffer_utils.js
+var encoder3 = new TextEncoder();
+var decoder2 = new TextDecoder();
+var strictDecoder = new TextDecoder("utf-8", { fatal: true });
+var MAX_INT322 = 2 ** 32;
+function concat2(...buffers) {
+  const size = buffers.reduce((acc, { length }) => acc + length, 0);
+  const buf = new Uint8Array(size);
+  let i = 0;
+  for (const buffer of buffers) {
+    buf.set(buffer, i);
+    i += buffer.length;
+  }
+  return buf;
+}
+function encode4(string4) {
+  const bytes = new Uint8Array(string4.length);
+  for (let i = 0; i < string4.length; i++) {
+    const code = string4.charCodeAt(i);
+    if (code > 127) {
+      throw new TypeError("non-ASCII string encountered in encode()");
+    }
+    bytes[i] = code;
+  }
+  return bytes;
+}
+
+// node_modules/jose/dist/webapi/lib/crypto_key.js
+var unusable2 = (name, prop = "algorithm.name") => new TypeError(`CryptoKey does not support this operation, its ${prop} must be ${name}`);
+function checkUsage2(key, usage) {
+  if (usage && !key.usages.includes(usage)) {
+    throw new TypeError(`CryptoKey does not support this operation, its usages must include ${usage}.`);
+  }
+}
+function checkModulusLength(alg2, key) {
+  const { modulusLength } = key.algorithm;
+  if (typeof modulusLength !== "number" || modulusLength < 2048) {
+    throw new TypeError(`${alg2} requires key modulusLength to be 2048 bits or larger`);
+  }
+}
+function checkCryptoKey(key, expected, usage) {
+  const algorithm2 = key.algorithm;
+  if (algorithm2.name !== expected.name) {
+    throw unusable2(expected.name);
+  }
+  if (expected.hash && algorithm2.hash?.name !== expected.hash) {
+    throw unusable2(expected.hash, "algorithm.hash");
+  }
+  if (expected.namedCurve && algorithm2.namedCurve !== expected.namedCurve) {
+    throw unusable2(expected.namedCurve, "algorithm.namedCurve");
+  }
+  if (expected.length !== void 0 && algorithm2.length !== expected.length) {
+    throw unusable2(expected.length, "algorithm.length");
+  }
+  checkUsage2(key, usage);
+}
+
+// node_modules/jose/dist/webapi/lib/invalid_key_input.js
+function message2(msg, actual, ...types3) {
+  if (types3.length > 2) {
+    const last = types3.pop();
+    msg += `one of type ${types3.join(", ")}, or ${last}.`;
+  } else if (types3.length === 2) {
+    msg += `one of type ${types3[0]} or ${types3[1]}.`;
+  } else {
+    msg += `of type ${types3[0]}.`;
+  }
+  if (actual == null) {
+    msg += ` Received ${actual}`;
+  } else if (typeof actual === "function" && actual.name) {
+    msg += ` Received function ${actual.name}`;
+  } else if (typeof actual === "object" && actual != null) {
+    if (actual.constructor?.name) {
+      msg += ` Received an instance of ${actual.constructor.name}`;
+    }
+  }
+  return msg;
+}
+var withAlg2 = (alg2, actual, ...types3) => message2(`Key for the ${alg2} algorithm must be `, actual, ...types3);
+
+// node_modules/jose/dist/webapi/util/errors.js
+var JOSEError2 = class extends Error {
+  static code = "ERR_JOSE_GENERIC";
+  code = "ERR_JOSE_GENERIC";
+  constructor(message3, options) {
+    super(message3, options);
+    this.name = this.constructor.name;
+    Error.captureStackTrace?.(this, this.constructor);
+  }
+};
+var JWTClaimValidationFailed2 = class extends JOSEError2 {
+  static code = "ERR_JWT_CLAIM_VALIDATION_FAILED";
+  code = "ERR_JWT_CLAIM_VALIDATION_FAILED";
+  claim;
+  reason;
+  payload;
+  constructor(message3, payload, claim = "unspecified", reason = "unspecified") {
+    super(message3, { cause: { claim, reason, payload } });
+    this.claim = claim;
+    this.reason = reason;
+    this.payload = payload;
+  }
+};
+var JWTExpired2 = class extends JOSEError2 {
+  static code = "ERR_JWT_EXPIRED";
+  code = "ERR_JWT_EXPIRED";
+  claim;
+  reason;
+  payload;
+  constructor(message3, payload, claim = "unspecified", reason = "unspecified") {
+    super(message3, { cause: { claim, reason, payload } });
+    this.claim = claim;
+    this.reason = reason;
+    this.payload = payload;
+  }
+};
+var JOSEAlgNotAllowed2 = class extends JOSEError2 {
+  static code = "ERR_JOSE_ALG_NOT_ALLOWED";
+  code = "ERR_JOSE_ALG_NOT_ALLOWED";
+};
+var JOSENotSupported2 = class extends JOSEError2 {
+  static code = "ERR_JOSE_NOT_SUPPORTED";
+  code = "ERR_JOSE_NOT_SUPPORTED";
+};
+var JWSInvalid2 = class extends JOSEError2 {
+  static code = "ERR_JWS_INVALID";
+  code = "ERR_JWS_INVALID";
+};
+var JWTInvalid2 = class extends JOSEError2 {
+  static code = "ERR_JWT_INVALID";
+  code = "ERR_JWT_INVALID";
+};
+var JWKSInvalid = class extends JOSEError2 {
+  static code = "ERR_JWKS_INVALID";
+  code = "ERR_JWKS_INVALID";
+};
+var JWKSNoMatchingKey = class extends JOSEError2 {
+  static code = "ERR_JWKS_NO_MATCHING_KEY";
+  code = "ERR_JWKS_NO_MATCHING_KEY";
+  constructor(message3 = "no applicable key found in the JSON Web Key Set", options) {
+    super(message3, options);
+  }
+};
+var JWKSMultipleMatchingKeys = class extends JOSEError2 {
+  [Symbol.asyncIterator] = async function* () {
+  };
+  static code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
+  code = "ERR_JWKS_MULTIPLE_MATCHING_KEYS";
+  constructor(message3 = "multiple matching keys found in the JSON Web Key Set", options) {
+    super(message3, options);
+  }
+};
+var JWKSTimeout = class extends JOSEError2 {
+  static code = "ERR_JWKS_TIMEOUT";
+  code = "ERR_JWKS_TIMEOUT";
+  constructor(message3 = "request timed out", options) {
+    super(message3, options);
+  }
+};
+var JWSSignatureVerificationFailed2 = class extends JOSEError2 {
+  static code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
+  code = "ERR_JWS_SIGNATURE_VERIFICATION_FAILED";
+  constructor(message3 = "signature verification failed", options) {
+    super(message3, options);
+  }
+};
+
+// node_modules/jose/dist/webapi/lib/is_key_like.js
+var isCryptoKey2 = (key) => {
+  if (key?.[Symbol.toStringTag] === "CryptoKey")
+    return true;
+  try {
+    return key instanceof CryptoKey;
+  } catch {
+    return false;
+  }
+};
+var isKeyObject2 = (key) => key?.[Symbol.toStringTag] === "KeyObject";
+var isKeyLike2 = (key) => isCryptoKey2(key) || isKeyObject2(key);
+
+// node_modules/jose/dist/webapi/lib/base64.js
+function encodeBase642(input) {
+  if (Uint8Array.prototype.toBase64) {
+    return input.toBase64();
+  }
+  const CHUNK_SIZE = 32768;
+  const arr = [];
+  for (let i = 0; i < input.length; i += CHUNK_SIZE) {
+    arr.push(String.fromCharCode.apply(null, input.subarray(i, i + CHUNK_SIZE)));
+  }
+  return btoa(arr.join(""));
+}
+function decodeBase642(encoded) {
+  if (Uint8Array.fromBase64) {
+    return Uint8Array.fromBase64(encoded);
+  }
+  const binary2 = atob(encoded);
+  const bytes = new Uint8Array(binary2.length);
+  for (let i = 0; i < binary2.length; i++) {
+    bytes[i] = binary2.charCodeAt(i);
+  }
+  return bytes;
+}
+
+// node_modules/jose/dist/webapi/util/base64url.js
+var invalid = "The input to be decoded is not correctly encoded.";
+function decode3(input) {
+  if (Uint8Array.fromBase64) {
+    try {
+      return Uint8Array.fromBase64(typeof input === "string" ? input : decoder2.decode(input), {
+        alphabet: "base64url"
+      });
+    } catch (cause) {
+      throw new TypeError(invalid, { cause });
+    }
+  }
+  let encoded = input;
+  if (encoded instanceof Uint8Array) {
+    encoded = decoder2.decode(encoded);
+  }
+  if (encoded.includes("+") || encoded.includes("/")) {
+    throw new TypeError(invalid);
+  }
+  encoded = encoded.replace(/-/g, "+").replace(/_/g, "/");
+  try {
+    return decodeBase642(encoded);
+  } catch {
+    throw new TypeError(invalid);
+  }
+}
+function encode5(input) {
+  let unencoded = input;
+  if (typeof unencoded === "string") {
+    unencoded = encoder3.encode(unencoded);
+  }
+  if (Uint8Array.prototype.toBase64) {
+    return unencoded.toBase64({ alphabet: "base64url", omitPadding: true });
+  }
+  return encodeBase642(unencoded).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+// node_modules/jose/dist/webapi/lib/type_checks.js
+function isObject3(input) {
+  if (typeof input !== "object" || input === null || Object.prototype.toString.call(input) !== "[object Object]") {
+    return false;
+  }
+  const prototype = Object.getPrototypeOf(input);
+  if (prototype === null) {
+    return true;
+  }
+  let proto = prototype;
+  while (Object.getPrototypeOf(proto) !== null) {
+    proto = Object.getPrototypeOf(proto);
+  }
+  return prototype === proto;
+}
+function isDisjoint2(...headers) {
+  const parameters = /* @__PURE__ */ new Set();
+  for (const header of headers) {
+    if (!header)
+      continue;
+    for (const parameter of Object.keys(header)) {
+      if (parameters.has(parameter)) {
+        return false;
+      }
+      parameters.add(parameter);
+    }
+  }
+  return true;
+}
+var isJWK2 = (key) => isObject3(key) && typeof key.kty === "string";
+var isPrivateJWK2 = (key) => key.kty !== "oct" && (key.kty === "AKP" && typeof key.priv === "string" || typeof key.d === "string");
+var isPublicJWK2 = (key) => key.kty !== "oct" && key.d === void 0 && key.priv === void 0;
+var isSecretJWK2 = (key) => key.kty === "oct" && typeof key.k === "string";
+
+// node_modules/jose/dist/webapi/lib/helpers.js
+var unprotected2 = Symbol();
+function assertNotSet2(value, name) {
+  if (value) {
+    throw new TypeError(`${name} can only be called once`);
+  }
+}
+function decodeBase64url2(value, label, ErrorClass) {
+  try {
+    return decode3(value);
+  } catch {
+    throw new ErrorClass(`Failed to base64url decode the ${label}`);
+  }
+}
+function encodeBase64url(value, label, ErrorClass) {
+  try {
+    return encode4(value);
+  } catch {
+    throw new ErrorClass(`The ${label} is not a valid base64url string`);
+  }
+}
+function parseJoseHeader(b64, ErrorClass, message3) {
+  let parsed;
+  try {
+    parsed = JSON.parse(strictDecoder.decode(decode3(b64)));
+  } catch {
+    throw new ErrorClass(message3);
+  }
+  if (!isObject3(parsed)) {
+    throw new ErrorClass(message3);
+  }
+  return parsed;
+}
+
+// node_modules/jose/dist/webapi/lib/jwk_to_key.js
+async function jwkToKey2(entry, jwk) {
+  if (jwk.kty === "RSA" && "oth" in jwk && jwk.oth !== void 0) {
+    throw new JOSENotSupported2('RSA JWK "oth" (Other Primes Info) Parameter value is not supported');
+  }
+  if (!entry.kty.includes(jwk.kty)) {
+    throw new JOSENotSupported2('Invalid or unsupported JWK "alg" (Algorithm) Parameter value');
+  }
+  const algorithm2 = entry.resolve?.({ kty: jwk.kty, crv: jwk.crv }) ?? entry.subtle;
+  const isPrivate = !!(jwk.d || jwk.priv);
+  const keyData = { ...jwk };
+  if (keyData.kty !== "AKP") {
+    delete keyData.alg;
+  }
+  delete keyData.use;
+  return crypto.subtle.importKey("jwk", keyData, algorithm2, jwk.ext ?? !isPrivate, jwk.key_ops ?? entry.usages[isPrivate ? 1 : 0]);
+}
+
+// node_modules/jose/dist/webapi/lib/key.js
+var tag2 = (key) => key[Symbol.toStringTag];
+var jwkMatchesOp2 = (entry, key, usage) => {
+  const { alg: alg2 } = entry;
+  if (key.use !== void 0) {
+    const expected = usage === "sign" || usage === "verify" ? "sig" : "enc";
+    if (key.use !== expected) {
+      throw new TypeError(`Invalid key for this operation, its "use" must be "${expected}" when present`);
+    }
+  }
+  if (key.alg !== void 0 && key.alg !== alg2) {
+    throw new TypeError(`Invalid key for this operation, its "alg" must be "${alg2}" when present`);
+  }
+  if (Array.isArray(key.key_ops)) {
+    const expectedKeyOp = usage === "encrypt" || usage === "decrypt" ? entry.ops?.[usage === "encrypt" ? 0 : 1] : usage;
+    if (expectedKeyOp && !key.key_ops.includes(expectedKeyOp)) {
+      throw new TypeError(`Invalid key for this operation, its "key_ops" must include "${expectedKeyOp}" when present`);
+    }
+  }
+};
+function checkKeyType2(entry, key, usage) {
+  const { alg: alg2, secret } = entry;
+  const privateKey = usage === "decrypt" || usage === "sign";
+  if (secret && key instanceof Uint8Array)
+    return [BYTES, key];
+  if (isJWK2(key)) {
+    if (secret ? !isSecretJWK2(key) : !(privateKey ? isPrivateJWK2(key) : isPublicJWK2(key))) {
+      throw new TypeError(secret ? `JSON Web Key for symmetric algorithms must have JWK "kty" (Key Type) equal to "oct" and the JWK "k" (Key Value) present` : `JSON Web Key for this operation must be a ${privateKey ? "private" : "public"} JWK`);
+    }
+    jwkMatchesOp2(entry, key, usage);
+    return [JWK, key];
+  }
+  if (!isKeyLike2(key)) {
+    throw new TypeError(secret ? withAlg2(alg2, key, "CryptoKey", "KeyObject", "JSON Web Key", "Uint8Array") : withAlg2(alg2, key, "CryptoKey", "KeyObject", "JSON Web Key"));
+  }
+  if (secret) {
+    if (key.type !== "secret") {
+      throw new TypeError(`${tag2(key)} instances for symmetric algorithms must be of type "secret"`);
+    }
+  } else {
+    if (key.type === "secret") {
+      throw new TypeError(`${tag2(key)} instances for asymmetric algorithms must not be of type "secret"`);
+    }
+    const expectedType = privateKey ? "private" : "public";
+    if ((key.type === "public" || key.type === "private") && key.type !== expectedType) {
+      const operation = usage === "sign" ? "signing" : usage === "verify" ? "verifying" : `${usage.slice(0, -1)}tion`;
+      throw new TypeError(`${tag2(key)} instances for asymmetric algorithm ${operation} must be of type "${expectedType}"`);
+    }
+  }
+  return isCryptoKey2(key) ? [CRYPTO, key] : [KEYOBJECT, key];
+}
+var BYTES = 0;
+var CRYPTO = 1;
+var KEYOBJECT = 2;
+var JWK = 3;
+var cache3;
+var nist = {
+  __proto__: null,
+  prime256v1: "P-256",
+  secp384r1: "P-384",
+  secp521r1: "P-521"
+};
+function cached2(key, alg2, value) {
+  cache3 ||= /* @__PURE__ */ new WeakMap();
+  const entry = cache3.get(key);
+  if (value) {
+    if (entry) {
+      entry[alg2] = value;
+    } else {
+      cache3.set(key, { [alg2]: value });
+    }
+  }
+  return value ?? entry?.[alg2];
+}
+var handleJWK2 = async (key, jwk, entry) => cached2(key, entry.alg) ?? cached2(key, entry.alg, await jwkToKey2(entry, { ...jwk, alg: entry.alg }));
+var handleKeyObject2 = (keyObject, entry) => {
+  const hit = cached2(keyObject, entry.alg);
+  if (hit)
+    return hit;
+  const isPublic = keyObject.type === "public";
+  const usages = entry.usages[isPublic ? 0 : 1];
+  const { asymmetricKeyType } = keyObject;
+  const crv = nist[keyObject.asymmetricKeyDetails?.namedCurve];
+  const params = entry.resolve?.({ crv, asymmetricKeyType }) ?? entry.subtle;
+  return cached2(keyObject, entry.alg, keyObject.toCryptoKey(params, isPublic, usages));
+};
+async function prepareKey(entry, key, usage) {
+  const tagged = checkKeyType2(entry, key, usage);
+  switch (tagged[0]) {
+    case BYTES:
+    case CRYPTO:
+      return tagged[1];
+    case JWK: {
+      const key2 = tagged[1];
+      if (key2.k) {
+        return decode3(key2.k);
+      }
+      if (!Object.isFrozen(key2)) {
+        const { key_ops } = key2;
+        if (Array.isArray(key_ops))
+          Object.freeze(key_ops);
+        Object.freeze(key2);
+      }
+      return handleJWK2(key2, key2, entry);
+    }
+    case KEYOBJECT: {
+      const keyObject = tagged[1];
+      if (keyObject.type === "secret") {
+        return keyObject.export();
+      }
+      if ("toCryptoKey" in keyObject && typeof keyObject.toCryptoKey === "function") {
+        return handleKeyObject2(keyObject, entry);
+      }
+      return handleJWK2(keyObject, keyObject.export({ format: "jwk" }), entry);
+    }
+  }
+}
+
+// node_modules/jose/dist/webapi/lib/key_descriptor.js
+function table(entries) {
+  const out = { __proto__: null };
+  for (const alg2 in entries) {
+    out[alg2] = { ...entries[alg2], alg: alg2 };
+  }
+  return out;
+}
+
+// node_modules/jose/dist/webapi/lib/jwe_algorithms.js
+var wrap4 = [
+  ["encrypt", "wrapKey"],
+  ["decrypt", "unwrapKey"]
+];
+var derive = [[], ["deriveBits"]];
+var none = [[], []];
+function rsaes(bits) {
+  return {
+    kty: ["RSA"],
+    subtle: { name: "RSA-OAEP", hash: `SHA-${bits}` },
+    usages: wrap4,
+    ops: ["wrapKey", "unwrapKey"]
+  };
+}
+function ecdh() {
+  return {
+    kty: ["EC", "OKP"],
+    subtle: { name: "ECDH" },
+    resolve: ({ kty, crv, asymmetricKeyType }) => {
+      if (crv === "X25519" || asymmetricKeyType === "x25519") {
+        return { name: "X25519" };
+      }
+      if (kty === "OKP") {
+        throw new JOSENotSupported2('Invalid or unsupported JWK "alg" (Algorithm) Parameter value');
+      }
+      return { name: "ECDH", namedCurve: crv };
+    },
+    usages: derive,
+    ops: [void 0, "deriveBits"]
+  };
+}
+function aeskw(bits, gcm = false) {
+  return {
+    kty: ["oct"],
+    secret: true,
+    subtle: { name: gcm ? "AES-GCM" : "AES-KW", length: bits },
+    usages: none,
+    ops: gcm ? ["encrypt", "decrypt"] : ["wrapKey", "unwrapKey"]
+  };
+}
+function pbes2() {
+  return {
+    kty: ["oct"],
+    secret: true,
+    subtle: { name: "PBKDF2" },
+    usages: none,
+    ops: ["deriveBits", "deriveBits"]
+  };
+}
+var JWE = table({
+  dir: {
+    kty: ["oct"],
+    secret: true,
+    subtle: { name: "AES-GCM" },
+    usages: none,
+    ops: ["encrypt", "decrypt"]
+  },
+  "RSA-OAEP": rsaes(1),
+  "RSA-OAEP-256": rsaes(256),
+  "RSA-OAEP-384": rsaes(384),
+  "RSA-OAEP-512": rsaes(512),
+  "ECDH-ES": ecdh(),
+  "ECDH-ES+A128KW": ecdh(),
+  "ECDH-ES+A192KW": ecdh(),
+  "ECDH-ES+A256KW": ecdh(),
+  A128KW: aeskw(128),
+  A192KW: aeskw(192),
+  A256KW: aeskw(256),
+  A128GCMKW: aeskw(128, true),
+  A192GCMKW: aeskw(192, true),
+  A256GCMKW: aeskw(256, true),
+  "PBES2-HS256+A128KW": pbes2(),
+  "PBES2-HS384+A192KW": pbes2(),
+  "PBES2-HS512+A256KW": pbes2()
+});
+var contentOps = ["encrypt", "decrypt"];
+function contentEncryption(bits, cbc = false) {
+  return {
+    kty: ["oct"],
+    secret: true,
+    subtle: { name: cbc ? "AES-CBC" : "AES-GCM", length: bits },
+    usages: none,
+    ops: contentOps,
+    cekBits: bits,
+    ivBits: cbc ? 128 : 96,
+    cbc
+  };
+}
+var ENC = table({
+  A128GCM: contentEncryption(128),
+  A192GCM: contentEncryption(192),
+  A256GCM: contentEncryption(256),
+  "A128CBC-HS256": contentEncryption(256, true),
+  "A192CBC-HS384": contentEncryption(384, true),
+  "A256CBC-HS512": contentEncryption(512, true)
+});
+function maybeJWEAlgorithm(alg2) {
+  return JWE[alg2];
+}
+
+// node_modules/jose/dist/webapi/lib/options.js
+var JWS_RECOGNIZED = { __proto__: null, b64: true };
+function validateAlgorithms2(option, algorithms) {
+  if (algorithms !== void 0 && (!Array.isArray(algorithms) || algorithms.some((s) => typeof s !== "string"))) {
+    throw new TypeError(`"${option}" option must be an array of strings`);
+  }
+  if (!algorithms) {
+    return void 0;
+  }
+  return new Set(algorithms);
+}
+function validateCritDuplicates(Err, protectedHeader) {
+  const { crit } = protectedHeader ?? {};
+  if (Array.isArray(crit) && new Set(crit).size !== crit.length) {
+    throw new Err('"crit" (Critical) Header Parameter MUST NOT contain duplicate values');
+  }
+}
+function validateCrit2(Err, recognizedDefault, recognizedOption, protectedHeader, joseHeader) {
+  if (joseHeader.crit !== void 0 && protectedHeader?.crit === void 0) {
+    throw new Err('"crit" (Critical) Header Parameter MUST be integrity protected');
+  }
+  if (!protectedHeader || protectedHeader.crit === void 0) {
+    return [];
+  }
+  if (!Array.isArray(protectedHeader.crit) || protectedHeader.crit.length === 0 || protectedHeader.crit.some((input) => typeof input !== "string" || input.length === 0)) {
+    throw new Err('"crit" (Critical) Header Parameter MUST be an array of non-empty strings when present');
+  }
+  const recognized = recognizedOption === void 0 ? recognizedDefault : { __proto__: null, ...recognizedOption, ...recognizedDefault };
+  for (const parameter of protectedHeader.crit) {
+    if (!(parameter in recognized)) {
+      throw new JOSENotSupported2(`Extension Header Parameter "${parameter}" is not recognized`);
+    }
+    if (!Object.hasOwn(joseHeader, parameter) || joseHeader[parameter] === void 0) {
+      throw new Err(`Extension Header Parameter "${parameter}" is missing`);
+    }
+    if (recognized[parameter] && (!Object.hasOwn(protectedHeader, parameter) || protectedHeader[parameter] === void 0)) {
+      throw new Err(`Extension Header Parameter "${parameter}" MUST be integrity protected`);
+    }
+  }
+  return protectedHeader.crit;
+}
+
+// node_modules/jose/dist/webapi/lib/signing.js
+async function getSigKey2(entry, key, usage) {
+  if (key instanceof Uint8Array) {
+    return crypto.subtle.importKey("raw", key, entry.subtle, false, [
+      usage
+    ]);
+  }
+  checkCryptoKey(key, entry.subtle, usage);
+  if (entry.minRsaBits)
+    checkModulusLength(entry.alg, key);
+  return key;
+}
+async function sign2(entry, key, data) {
+  const cryptoKey = await getSigKey2(entry, key, "sign");
+  const signature = await crypto.subtle.sign(entry.signing, cryptoKey, data);
+  return new Uint8Array(signature);
+}
+async function verify2(entry, key, signature, data) {
+  const cryptoKey = await getSigKey2(entry, key, "verify");
+  try {
+    return await crypto.subtle.verify(entry.signing, cryptoKey, signature, data);
+  } catch {
+    return false;
+  }
+}
+
+// node_modules/jose/dist/webapi/lib/jws_algorithms.js
+var sig = [["verify"], ["sign"]];
+function hmac2(bits) {
+  const subtle = { name: "HMAC", hash: `SHA-${bits}` };
+  return { kty: ["oct"], secret: true, subtle, signing: subtle, usages: sig };
+}
+function rsa(bits, saltLength) {
+  const name = saltLength ? "RSA-PSS" : "RSASSA-PKCS1-v1_5";
+  const subtle = { name, hash: `SHA-${bits}` };
+  return {
+    kty: ["RSA"],
+    subtle,
+    signing: saltLength ? { ...subtle, saltLength } : subtle,
+    usages: sig,
+    minRsaBits: 2048
+  };
+}
+function ecdsa(crv, bits) {
+  return {
+    kty: ["EC"],
+    crv,
+    subtle: { name: "ECDSA", namedCurve: crv },
+    signing: { name: "ECDSA", hash: `SHA-${bits}` },
+    usages: sig
+  };
+}
+function eddsa() {
+  const subtle = { name: "Ed25519" };
+  return {
+    kty: ["OKP"],
+    crv: "Ed25519",
+    subtle,
+    signing: subtle,
+    usages: sig
+  };
+}
+function mldsa(bits) {
+  const name = `ML-DSA-${bits}`;
+  const subtle = { name };
+  return {
+    kty: ["AKP"],
+    subtle,
+    signing: subtle,
+    usages: sig
+  };
+}
+var JWS = table({
+  HS256: hmac2(256),
+  HS384: hmac2(384),
+  HS512: hmac2(512),
+  RS256: rsa(256),
+  RS384: rsa(384),
+  RS512: rsa(512),
+  PS256: rsa(256, 32),
+  PS384: rsa(384, 48),
+  PS512: rsa(512, 64),
+  ES256: ecdsa("P-256", 256),
+  ES384: ecdsa("P-384", 384),
+  ES512: ecdsa("P-521", 512),
+  EdDSA: eddsa(),
+  Ed25519: eddsa(),
+  "ML-DSA-44": mldsa(44),
+  "ML-DSA-65": mldsa(65),
+  "ML-DSA-87": mldsa(87)
+});
+function jwsAlgorithm(alg2) {
+  const entry = JWS[alg2];
+  if (!entry) {
+    throw new JOSENotSupported2(`alg ${alg2} is not supported either by JOSE or your javascript runtime`);
+  }
+  return entry;
+}
+function maybeJWSAlgorithm(alg2) {
+  return JWS[alg2];
+}
+
+// node_modules/jose/dist/webapi/lib/jws_verify.js
+function prepareVerify(options) {
+  return [options && validateAlgorithms2("algorithms", options.algorithms), options?.crit];
+}
+async function verifySignature2(jws, shared, key) {
+  const { protected: encodedProtected, header, payload: inputPayload } = jws;
+  let parsedProt = {};
+  if (encodedProtected) {
+    parsedProt = parseJoseHeader(encodedProtected, JWSInvalid2, "JWS Protected Header is invalid");
+  }
+  let joseHeader;
+  if (header !== void 0) {
+    if (!isDisjoint2(parsedProt, header)) {
+      throw new JWSInvalid2("JWS Protected and JWS Unprotected Header Parameter names must be disjoint");
+    }
+    joseHeader = { ...parsedProt, ...header };
+  } else {
+    joseHeader = parsedProt;
+  }
+  const extensions = validateCrit2(JWSInvalid2, JWS_RECOGNIZED, shared[1], parsedProt, joseHeader);
+  let b64 = true;
+  if (extensions.includes("b64")) {
+    b64 = parsedProt.b64;
+    if (typeof b64 !== "boolean") {
+      throw new JWSInvalid2('The "b64" (base64url-encode payload) Header Parameter must be a boolean');
+    }
+  }
+  const { alg: alg2 } = joseHeader;
+  if (typeof alg2 !== "string" || !alg2) {
+    throw new JWSInvalid2('JWS "alg" (Algorithm) Header Parameter missing or invalid');
+  }
+  if (shared[0] && !shared[0].has(alg2)) {
+    throw new JOSEAlgNotAllowed2('"alg" (Algorithm) Header Parameter value not allowed');
+  }
+  if (b64) {
+    if (typeof inputPayload !== "string") {
+      throw new JWSInvalid2("JWS Payload must be a string");
+    }
+  } else if (typeof inputPayload !== "string" && !(inputPayload instanceof Uint8Array)) {
+    throw new JWSInvalid2("JWS Payload must be a string or an Uint8Array instance");
+  }
+  let resolvedKey = false;
+  if (typeof key === "function") {
+    key = await key(parsedProt, jws);
+    resolvedKey = true;
+  }
+  const entry = jwsAlgorithm(alg2);
+  const data = concat2(encodedProtected !== void 0 ? encode4(encodedProtected) : new Uint8Array(), encode4("."), typeof inputPayload === "string" ? b64 ? shared[2] ??= encodeBase64url(inputPayload, "payload", JWSInvalid2) : encoder3.encode(inputPayload) : inputPayload);
+  const signature = decodeBase64url2(jws.signature, "signature", JWSInvalid2);
+  const k = await prepareKey(entry, key, "verify");
+  const verified = await verify2(entry, k, signature, data);
+  if (!verified) {
+    throw new JWSSignatureVerificationFailed2();
+  }
+  let payload;
+  if (b64) {
+    payload = decodeBase64url2(inputPayload, "payload", JWSInvalid2);
+  } else if (typeof inputPayload === "string") {
+    payload = encoder3.encode(inputPayload);
+  } else {
+    payload = inputPayload;
+  }
+  return [payload, parsedProt, b64, k, resolvedKey];
+}
+async function verifyCompact(jws, shared, key) {
+  if (jws instanceof Uint8Array) {
+    jws = decoder2.decode(jws);
+  }
+  if (typeof jws !== "string") {
+    throw new JWSInvalid2("Compact JWS must be a string or Uint8Array");
+  }
+  const { 0: protectedHeader, 1: payload, 2: signature, length } = jws.split(".");
+  if (length !== 3) {
+    throw new JWSInvalid2("Invalid Compact JWS");
+  }
+  return verifySignature2({ payload, protected: protectedHeader, signature }, shared, key);
+}
+
+// node_modules/jose/dist/webapi/lib/jwt_claims_set.js
+var epoch2 = (date4) => Math.floor(date4.getTime() / 1e3);
+var multipliers = {
+  s: 1,
+  m: 60,
+  h: 3600,
+  d: 86400,
+  w: 604800,
+  y: 31557600
+};
+var REGEX3 = /^(\+|\-)? ?(\d+|\d+\.\d+) ?(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)(?: (ago|from now))?$/i;
+var checkFailed = "check_failed";
+function secs2(str) {
+  const matched = REGEX3.exec(str);
+  if (!matched || matched[4] && matched[1]) {
+    throw new TypeError("Invalid time period format");
+  }
+  const value = parseFloat(matched[2]);
+  const numericDate2 = Math.round(value * multipliers[matched[3][0].toLowerCase()]);
+  if (matched[1] === "-" || matched[4] === "ago") {
+    return -numericDate2;
+  }
+  return numericDate2;
+}
+function validateInput2(label, input) {
+  if (!Number.isFinite(input)) {
+    throw new TypeError(`Invalid ${label} input`);
+  }
+  return input;
+}
+function numericDate(value, label) {
+  if (typeof value === "number")
+    return validateInput2(label, value);
+  if (value instanceof Date)
+    return validateInput2(label, epoch2(value));
+  return epoch2(/* @__PURE__ */ new Date()) + secs2(value);
+}
+var normalizeTyp2 = (value) => {
+  if (value.includes("/")) {
+    return value.toLowerCase();
+  }
+  return `application/${value.toLowerCase()}`;
+};
+var checkAudiencePresence2 = (audPayload, audOption) => {
+  if (typeof audPayload === "string") {
+    return audOption.includes(audPayload);
+  }
+  if (Array.isArray(audPayload)) {
+    return audOption.some((aud) => audPayload.includes(aud));
+  }
+  return false;
+};
+function validateNumericDate(payload, claim, required2 = false) {
+  const value = payload[claim];
+  if (value === void 0 && !required2)
+    return void 0;
+  if (typeof value !== "number") {
+    throw new JWTClaimValidationFailed2(`"${claim}" claim must be a number`, payload, claim, "invalid");
+  }
+  return value;
+}
+function unexpectedClaim(payload, claim) {
+  throw new JWTClaimValidationFailed2(`unexpected "${claim}" claim value`, payload, claim, checkFailed);
+}
+function validateClaimsSet2(protectedHeader, encodedPayload, options = {}) {
+  let payload;
+  try {
+    payload = JSON.parse(strictDecoder.decode(encodedPayload));
+  } catch {
+  }
+  if (!isObject3(payload)) {
+    throw new JWTInvalid2("JWT Claims Set must be a top-level JSON object");
+  }
+  const { typ } = options;
+  if (typ && (typeof protectedHeader.typ !== "string" || normalizeTyp2(protectedHeader.typ) !== normalizeTyp2(typ))) {
+    throw new JWTClaimValidationFailed2('unexpected "typ" JWT header value', payload, "typ", checkFailed);
+  }
+  const { requiredClaims = [], issuer, subject, audience, maxTokenAge } = options;
+  const presenceCheck = [...requiredClaims];
+  if (maxTokenAge !== void 0)
+    presenceCheck.push("iat");
+  if (audience !== void 0)
+    presenceCheck.push("aud");
+  if (subject !== void 0)
+    presenceCheck.push("sub");
+  if (issuer !== void 0)
+    presenceCheck.push("iss");
+  for (const claim of new Set(presenceCheck.reverse())) {
+    if (!Object.hasOwn(payload, claim)) {
+      throw new JWTClaimValidationFailed2(`missing required "${claim}" claim`, payload, claim, "missing");
+    }
+  }
+  if (issuer !== void 0 && !(Array.isArray(issuer) ? issuer : [issuer]).includes(payload.iss)) {
+    unexpectedClaim(payload, "iss");
+  }
+  if (subject !== void 0 && payload.sub !== subject) {
+    unexpectedClaim(payload, "sub");
+  }
+  if (audience !== void 0 && !checkAudiencePresence2(payload.aud, typeof audience === "string" ? [audience] : audience)) {
+    unexpectedClaim(payload, "aud");
+  }
+  const { clockTolerance } = options;
+  let tolerance = 0;
+  if (typeof clockTolerance === "string") {
+    tolerance = secs2(clockTolerance);
+  } else if (clockTolerance !== void 0) {
+    if (typeof clockTolerance !== "number") {
+      throw new TypeError("Invalid clockTolerance option type");
+    }
+    tolerance = clockTolerance;
+  }
+  validateInput2("clockTolerance option", tolerance);
+  const { currentDate } = options;
+  const now2 = validateInput2("currentDate option", epoch2(currentDate || /* @__PURE__ */ new Date()));
+  const iat = validateNumericDate(payload, "iat", maxTokenAge !== void 0);
+  const nbf = validateNumericDate(payload, "nbf");
+  if (nbf !== void 0) {
+    if (nbf > now2 + tolerance) {
+      throw new JWTClaimValidationFailed2('"nbf" claim timestamp check failed', payload, "nbf", checkFailed);
+    }
+  }
+  const exp = validateNumericDate(payload, "exp");
+  if (exp !== void 0) {
+    if (exp <= now2 - tolerance) {
+      throw new JWTExpired2('"exp" claim timestamp check failed', payload, "exp", checkFailed);
+    }
+  }
+  if (maxTokenAge !== void 0) {
+    const age = now2 - iat;
+    const max = typeof maxTokenAge === "number" ? maxTokenAge : secs2(maxTokenAge);
+    if (age - tolerance > max) {
+      throw new JWTExpired2('"iat" claim timestamp check failed (too far in the past)', payload, "iat", checkFailed);
+    }
+    if (age < 0 - tolerance) {
+      throw new JWTClaimValidationFailed2('"iat" claim timestamp check failed (it should be in the past)', payload, "iat", checkFailed);
+    }
+  }
+  return payload;
+}
+var JWTClaimsBuilder2 = class {
+  #payload;
+  constructor(payload) {
+    if (!isObject3(payload)) {
+      throw new TypeError("JWT Claims Set MUST be an object");
+    }
+    this.#payload = structuredClone(payload);
+  }
+  data() {
+    return encoder3.encode(JSON.stringify(this.#payload));
+  }
+  get iss() {
+    return this.#payload.iss;
+  }
+  set iss(value) {
+    this.#payload.iss = value;
+  }
+  get sub() {
+    return this.#payload.sub;
+  }
+  set sub(value) {
+    this.#payload.sub = value;
+  }
+  get aud() {
+    return this.#payload.aud;
+  }
+  set aud(value) {
+    this.#payload.aud = value;
+  }
+  set jti(value) {
+    this.#payload.jti = value;
+  }
+  set nbf(value) {
+    this.#payload.nbf = numericDate(value, "setNotBefore");
+  }
+  set exp(value) {
+    this.#payload.exp = numericDate(value, "setExpirationTime");
+  }
+  set iat(value) {
+    if (value === void 0) {
+      this.#payload.iat = epoch2(/* @__PURE__ */ new Date());
+    } else if (typeof value === "string") {
+      this.#payload.iat = validateInput2("setIssuedAt", epoch2(/* @__PURE__ */ new Date()) + secs2(value));
+    } else {
+      this.#payload.iat = numericDate(value, "setIssuedAt");
+    }
+  }
+};
+
+// node_modules/jose/dist/webapi/jwt/verify.js
+async function jwtVerify2(jwt, key, options) {
+  const verified = await verifyCompact(jwt, prepareVerify(options), key);
+  if (!verified[2]) {
+    throw new JWTInvalid2("JWTs MUST NOT use unencoded payload");
+  }
+  const payload = validateClaimsSet2(verified[1], verified[0], options);
+  const result = { payload, protectedHeader: verified[1] };
+  if (typeof key === "function") {
+    return { ...result, key: verified[3] };
+  }
+  return result;
+}
+
+// node_modules/jose/dist/webapi/lib/jws_sign.js
+function unencodedPayload(protectedHeader) {
+  return protectedHeader?.b64 === false && Array.isArray(protectedHeader.crit) && protectedHeader.crit.includes("b64");
+}
+async function createSignature(input, key) {
+  const { protectedHeader, unprotectedHeader } = input;
+  if (!protectedHeader && !unprotectedHeader) {
+    throw new JWSInvalid2("either setProtectedHeader or setUnprotectedHeader must be called before #sign()");
+  }
+  if (!isDisjoint2(protectedHeader, unprotectedHeader)) {
+    throw new JWSInvalid2("JWS Protected and JWS Unprotected Header Parameter names must be disjoint");
+  }
+  const joseHeader = { ...protectedHeader, ...unprotectedHeader };
+  validateCritDuplicates(JWSInvalid2, protectedHeader);
+  const extensions = validateCrit2(JWSInvalid2, JWS_RECOGNIZED, input.crit, protectedHeader, joseHeader);
+  let b64 = true;
+  if (extensions.includes("b64")) {
+    b64 = protectedHeader.b64;
+    if (typeof b64 !== "boolean") {
+      throw new JWSInvalid2('The "b64" (base64url-encode payload) Header Parameter must be a boolean');
+    }
+  }
+  const { alg: alg2 } = joseHeader;
+  if (typeof alg2 !== "string" || !alg2) {
+    throw new JWSInvalid2('JWS "alg" (Algorithm) Header Parameter missing or invalid');
+  }
+  const entry = jwsAlgorithm(alg2);
+  let payloadS;
+  let payloadB;
+  if (b64) {
+    const encoded = input.encoded ??= [];
+    encoded[0] ??= encode5(input.payload);
+    encoded[1] ??= encode4(encoded[0]);
+    payloadS = encoded[0];
+    payloadB = encoded[1];
+  } else {
+    payloadB = input.payload;
+    payloadS = "";
+  }
+  let protectedHeaderString;
+  let protectedHeaderBytes;
+  if (protectedHeader) {
+    protectedHeaderString = encode5(JSON.stringify(protectedHeader));
+    protectedHeaderBytes = encode4(protectedHeaderString);
+  } else {
+    protectedHeaderString = "";
+    protectedHeaderBytes = new Uint8Array();
+  }
+  const data = concat2(protectedHeaderBytes, encode4("."), payloadB);
+  const k = await prepareKey(entry, key, "sign");
+  const signature = await sign2(entry, k, data);
+  const jws = {
+    signature: encode5(signature),
+    payload: payloadS
+  };
+  if (protectedHeader) {
+    jws.protected = protectedHeaderString;
+  }
+  if (unprotectedHeader) {
+    jws.header = unprotectedHeader;
+  }
+  return jws;
+}
+
+// node_modules/jose/dist/webapi/jws/flattened/sign.js
+var FlattenedSign2 = class {
+  #payload;
+  #protectedHeader;
+  #unprotectedHeader;
+  constructor(payload) {
+    if (!(payload instanceof Uint8Array)) {
+      throw new TypeError("payload must be an instance of Uint8Array");
+    }
+    this.#payload = payload;
+  }
+  setProtectedHeader(protectedHeader) {
+    assertNotSet2(this.#protectedHeader, "setProtectedHeader");
+    this.#protectedHeader = protectedHeader;
+    return this;
+  }
+  setUnprotectedHeader(unprotectedHeader) {
+    assertNotSet2(this.#unprotectedHeader, "setUnprotectedHeader");
+    this.#unprotectedHeader = unprotectedHeader;
+    return this;
+  }
+  async sign(key, options) {
+    return createSignature({
+      payload: this.#payload,
+      protectedHeader: this.#protectedHeader,
+      unprotectedHeader: this.#unprotectedHeader,
+      crit: options?.crit
+    }, key);
+  }
+};
+
+// node_modules/jose/dist/webapi/jws/compact/sign.js
+var CompactSign2 = class {
+  #flattened;
+  #protectedHeader;
+  constructor(payload) {
+    this.#flattened = new FlattenedSign2(payload);
+  }
+  setProtectedHeader(protectedHeader) {
+    this.#flattened.setProtectedHeader(protectedHeader);
+    this.#protectedHeader = protectedHeader;
+    return this;
+  }
+  async sign(key, options) {
+    if (unencodedPayload(this.#protectedHeader)) {
+      throw new TypeError("use the flattened module for creating JWS with b64: false");
+    }
+    const jws = await this.#flattened.sign(key, options);
+    return `${jws.protected}.${jws.payload}.${jws.signature}`;
+  }
+};
+
+// node_modules/jose/dist/webapi/jwt/sign.js
+var SignJWT2 = class {
+  #protectedHeader;
+  #jwt;
+  constructor(payload = {}) {
+    this.#jwt = new JWTClaimsBuilder2(payload);
+  }
+  setIssuer(issuer) {
+    this.#jwt.iss = issuer;
+    return this;
+  }
+  setSubject(subject) {
+    this.#jwt.sub = subject;
+    return this;
+  }
+  setAudience(audience) {
+    this.#jwt.aud = audience;
+    return this;
+  }
+  setJti(jwtId) {
+    this.#jwt.jti = jwtId;
+    return this;
+  }
+  setNotBefore(input) {
+    this.#jwt.nbf = input;
+    return this;
+  }
+  setExpirationTime(input) {
+    this.#jwt.exp = input;
+    return this;
+  }
+  setIssuedAt(input) {
+    this.#jwt.iat = input;
+    return this;
+  }
+  setProtectedHeader(protectedHeader) {
+    this.#protectedHeader = protectedHeader;
+    return this;
+  }
+  async sign(key, options) {
+    const sig2 = new CompactSign2(this.#jwt.data());
+    sig2.setProtectedHeader(this.#protectedHeader);
+    if (unencodedPayload(this.#protectedHeader)) {
+      throw new JWTInvalid2("JWTs MUST NOT use unencoded payload");
+    }
+    return sig2.sign(key, options);
+  }
+};
+
+// node_modules/jose/dist/webapi/lib/key_algorithm.js
+function keyAlgorithm(alg2) {
+  const entry = typeof alg2 === "string" ? maybeJWSAlgorithm(alg2) ?? maybeJWEAlgorithm(alg2) : void 0;
+  if (!entry) {
+    throw new JOSENotSupported2('Invalid or unsupported JWK "alg" (Algorithm) Parameter value');
+  }
+  return entry;
+}
+
+// node_modules/jose/dist/webapi/jwks/local.js
+function signatureAlgorithm(alg2) {
+  const entry = typeof alg2 === "string" ? maybeJWSAlgorithm(alg2) : void 0;
+  if (!entry || entry.secret) {
+    throw new JOSENotSupported2('Unsupported "alg" value for a JSON Web Key Set');
+  }
+  return entry;
+}
+function isJWKSLike(jwks) {
+  if (!jwks || typeof jwks !== "object") {
+    return false;
+  }
+  const { keys } = jwks;
+  return Array.isArray(keys) && keys.every(isObject3);
+}
+var LocalJWKSetImpl = class {
+  #jwks;
+  #cached = /* @__PURE__ */ new WeakMap();
+  constructor(jwks) {
+    if (!isJWKSLike(jwks)) {
+      throw new JWKSInvalid("JSON Web Key Set malformed");
+    }
+    this.#jwks = structuredClone(jwks);
+  }
+  jwks() {
+    return this.#jwks;
+  }
+  async getKey(protectedHeader, token) {
+    const { alg: alg2, kid } = { ...protectedHeader, ...token?.header };
+    const entry = signatureAlgorithm(alg2);
+    const candidates = this.#jwks.keys.filter((jwk2) => entry.kty.includes(jwk2.kty) && (typeof kid !== "string" || kid === jwk2.kid) && (!(typeof jwk2.alg === "string" || jwk2.kty === "AKP") || alg2 === jwk2.alg) && (typeof jwk2.use !== "string" || jwk2.use === "sig") && (!Array.isArray(jwk2.key_ops) || jwk2.key_ops.includes("verify")) && (!entry.crv || jwk2.crv === entry.crv));
+    const { 0: jwk, length } = candidates;
+    if (length === 0) {
+      throw new JWKSNoMatchingKey();
+    }
+    if (length !== 1) {
+      const error3 = new JWKSMultipleMatchingKeys();
+      const _cached = this.#cached;
+      error3[Symbol.asyncIterator] = async function* () {
+        for (const jwk2 of candidates) {
+          try {
+            yield await importWithAlgCache(_cached, jwk2, entry);
+          } catch {
+          }
+        }
+      };
+      throw error3;
+    }
+    return importWithAlgCache(this.#cached, jwk, entry);
+  }
+};
+async function importWithAlgCache(cache4, jwk, entry) {
+  const cached3 = cache4.get(jwk) || cache4.set(jwk, {}).get(jwk);
+  if (cached3[entry.alg] === void 0) {
+    const key = await jwkToKey2(entry, { ...jwk, alg: entry.alg, ext: true });
+    if (key.type !== "public") {
+      throw new JWKSInvalid("JSON Web Key Set members must be public keys");
+    }
+    cached3[entry.alg] = key;
+  }
+  return cached3[entry.alg];
+}
+function createLocalJWKSet(jwks) {
+  const set = new LocalJWKSetImpl(jwks);
+  const localJWKSet = async (protectedHeader, token) => set.getKey(protectedHeader, token);
+  Object.defineProperty(localJWKSet, "jwks", {
+    value: () => structuredClone(set.jwks())
+  });
+  return localJWKSet;
+}
+
+// node_modules/jose/dist/webapi/jwks/remote.js
+function isCloudflareWorkers() {
+  return typeof WebSocketPair !== "undefined" || typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers" || typeof EdgeRuntime !== "undefined" && EdgeRuntime === "vercel";
+}
+var USER_AGENT;
+if (typeof navigator === "undefined" || !navigator.userAgent?.startsWith?.("Mozilla/5.0 ")) {
+  const NAME = "jose";
+  const VERSION = "v6.2.7";
+  USER_AGENT = `${NAME}/${VERSION}`;
+}
+var customFetch = Symbol();
+async function fetchJwks(url, headers, signal, fetchImpl = fetch) {
+  const response = await fetchImpl(url, {
+    method: "GET",
+    signal,
+    redirect: "manual",
+    headers
+  }).catch((err) => {
+    if (err.name === "TimeoutError") {
+      throw new JWKSTimeout();
+    }
+    throw err;
+  });
+  if (response.status !== 200) {
+    throw new JOSEError2("Expected 200 OK from the JSON Web Key Set HTTP response");
+  }
+  try {
+    return await response.json();
+  } catch {
+    throw new JOSEError2("Failed to parse the JSON Web Key Set HTTP response as JSON");
+  }
+}
+var jwksCache = Symbol();
+function isFreshJwksCache(input, cacheMaxAge) {
+  if (typeof input !== "object" || input === null) {
+    return false;
+  }
+  if (!("uat" in input) || typeof input.uat !== "number" || Date.now() - input.uat >= cacheMaxAge) {
+    return false;
+  }
+  if (!("jwks" in input) || !isObject3(input.jwks) || !Array.isArray(input.jwks.keys) || !Array.prototype.every.call(input.jwks.keys, isObject3)) {
+    return false;
+  }
+  return true;
+}
+var RemoteJWKSetImpl = class {
+  #url;
+  #timeoutDuration;
+  #cooldownDuration;
+  #cacheMaxAge;
+  #jwksTimestamp;
+  #pendingFetch;
+  #headers;
+  #customFetch;
+  #local;
+  #cache;
+  constructor(url, options) {
+    if (!(url instanceof URL)) {
+      throw new TypeError("url must be an instance of URL");
+    }
+    this.#url = new URL(url.href);
+    const opts = options ?? {};
+    this.#timeoutDuration = typeof opts.timeoutDuration === "number" ? opts.timeoutDuration : 5e3;
+    this.#cooldownDuration = typeof opts.cooldownDuration === "number" ? opts.cooldownDuration : 3e4;
+    this.#cacheMaxAge = typeof opts.cacheMaxAge === "number" ? opts.cacheMaxAge : 6e5;
+    this.#headers = new Headers(opts.headers);
+    if (USER_AGENT && !this.#headers.has("User-Agent")) {
+      this.#headers.set("User-Agent", USER_AGENT);
+    }
+    if (!this.#headers.has("accept")) {
+      this.#headers.set("accept", "application/json");
+      this.#headers.append("accept", "application/jwk-set+json");
+    }
+    this.#customFetch = opts[customFetch];
+    const cache4 = opts[jwksCache];
+    if (cache4 !== void 0) {
+      this.#cache = cache4;
+      if (isFreshJwksCache(cache4, this.#cacheMaxAge)) {
+        this.#jwksTimestamp = this.#cache.uat;
+        this.#local = createLocalJWKSet(this.#cache.jwks);
+      }
+    }
+  }
+  pendingFetch() {
+    return !!this.#pendingFetch;
+  }
+  #validFor(duration3) {
+    return typeof this.#jwksTimestamp === "number" && Date.now() < this.#jwksTimestamp + duration3;
+  }
+  coolingDown() {
+    return this.#validFor(this.#cooldownDuration);
+  }
+  fresh() {
+    return this.#validFor(this.#cacheMaxAge);
+  }
+  jwks() {
+    return this.#local?.jwks();
+  }
+  async getKey(protectedHeader, token) {
+    if (!this.#local || !this.fresh()) {
+      await this.reload();
+    }
+    try {
+      return await this.#local(protectedHeader, token);
+    } catch (err) {
+      if (err instanceof JWKSNoMatchingKey) {
+        if (this.coolingDown() === false) {
+          await this.reload();
+          return this.#local(protectedHeader, token);
+        }
+      }
+      throw err;
+    }
+  }
+  async reload() {
+    if (this.#pendingFetch && isCloudflareWorkers()) {
+      this.#pendingFetch = void 0;
+    }
+    this.#pendingFetch ||= fetchJwks(this.#url.href, this.#headers, AbortSignal.timeout(this.#timeoutDuration), this.#customFetch).then((json) => {
+      this.#local = createLocalJWKSet(json);
+      if (this.#cache) {
+        this.#cache.uat = Date.now();
+        this.#cache.jwks = json;
+      }
+      this.#jwksTimestamp = Date.now();
+    }).finally(() => {
+      this.#pendingFetch = void 0;
+    });
+    await this.#pendingFetch;
+  }
+};
+function createRemoteJWKSet(url, options) {
+  const set = new RemoteJWKSetImpl(url, options);
+  const remoteJWKSet = async (protectedHeader, token) => set.getKey(protectedHeader, token);
+  Object.defineProperties(remoteJWKSet, {
+    coolingDown: {
+      get: () => set.coolingDown(),
+      enumerable: true
+    },
+    fresh: {
+      get: () => set.fresh(),
+      enumerable: true
+    },
+    reload: {
+      value: () => set.reload(),
+      enumerable: true
+    },
+    reloading: {
+      get: () => set.pendingFetch(),
+      enumerable: true
+    },
+    jwks: {
+      value: () => set.jwks(),
+      enumerable: true
+    }
+  });
+  return remoteJWKSet;
+}
+
+// node_modules/jose/dist/webapi/key/import.js
+async function importJWK2(jwk, alg2, options) {
+  if (!isObject3(jwk)) {
+    throw new TypeError("JWK must be an object");
+  }
+  alg2 ??= jwk.alg;
+  const ext = options?.extractable ?? jwk.ext;
+  if (jwk.kty !== "oct" && !alg2) {
+    throw new TypeError('"alg" argument is required when "jwk.alg" is not present');
+  }
+  switch (jwk.kty) {
+    case "oct":
+      if (typeof jwk.k !== "string" || !jwk.k) {
+        throw new TypeError('missing "k" (Key Value) Parameter value');
+      }
+      return decode3(jwk.k);
+    case "RSA":
+      return jwkToKey2(keyAlgorithm(alg2), { ...jwk, alg: alg2, ext });
+    case "AKP": {
+      if (typeof jwk.alg !== "string" || !jwk.alg) {
+        throw new TypeError('missing "alg" (Algorithm) Parameter value');
+      }
+      if (alg2 !== void 0 && alg2 !== jwk.alg) {
+        throw new TypeError("JWK alg and alg option value mismatch");
+      }
+      return jwkToKey2(keyAlgorithm(jwk.alg), { ...jwk, ext });
+    }
+    case "EC":
+    case "OKP":
+      return jwkToKey2(keyAlgorithm(alg2), { ...jwk, alg: alg2, ext });
+    default:
+      throw new JOSENotSupported2('Unsupported "kty" (Key Type) Parameter value');
+  }
+}
+
+// node_modules/jose/dist/webapi/util/decode_protected_header.js
+function decodeProtectedHeader2(token) {
+  let protectedB64u;
+  if (typeof token === "string") {
+    const parts = token.split(".");
+    if (parts.length === 3 || parts.length === 5) {
+      ;
+      [protectedB64u] = parts;
+    }
+  } else if (typeof token === "object" && token) {
+    if ("protected" in token) {
+      protectedB64u = token.protected;
+    } else {
+      throw new TypeError("Token does not contain a Protected Header");
+    }
+  }
+  const invalid2 = "Invalid Token or Protected Header formatting";
+  if (typeof protectedB64u !== "string" || !protectedB64u) {
+    throw new TypeError(invalid2);
+  }
+  return parseJoseHeader(protectedB64u, TypeError, invalid2);
+}
+
+// node_modules/jose/dist/webapi/util/decode_jwt.js
+function decodeJwt(jwt) {
+  if (typeof jwt !== "string")
+    throw new JWTInvalid2("JWTs must use Compact JWS serialization, JWT must be a string");
+  const { 1: payload, length } = jwt.split(".");
+  if (length === 5)
+    throw new JWTInvalid2("Only JWTs using Compact JWS serialization can be decoded");
+  if (length !== 3)
+    throw new JWTInvalid2("Invalid JWT");
+  if (!payload)
+    throw new JWTInvalid2("JWTs must contain a payload");
+  let decoded;
+  try {
+    decoded = decode3(payload);
+  } catch {
+    throw new JWTInvalid2("Failed to base64url decode the payload");
+  }
+  let result;
+  try {
+    result = JSON.parse(strictDecoder.decode(decoded));
+  } catch {
+    throw new JWTInvalid2("Failed to parse the decoded payload as JSON");
+  }
+  if (!isObject3(result))
+    throw new JWTInvalid2("Invalid JWT Claims Set");
+  return result;
+}
+
 // node_modules/@better-auth/core/dist/oauth2/validate-authorization-code.mjs
 async function authorizationCodeRequest({ code, codeVerifier, redirectURI, options, authentication, deviceId, headers, additionalParams = {}, resource }) {
   options = typeof options === "function" ? await options() : options;
@@ -46125,9 +47262,9 @@ var apple = (options) => {
       if (options.disableIdTokenSignIn) return false;
       if (options.verifyIdToken) return options.verifyIdToken(token, nonce);
       try {
-        const { kid, alg: jwtAlg } = decodeProtectedHeader(token);
+        const { kid, alg: jwtAlg } = decodeProtectedHeader2(token);
         if (!kid || !jwtAlg) return false;
-        const { payload: jwtClaims } = await jwtVerify(token, await getApplePublicKey(kid), {
+        const { payload: jwtClaims } = await jwtVerify2(token, await getApplePublicKey(kid), {
           algorithms: [jwtAlg],
           issuer: "https://appleid.apple.com",
           audience: options.audience && options.audience.length ? options.audience : options.appBundleIdentifier ? options.appBundleIdentifier : options.clientId,
@@ -46182,7 +47319,7 @@ var getApplePublicKey = async (kid) => {
   if (!data?.keys) throw new APIError2("BAD_REQUEST", { message: "Keys not found" });
   const jwk = data.keys.find((key) => key.kid === kid);
   if (!jwk) throw new Error(`JWK with kid ${kid} not found`);
-  return await importJWK(jwk, jwk.alg);
+  return await importJWK2(jwk, jwk.alg);
 };
 
 // node_modules/@better-auth/core/dist/social-providers/atlassian.mjs
@@ -46335,11 +47472,11 @@ var cognito = (options) => {
       if (options.disableIdTokenSignIn) return false;
       if (options.verifyIdToken) return options.verifyIdToken(token, nonce);
       try {
-        const { kid, alg: jwtAlg } = decodeProtectedHeader(token);
+        const { kid, alg: jwtAlg } = decodeProtectedHeader2(token);
         if (!kid || !jwtAlg) return false;
         const publicKey = await getCognitoPublicKey(kid, options.region, options.userPoolId);
         const expectedIssuer = `https://cognito-idp.${options.region}.amazonaws.com/${options.userPoolId}`;
-        const { payload: jwtClaims } = await jwtVerify(token, publicKey, {
+        const { payload: jwtClaims } = await jwtVerify2(token, publicKey, {
           algorithms: [jwtAlg],
           issuer: expectedIssuer,
           audience: options.clientId,
@@ -46408,7 +47545,7 @@ var getCognitoPublicKey = async (kid, region, userPoolId) => {
     if (!data?.keys) throw new APIError2("BAD_REQUEST", { message: "Keys not found" });
     const jwk = data.keys.find((key) => key.kid === kid);
     if (!jwk) throw new Error(`JWK with kid ${kid} not found`);
-    return await importJWK(jwk, jwk.alg);
+    return await importJWK2(jwk, jwk.alg);
   } catch (error3) {
     logger2.error("Failed to fetch Cognito public key:", error3);
     throw error3;
@@ -46591,7 +47728,7 @@ var facebook = (options) => {
       if (options.disableIdTokenSignIn) return false;
       if (options.verifyIdToken) return options.verifyIdToken(token, nonce);
       if (token.split(".").length === 3) try {
-        const { payload: jwtClaims } = await jwtVerify(token, createRemoteJWKSet(new URL("https://limited.facebook.com/.well-known/oauth/openid/jwks/")), {
+        const { payload: jwtClaims } = await jwtVerify2(token, createRemoteJWKSet(new URL("https://limited.facebook.com/.well-known/oauth/openid/jwks/")), {
           algorithms: ["RS256"],
           audience: options.clientId,
           issuer: "https://www.facebook.com"
@@ -46919,9 +48056,9 @@ init_logger();
 var GOOGLE_ID_TOKEN_MAX_AGE = "1h";
 var verifyGoogleIdToken = async ({ token, audience, nonce }) => {
   try {
-    const { kid, alg: jwtAlg } = decodeProtectedHeader(token);
+    const { kid, alg: jwtAlg } = decodeProtectedHeader2(token);
     if (!kid || !jwtAlg) return null;
-    const { payload: jwtClaims } = await jwtVerify(token, await getGooglePublicKey(kid), {
+    const { payload: jwtClaims } = await jwtVerify2(token, await getGooglePublicKey(kid), {
       algorithms: [jwtAlg],
       issuer: ["https://accounts.google.com", "accounts.google.com"],
       audience,
@@ -47032,7 +48169,7 @@ var getGooglePublicKey = async (kid) => {
   if (!data?.keys) throw new APIError2("BAD_REQUEST", { message: "Keys not found" });
   const jwk = data.keys.find((key) => key.kid === kid);
   if (!jwk) throw new Error(`JWK with kid ${kid} not found`);
-  return await importJWK(jwk, jwk.alg);
+  return await importJWK2(jwk, jwk.alg);
 };
 
 // node_modules/@better-auth/core/dist/social-providers/huggingface.mjs
@@ -47527,7 +48664,7 @@ var microsoft = (options) => {
       if (options.disableIdTokenSignIn) return false;
       if (options.verifyIdToken) return options.verifyIdToken(token, nonce);
       try {
-        const { kid, alg: jwtAlg } = decodeProtectedHeader(token);
+        const { kid, alg: jwtAlg } = decodeProtectedHeader2(token);
         if (!kid || !jwtAlg) return false;
         const publicKey = await getMicrosoftPublicKey(kid, tenant, authority);
         const verifyOptions = {
@@ -47536,7 +48673,7 @@ var microsoft = (options) => {
           maxTokenAge: "1h"
         };
         if (tenant !== "common" && tenant !== "organizations" && tenant !== "consumers") verifyOptions.issuer = `${authority}/${tenant}/v2.0`;
-        const { payload: jwtClaims } = await jwtVerify(token, publicKey, verifyOptions);
+        const { payload: jwtClaims } = await jwtVerify2(token, publicKey, verifyOptions);
         if (nonce && jwtClaims.nonce !== nonce) return false;
         const tid = jwtClaims.tid;
         if (typeof tid !== "string" || jwtClaims.iss !== `${authority}/${tid}/v2.0`) return false;
@@ -47606,7 +48743,7 @@ var getMicrosoftPublicKey = async (kid, tenant, authority) => {
   if (!data?.keys) throw new APIError2("BAD_REQUEST", { message: "Keys not found" });
   const jwk = data.keys.find((key) => key.kid === kid);
   if (!jwk) throw new Error(`JWK with kid ${kid} not found`);
-  return await importJWK(jwk, jwk.alg);
+  return await importJWK2(jwk, jwk.alg);
 };
 
 // node_modules/@better-auth/core/dist/social-providers/naver.mjs
@@ -47904,12 +49041,12 @@ var paypal = (options) => {
       if (options.disableIdTokenSignIn) return false;
       if (options.verifyIdToken) return options.verifyIdToken(token, nonce);
       try {
-        const { kid, alg: jwtAlg } = decodeProtectedHeader(token);
+        const { kid, alg: jwtAlg } = decodeProtectedHeader2(token);
         if (!jwtAlg) return false;
         if (!PAYPAL_ID_TOKEN_ALGORITHMS.includes(jwtAlg)) return false;
         const key = jwtAlg === "HS256" ? new TextEncoder().encode(options.clientSecret) : kid ? await getPayPalPublicKey(kid, jwksEndpoint) : void 0;
         if (!key) return false;
-        const { payload: jwtClaims } = await jwtVerify(token, key, {
+        const { payload: jwtClaims } = await jwtVerify2(token, key, {
           algorithms: [jwtAlg],
           issuer,
           audience: options.clientId,
@@ -47977,7 +49114,7 @@ var getPayPalPublicKey = async (kid, jwksUri) => {
   if (!data?.keys) throw new APIError2("BAD_REQUEST", { message: "Keys not found" });
   const jwk = data.keys.find((key) => key.kid === kid);
   if (!jwk) throw new Error(`JWK with kid ${kid} not found`);
-  return await importJWK(jwk, jwk.alg);
+  return await importJWK2(jwk, jwk.alg);
 };
 
 // node_modules/@better-auth/core/dist/social-providers/polar.mjs
@@ -51795,8 +52932,8 @@ function getSchema(config4) {
   const tables = getAuthTables(config4);
   const schema2 = {};
   for (const key in tables) {
-    const table = tables[key];
-    const fields = table.fields;
+    const table2 = tables[key];
+    const fields = table2.fields;
     const actualFields = {};
     Object.entries(fields).forEach(([key2, field]) => {
       actualFields[field.fieldName || key2] = field;
@@ -51809,18 +52946,18 @@ function getSchema(config4) {
         };
       }
     });
-    if (schema2[table.modelName]) {
-      schema2[table.modelName].fields = {
-        ...schema2[table.modelName].fields,
+    if (schema2[table2.modelName]) {
+      schema2[table2.modelName].fields = {
+        ...schema2[table2.modelName].fields,
         ...actualFields
       };
-      if (table.disableMigrations) schema2[table.modelName].disableMigrations = true;
+      if (table2.disableMigrations) schema2[table2.modelName].disableMigrations = true;
       continue;
     }
-    schema2[table.modelName] = {
+    schema2[table2.modelName] = {
       fields: actualFields,
-      order: table.order || Infinity,
-      disableMigrations: table.disableMigrations
+      order: table2.order || Infinity,
+      disableMigrations: table2.disableMigrations
     };
   }
   return schema2;
@@ -51963,7 +53100,7 @@ async function getMigrations(config4) {
 				AND table_type = 'BASE TABLE'
 			`.execute(db2);
     const tableNamesInSchema = new Set(tablesInSchema.rows.map((row) => row.table_name ?? row.tableName));
-    tableMetadata = allTableMetadata.filter((table) => table.schema === currentSchema && tableNamesInSchema.has(table.name));
+    tableMetadata = allTableMetadata.filter((table2) => table2.schema === currentSchema && tableNamesInSchema.has(table2.name));
     logger3.debug(`Found ${tableMetadata.length} table(s) in schema '${currentSchema}': ${tableMetadata.map((t) => t.name).join(", ") || "(none)"}`);
   } catch (error3) {
     logger3.warn(`Could not filter tables by schema. Using all discovered tables. Error: ${error3 instanceof Error ? error3.message : String(error3)}`);
@@ -51972,8 +53109,8 @@ async function getMigrations(config4) {
   const toBeAdded = [];
   for (const [key, value] of Object.entries(betterAuthSchema)) {
     if (value.disableMigrations) continue;
-    const table = tableMetadata.find((t) => t.name === key);
-    if (!table) {
+    const table2 = tableMetadata.find((t) => t.name === key);
+    if (!table2) {
       const tIndex = toBeCreated.findIndex((t) => t.table === key);
       const tableData = {
         table: key,
@@ -51991,7 +53128,7 @@ async function getMigrations(config4) {
     }
     const toBeAddedFields = {};
     for (const [fieldName, field] of Object.entries(value.fields)) {
-      const column = table.columns.find((c) => c.name === fieldName);
+      const column = table2.columns.find((c) => c.name === fieldName);
       if (!column) {
         toBeAddedFields[fieldName] = field;
         continue;
@@ -52094,12 +53231,12 @@ async function getMigrations(config4) {
     }
   }
   const deferredIndexes = [];
-  if (toBeAdded.length) for (const table of toBeAdded) for (const [fieldName, field] of Object.entries(table.fields)) {
+  if (toBeAdded.length) for (const table2 of toBeAdded) for (const [fieldName, field] of Object.entries(table2.fields)) {
     const type = getType(field, fieldName);
-    const builder = db2.schema.alterTable(table.table);
+    const builder = db2.schema.alterTable(table2.table);
     if (field.index) {
-      const indexName = `${table.table}_${fieldName}_${field.unique ? "uidx" : "idx"}`;
-      const indexBuilder = db2.schema.createIndex(indexName).on(table.table).columns([fieldName]);
+      const indexName = `${table2.table}_${fieldName}_${field.unique ? "uidx" : "idx"}`;
+      const indexBuilder = db2.schema.createIndex(indexName).on(table2.table).columns([fieldName]);
       deferredIndexes.push(field.unique ? indexBuilder.unique() : indexBuilder);
     }
     const built = builder.addColumn(fieldName, type, (col) => {
@@ -52112,9 +53249,9 @@ async function getMigrations(config4) {
     });
     migrations.push(built);
   }
-  if (toBeCreated.length) for (const table of toBeCreated) {
+  if (toBeCreated.length) for (const table2 of toBeCreated) {
     const idType = getType({ type: useNumberId ? "number" : "string" }, "id");
-    let dbT = db2.schema.createTable(table.table).addColumn("id", idType, (col) => {
+    let dbT = db2.schema.createTable(table2.table).addColumn("id", idType, (col) => {
       if (useNumberId) {
         if (dbType === "postgres") return col.primaryKey().notNull();
         else if (dbType === "sqlite") return col.primaryKey().notNull();
@@ -52127,7 +53264,7 @@ async function getMigrations(config4) {
       }
       return col.primaryKey().notNull();
     });
-    for (const [fieldName, field] of Object.entries(table.fields)) {
+    for (const [fieldName, field] of Object.entries(table2.fields)) {
       const type = getType(field, fieldName);
       dbT = dbT.addColumn(fieldName, type, (col) => {
         col = field.required !== false ? col.notNull() : col;
@@ -52138,7 +53275,7 @@ async function getMigrations(config4) {
         return col;
       });
       if (field.index) {
-        const builder = db2.schema.createIndex(`${table.table}_${fieldName}_${field.unique ? "uidx" : "idx"}`).on(table.table).columns([fieldName]);
+        const builder = db2.schema.createIndex(`${table2.table}_${fieldName}_${field.unique ? "uidx" : "idx"}`).on(table2.table).columns([fieldName]);
         deferredIndexes.push(field.unique ? builder.unique() : builder);
       }
     }
@@ -52741,8 +53878,8 @@ Most of the features of Better Auth will not work correctly.`);
   checkEndpointConflicts(options, logger3);
   const trustedProxies = options.advanced?.ipAddress?.trustedProxies;
   if (trustedProxies && trustedProxies.length > 0) {
-    const invalid = findInvalidTrustedProxies(trustedProxies);
-    if (invalid.length > 0) logger3.warn(`Ignoring invalid \`advanced.ipAddress.trustedProxies\` entries: ${invalid.join(", ")}. Each entry must be an IP address or CIDR range.`);
+    const invalid2 = findInvalidTrustedProxies(trustedProxies);
+    if (invalid2.length > 0) logger3.warn(`Ignoring invalid \`advanced.ipAddress.trustedProxies\` entries: ${invalid2.join(", ")}. Each entry must be an IP address or CIDR range.`);
   }
   const cookies = getCookies(options);
   const tables = getAuthTables(options);
@@ -53076,7 +54213,7 @@ router3.get("/email/:email", async (c) => {
 });
 router3.get("/:id", async (c) => {
   const { rows } = await db.query(
-    `SELECT id, email, name FROM users WHERE id = $1`,
+    `SELECT id, email, name, "telegramChatId" FROM users WHERE id = $1`,
     [c.req.param("id")]
   );
   if (!rows[0]) return c.json({ error: "User not found" }, 404);
@@ -53107,11 +54244,15 @@ router3.patch("/:id", async (c) => {
     fields.push(`email = $${i++}`);
     values.push(body.email);
   }
+  if (body.telegramChatId !== void 0) {
+    fields.push(`"telegramChatId" = $${i++}`);
+    values.push(body.telegramChatId || null);
+  }
   if (fields.length === 0) return c.json({ error: "No fields to update" }, 400);
   fields.push(`"updatedAt" = NOW()`);
   values.push(id);
   const { rows } = await db.query(
-    `UPDATE users SET ${fields.join(", ")} WHERE id = $${i} RETURNING id, email, name`,
+    `UPDATE users SET ${fields.join(", ")} WHERE id = $${i} RETURNING id, email, name, "telegramChatId"`,
     values
   );
   if (!rows[0]) return c.json({ error: "User not found" }, 404);
@@ -53127,7 +54268,7 @@ var user_default = router3;
 
 // src/server/routes/income.ts
 init_db();
-import { randomUUID as randomUUID2 } from "crypto";
+import { randomUUID as randomUUID3 } from "crypto";
 
 // src/server/lib/idempotency.ts
 init_db();
@@ -53175,6 +54316,52 @@ async function withIdempotency(c, userId, fn) {
   }
 }
 
+// src/server/lib/notifications.ts
+init_db();
+import { randomUUID as randomUUID2 } from "crypto";
+var ensured2 = null;
+function ensureTable2() {
+  if (!ensured2) {
+    ensured2 = db.query(
+      `CREATE TABLE IF NOT EXISTS notifications (
+           id          TEXT        PRIMARY KEY,
+           "userId"    TEXT        NOT NULL,
+           entity      TEXT        NOT NULL,
+           action      TEXT        NOT NULL,
+           "entityId"  TEXT,
+           meta        JSONB       NOT NULL DEFAULT '{}',
+           read        BOOLEAN     NOT NULL DEFAULT false,
+           "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+         );
+         CREATE INDEX IF NOT EXISTS notifications_user_date_idx
+           ON notifications ("userId", "createdAt" DESC);`
+    ).then(() => void 0).catch((e) => {
+      ensured2 = null;
+      throw e;
+    });
+  }
+  return ensured2;
+}
+async function safeNotify(userId, payload) {
+  try {
+    await ensureTable2();
+    await db.query(
+      `INSERT INTO notifications (id, "userId", entity, action, "entityId", meta)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [
+        randomUUID2(),
+        userId,
+        payload.entity,
+        payload.action,
+        payload.entityId ?? null,
+        JSON.stringify(payload.meta ?? {})
+      ]
+    );
+  } catch (e) {
+    console.error("[notifications] safeNotify failed (non-fatal):", e);
+  }
+}
+
 // src/server/routes/income.ts
 var router4 = new Hono2();
 router4.use("*", authMiddleware);
@@ -53217,7 +54404,7 @@ router4.post("/", async (c) => {
   const user = c.get("user");
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
-    const id = randomUUID2();
+    const id = randomUUID3();
     const date4 = body.date.includes("T") ? new Date(body.date) : /* @__PURE__ */ new Date(body.date + "T00:00:00.000Z");
     if (body.walletId) {
       const client = await db.connect();
@@ -53240,13 +54427,14 @@ router4.post("/", async (c) => {
         await client.query(
           `INSERT INTO wallet_transactions (id, "walletId", type, amount, note, date, "referenceId", "createdAt", "updatedAt")
          VALUES ($1, $2, 'TOPUP', $3, $4, $5, $6, NOW(), NOW())`,
-          [randomUUID2(), body.walletId, body.amount, body.note ?? null, date4, id]
+          [randomUUID3(), body.walletId, body.amount, body.note ?? null, date4, id]
         );
         await client.query(
           `UPDATE wallets SET "currentBalance" = "currentBalance" + $1, "updatedAt" = NOW() WHERE id = $2`,
           [body.amount, body.walletId]
         );
         await client.query("COMMIT");
+        await safeNotify(user.id, { entity: "income", action: "create", entityId: id, meta: { amount: body.amount, category: body.category } });
         return c.json(rows2[0], 201);
       } catch (e) {
         await client.query("ROLLBACK");
@@ -53261,6 +54449,7 @@ router4.post("/", async (c) => {
      RETURNING *`,
       [id, user.id, body.amount, body.category, date4, body.recurring ?? false, body.note ?? null]
     );
+    await safeNotify(user.id, { entity: "income", action: "create", entityId: id, meta: { amount: body.amount, category: body.category } });
     return c.json(rows[0], 201);
   });
 });
@@ -53299,10 +54488,13 @@ router4.patch("/:id", async (c) => {
     values
   );
   if (!rows[0]) return c.json({ error: "Record not found" }, 404);
+  const user = c.get("user");
+  await safeNotify(user.id, { entity: "income", action: "update", entityId: id, meta: { amount: rows[0].amount, category: rows[0].category } });
   return c.json(rows[0]);
 });
 router4.delete("/:id", async (c) => {
   const { id } = c.req.param();
+  const user = c.get("user");
   const { rows: [income] } = await db.query(`SELECT * FROM incomes WHERE id = $1`, [id]);
   if (!income) return c.json({ error: "Record not found" }, 404);
   if (income.walletId) {
@@ -53328,13 +54520,14 @@ router4.delete("/:id", async (c) => {
   } else {
     await db.query(`DELETE FROM incomes WHERE id = $1`, [id]);
   }
+  await safeNotify(user.id, { entity: "income", action: "delete", entityId: id, meta: { amount: income.amount, category: income.category } });
   return c.json({ success: true });
 });
 var income_default = router4;
 
 // src/server/routes/expense.ts
 init_db();
-import { randomUUID as randomUUID3 } from "crypto";
+import { randomUUID as randomUUID4 } from "crypto";
 var router5 = new Hono2();
 router5.use("*", authMiddleware);
 router5.get("/", async (c) => {
@@ -53379,7 +54572,7 @@ router5.post("/", async (c) => {
   const user = c.get("user");
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
-    const id = randomUUID3();
+    const id = randomUUID4();
     const date4 = body.date.includes("T") ? new Date(body.date) : /* @__PURE__ */ new Date(body.date + "T00:00:00.000Z");
     if (body.walletId) {
       const client = await db.connect();
@@ -53406,13 +54599,14 @@ router5.post("/", async (c) => {
         await client.query(
           `INSERT INTO wallet_transactions (id, "walletId", type, amount, note, date, "referenceId", "createdAt", "updatedAt")
          VALUES ($1, $2, 'EXPENSE', $3, $4, $5, $6, NOW(), NOW())`,
-          [randomUUID3(), body.walletId, body.amount, body.note ?? null, date4, id]
+          [randomUUID4(), body.walletId, body.amount, body.note ?? null, date4, id]
         );
         await client.query(
           `UPDATE wallets SET "currentBalance" = "currentBalance" - $1, "updatedAt" = NOW() WHERE id = $2`,
           [body.amount, body.walletId]
         );
         await client.query("COMMIT");
+        await safeNotify(user.id, { entity: "expense", action: "create", entityId: id, meta: { amount: body.amount, category: body.category } });
         return c.json(rows2[0], 201);
       } catch (e) {
         await client.query("ROLLBACK");
@@ -53427,6 +54621,7 @@ router5.post("/", async (c) => {
      RETURNING *`,
       [id, user.id, body.amount, body.category, date4, body.note ?? null, body.tags ?? []]
     );
+    await safeNotify(user.id, { entity: "expense", action: "create", entityId: id, meta: { amount: body.amount, category: body.category } });
     return c.json(rows[0], 201);
   });
 });
@@ -53465,10 +54660,13 @@ router5.patch("/:id", async (c) => {
     values
   );
   if (!rows[0]) return c.json({ error: "Record not found" }, 404);
+  const user = c.get("user");
+  await safeNotify(user.id, { entity: "expense", action: "update", entityId: id, meta: { amount: rows[0].amount, category: rows[0].category } });
   return c.json(rows[0]);
 });
 router5.delete("/:id", async (c) => {
   const { id } = c.req.param();
+  const user = c.get("user");
   const { rows: [expense] } = await db.query(`SELECT * FROM expenses WHERE id = $1`, [id]);
   if (!expense) return c.json({ error: "Record not found" }, 404);
   if (expense.walletId) {
@@ -53494,13 +54692,14 @@ router5.delete("/:id", async (c) => {
   } else {
     await db.query(`DELETE FROM expenses WHERE id = $1`, [id]);
   }
+  await safeNotify(user.id, { entity: "expense", action: "delete", entityId: id, meta: { amount: expense.amount, category: expense.category } });
   return c.json({ success: true });
 });
 var expense_default = router5;
 
 // src/server/routes/wallet.ts
 init_db();
-import { randomUUID as randomUUID4 } from "crypto";
+import { randomUUID as randomUUID5 } from "crypto";
 var router6 = new Hono2();
 router6.use("*", authMiddleware);
 router6.get("/", async (c) => {
@@ -53537,7 +54736,7 @@ router6.post("/", async (c) => {
   const user = c.get("user");
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
-    const id = randomUUID4();
+    const id = randomUUID5();
     const initialBalance = body.initialBalance ?? 0;
     const { rows } = await db.query(
       `INSERT INTO wallets (id, "userId", name, "walletType", "initialBalance", "currentBalance", "createdAt", "updatedAt")
@@ -53545,6 +54744,7 @@ router6.post("/", async (c) => {
      RETURNING *`,
       [id, user.id, body.name, body.walletType, initialBalance]
     );
+    await safeNotify(user.id, { entity: "wallet", action: "create", entityId: id, meta: { name: body.name, walletType: body.walletType, initialBalance } });
     return c.json(rows[0], 201);
   });
 });
@@ -53574,12 +54774,17 @@ router6.patch("/:id", async (c) => {
     values
   );
   if (!rows[0]) return c.json({ error: "Wallet not found" }, 404);
+  const user = c.get("user");
+  await safeNotify(user.id, { entity: "wallet", action: "update", entityId: id, meta: { name: rows[0].name } });
   return c.json(rows[0]);
 });
 router6.delete("/:id", async (c) => {
   const { id } = c.req.param();
+  const user = c.get("user");
+  const { rows: [wallet] } = await db.query(`SELECT name FROM wallets WHERE id = $1`, [id]);
   const { rowCount } = await db.query(`DELETE FROM wallets WHERE id = $1`, [id]);
   if (!rowCount) return c.json({ error: "Wallet not found" }, 404);
+  await safeNotify(user.id, { entity: "wallet", action: "delete", entityId: id, meta: { name: wallet?.name } });
   return c.json({ success: true });
 });
 router6.post("/transactions", async (c) => {
@@ -53587,7 +54792,7 @@ router6.post("/transactions", async (c) => {
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
     const { walletId, type, amount, note, date: date4 } = body;
-    const txId = randomUUID4();
+    const txId = randomUUID5();
     const dateValue = date4.includes("T") ? new Date(date4) : /* @__PURE__ */ new Date(date4 + "T00:00:00.000Z");
     const client = await db.connect();
     try {
@@ -53617,6 +54822,8 @@ router6.post("/transactions", async (c) => {
         [balanceChange, walletId]
       );
       await client.query("COMMIT");
+      const action = type === "TOPUP" ? "topup" : "create";
+      await safeNotify(user.id, { entity: "wallet", action, entityId: walletId, meta: { amount, type, walletName: updatedWallet.name } });
       return c.json({ transaction: tx, wallet: updatedWallet }, 201);
     } catch (e) {
       await client.query("ROLLBACK");
@@ -53662,12 +54869,12 @@ router6.post("/transfer", async (c) => {
       await client.query(
         `INSERT INTO wallet_transactions (id, "walletId", type, amount, note, date, "createdAt", "updatedAt")
        VALUES ($1, $2, 'TRANSFER_OUT', $3, $4, $5, NOW(), NOW())`,
-        [randomUUID4(), fromWalletId, amount, note ?? null, dateValue]
+        [randomUUID5(), fromWalletId, amount, note ?? null, dateValue]
       );
       await client.query(
         `INSERT INTO wallet_transactions (id, "walletId", type, amount, note, date, "createdAt", "updatedAt")
        VALUES ($1, $2, 'TRANSFER_IN', $3, $4, $5, NOW(), NOW())`,
-        [randomUUID4(), toWalletId, amount, note ?? null, dateValue]
+        [randomUUID5(), toWalletId, amount, note ?? null, dateValue]
       );
       const { rows: [updatedFrom] } = await client.query(
         `UPDATE wallets SET "currentBalance" = "currentBalance" - $1, "updatedAt" = NOW() WHERE id = $2 RETURNING *`,
@@ -53678,6 +54885,7 @@ router6.post("/transfer", async (c) => {
         [amount, toWalletId]
       );
       await client.query("COMMIT");
+      await safeNotify(user.id, { entity: "wallet", action: "transfer", meta: { amount, fromWallet: updatedFrom.name, toWallet: updatedTo.name } });
       return c.json({ fromWallet: updatedFrom, toWallet: updatedTo }, 201);
     } catch (e) {
       await client.query("ROLLBACK");
@@ -53735,7 +54943,7 @@ var wallet_default = router6;
 
 // src/server/routes/saving.ts
 init_db();
-import { randomUUID as randomUUID5 } from "crypto";
+import { randomUUID as randomUUID6 } from "crypto";
 var router7 = new Hono2();
 router7.use("*", authMiddleware);
 router7.get("/", async (c) => {
@@ -53785,7 +54993,7 @@ router7.post("/", async (c) => {
   const user = c.get("user");
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
-    const id = randomUUID5();
+    const id = randomUUID6();
     const date4 = body.date.includes("T") ? new Date(body.date) : /* @__PURE__ */ new Date(body.date + "T00:00:00.000Z");
     const { rows } = await db.query(
       `INSERT INTO savings (id, "userId", amount, "goalName", date, type, "createdAt", "updatedAt")
@@ -53793,20 +55001,24 @@ router7.post("/", async (c) => {
      RETURNING *`,
       [id, user.id, body.amount, body.goalName, date4, body.type]
     );
+    await safeNotify(user.id, { entity: "saving", action: "create", entityId: id, meta: { amount: body.amount, goalName: body.goalName, type: body.type } });
     return c.json(rows[0], 201);
   });
 });
 router7.delete("/:id", async (c) => {
   const { id } = c.req.param();
+  const user = c.get("user");
+  const { rows: [saving] } = await db.query(`SELECT amount, "goalName" FROM savings WHERE id = $1`, [id]);
   const { rowCount } = await db.query(`DELETE FROM savings WHERE id = $1`, [id]);
   if (!rowCount) return c.json({ error: "Record not found" }, 404);
+  await safeNotify(user.id, { entity: "saving", action: "delete", entityId: id, meta: { amount: saving?.amount, goalName: saving?.goalName } });
   return c.json({ success: true });
 });
 var saving_default = router7;
 
 // src/server/routes/wishlist.ts
 init_db();
-import { randomUUID as randomUUID6 } from "crypto";
+import { randomUUID as randomUUID7 } from "crypto";
 var router8 = new Hono2();
 router8.use("*", authMiddleware);
 function parseDate(date4) {
@@ -53845,7 +55057,7 @@ router8.post("/", async (c) => {
   const user = c.get("user");
   return withIdempotency(c, user.id, async () => {
     const body = await c.req.json();
-    const id = randomUUID6();
+    const id = randomUUID7();
     if (body.walletId) {
       const { rows: rows2 } = await db.query(
         `SELECT id FROM wallets WHERE id = $1 AND "userId" = $2`,
@@ -53859,6 +55071,7 @@ router8.post("/", async (c) => {
      RETURNING *`,
       [id, user.id, body.name, body.targetPrice, body.currentProgress ?? 0, body.priority ?? "MEDIUM", body.note ?? null, body.walletId ?? null]
     );
+    await safeNotify(user.id, { entity: "wishlist", action: "create", entityId: id, meta: { name: body.name, targetPrice: body.targetPrice } });
     return c.json(rows[0], 201);
   });
 });
@@ -53898,6 +55111,7 @@ router8.patch("/:id", async (c) => {
     values
   );
   if (!rows[0]) return c.json({ error: "Record not found" }, 404);
+  await safeNotify(user.id, { entity: "wishlist", action: "update", entityId: id, meta: { name: rows[0].name } });
   return c.json(rows[0]);
 });
 router8.post("/:id/fund", async (c) => {
@@ -53944,7 +55158,7 @@ router8.post("/:id/fund", async (c) => {
     await client.query(
       `INSERT INTO wallet_transactions (id, "walletId", type, amount, note, date, "referenceId", "createdAt", "updatedAt")
        VALUES ($1, $2, 'WISHLIST_FUND', $3, $4, $5, $6, NOW(), NOW())`,
-      [randomUUID6(), walletId, amount, `Wishlist: ${wishlist.name}`, date4, id]
+      [randomUUID7(), walletId, amount, `Wishlist: ${wishlist.name}`, date4, id]
     );
     const { rows: [updatedWallet] } = await client.query(
       `UPDATE wallets SET "currentBalance" = "currentBalance" - $1, "updatedAt" = NOW()
@@ -53952,6 +55166,7 @@ router8.post("/:id/fund", async (c) => {
       [amount, walletId]
     );
     await client.query("COMMIT");
+    await safeNotify(user.id, { entity: "wishlist", action: "fund", entityId: id, meta: { amount, name: wishlist.name } });
     return c.json({ wishlist: updatedWishlist, wallet: updatedWallet });
   } catch (e) {
     await client.query("ROLLBACK");
@@ -54019,7 +55234,7 @@ async function cancelWishlist(id, userId) {
     );
     await client.query(`DELETE FROM wishlists WHERE id = $1 AND "userId" = $2`, [id, userId]);
     await client.query("COMMIT");
-    return { notFound: false };
+    return { notFound: false, name: wishlist.name };
   } catch (e) {
     await client.query("ROLLBACK");
     throw e;
@@ -54032,6 +55247,7 @@ router8.post("/:id/cancel", async (c) => {
   const user = c.get("user");
   const result = await cancelWishlist(id, user.id);
   if (result.notFound) return c.json({ error: "Record not found" }, 404);
+  await safeNotify(user.id, { entity: "wishlist", action: "delete", entityId: id, meta: { name: result.name } });
   return c.json({ success: true });
 });
 router8.delete("/:id", async (c) => {
@@ -54039,13 +55255,14 @@ router8.delete("/:id", async (c) => {
   const user = c.get("user");
   const result = await cancelWishlist(id, user.id);
   if (result.notFound) return c.json({ error: "Record not found" }, 404);
+  await safeNotify(user.id, { entity: "wishlist", action: "delete", entityId: id, meta: { name: result.name } });
   return c.json({ success: true });
 });
 var wishlist_default = router8;
 
 // src/server/routes/budget.ts
 init_db();
-import { randomUUID as randomUUID7 } from "crypto";
+import { randomUUID as randomUUID8 } from "crypto";
 var router9 = new Hono2();
 router9.use("*", authMiddleware);
 router9.get("/", async (c) => {
@@ -54097,14 +55314,18 @@ router9.post("/", async (c) => {
      ON CONFLICT ("userId", category)
      DO UPDATE SET amount = EXCLUDED.amount, "updatedAt" = NOW()
      RETURNING *`,
-    [randomUUID7(), user.id, body.category, body.amount]
+    [randomUUID8(), user.id, body.category, body.amount]
   );
+  await safeNotify(user.id, { entity: "budget", action: "create", entityId: rows[0].id, meta: { category: body.category, amount: body.amount } });
   return c.json(rows[0]);
 });
 router9.delete("/:id", async (c) => {
   const { id } = c.req.param();
+  const user = c.get("user");
+  const { rows: [budget] } = await db.query(`SELECT category, amount FROM budgets WHERE id = $1`, [id]);
   const { rowCount } = await db.query(`DELETE FROM budgets WHERE id = $1`, [id]);
   if (!rowCount) return c.json({ error: "Record not found" }, 404);
+  await safeNotify(user.id, { entity: "budget", action: "delete", entityId: id, meta: { category: budget?.category, amount: budget?.amount } });
   return c.json({ success: true });
 });
 var budget_default = router9;
@@ -54202,6 +55423,207 @@ router10.get("/cashflow", async (c) => {
 });
 var dashboard_default = router10;
 
+// src/server/routes/notifications.ts
+init_db();
+var router11 = new Hono2();
+router11.use("*", authMiddleware);
+router11.get("/", async (c) => {
+  const user = c.get("user");
+  await ensureTable2();
+  const [listRes, countRes] = await Promise.all([
+    db.query(
+      `SELECT * FROM notifications WHERE "userId" = $1 ORDER BY "createdAt" DESC LIMIT 50`,
+      [user.id]
+    ),
+    db.query(
+      `SELECT COUNT(*)::int AS count FROM notifications WHERE "userId" = $1 AND read = false`,
+      [user.id]
+    )
+  ]);
+  return c.json({ notifications: listRes.rows, unreadCount: countRes.rows[0].count });
+});
+router11.post("/read-all", async (c) => {
+  const user = c.get("user");
+  await ensureTable2();
+  await db.query(
+    `UPDATE notifications SET read = true WHERE "userId" = $1 AND read = false`,
+    [user.id]
+  );
+  return c.json({ success: true });
+});
+router11.patch("/:id/read", async (c) => {
+  const user = c.get("user");
+  const { id } = c.req.param();
+  await ensureTable2();
+  await db.query(
+    `UPDATE notifications SET read = true WHERE id = $1 AND "userId" = $2`,
+    [id, user.id]
+  );
+  return c.json({ success: true });
+});
+router11.delete("/clear-all", async (c) => {
+  const user = c.get("user");
+  await ensureTable2();
+  await db.query(`DELETE FROM notifications WHERE "userId" = $1`, [user.id]);
+  return c.json({ success: true });
+});
+router11.get("/token", async (c) => {
+  const user = c.get("user");
+  const secret = process.env.SUPABASE_JWT_SECRET;
+  if (!secret) {
+    return c.json({ error: "Realtime not configured" }, 503);
+  }
+  const token = await new SignJWT2({ role: "authenticated" }).setProtectedHeader({ alg: "HS256" }).setSubject(user.id).setIssuedAt().setExpirationTime("1h").sign(new TextEncoder().encode(secret));
+  return c.json({ token });
+});
+var notifications_default = router11;
+
+// src/server/routes/telegram.ts
+init_db();
+var router12 = new Hono2();
+var BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+var CRON_SECRET = process.env.CRON_SECRET;
+router12.post("/setup-webhook", async (c) => {
+  if (!CRON_SECRET || c.req.header("x-cron-secret") !== CRON_SECRET)
+    return c.json({ error: "Unauthorized" }, 401);
+  const { url } = await c.req.json();
+  if (!url) return c.json({ error: "url required" }, 400);
+  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/setWebhook`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url })
+  });
+  const data = await res.json();
+  return c.json(data);
+});
+router12.post("/test", async (c) => {
+  const { userId } = await c.req.json();
+  if (!userId) return c.json({ error: "userId required" }, 400);
+  const { rows } = await db.query(
+    `SELECT "telegramChatId" FROM users WHERE id = $1`,
+    [userId]
+  );
+  const chatId = rows[0]?.telegramChatId;
+  if (!chatId) return c.json({ error: "Telegram belum terhubung" }, 400);
+  await sendMessage(
+    Number(chatId),
+    `\u2705 <b>Test berhasil!</b>
+
+Bot Telegram kamu sudah terhubung ke FinanceApp.
+Rekap mingguan akan dikirim otomatis setiap hari Jumat pukul 17.00 WIB.`
+  );
+  return c.json({ ok: true });
+});
+router12.post("/webhook", async (c) => {
+  const body = await c.req.json();
+  const message3 = body?.message;
+  if (!message3) return c.json({ ok: true });
+  const chatId = message3.chat?.id;
+  const text = message3.text?.trim() ?? "";
+  if (text === "/start" || text.startsWith("/start ")) {
+    await sendMessage(chatId, `\u{1F44B} Halo!
+
+Chat ID kamu adalah:
+
+<code>${chatId}</code>
+
+Copy angka di atas, lalu paste ke halaman <b>Settings</b> di FinanceApp untuk mengaktifkan rekap mingguan Telegram.`);
+  }
+  return c.json({ ok: true });
+});
+async function sendMessage(chatId, text) {
+  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" })
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`Telegram sendMessage failed: ${err}`);
+  }
+}
+var telegram_default = router12;
+
+// src/server/routes/cron.ts
+init_db();
+var router13 = new Hono2();
+var BOT_TOKEN2 = process.env.TELEGRAM_BOT_TOKEN;
+var CRON_SECRET2 = process.env.CRON_SECRET;
+router13.get("/weekly-recap", async (c) => {
+  const isVercelCron = c.req.header("x-vercel-cron") === "1";
+  const hasSecret = CRON_SECRET2 && c.req.header("x-cron-secret") === CRON_SECRET2;
+  if (!isVercelCron && !hasSecret) return c.json({ error: "Unauthorized" }, 401);
+  const weekEnd = /* @__PURE__ */ new Date();
+  const weekStart = new Date(weekEnd.getTime() - 7 * 24 * 60 * 60 * 1e3);
+  const weekStartISO = weekStart.toISOString();
+  const weekEndISO = weekEnd.toISOString();
+  const fmt = (d, withYear = false) => d.toLocaleDateString("id-ID", { day: "numeric", month: "short", ...withYear ? { year: "numeric" } : {} });
+  const periodLabel = `${fmt(weekStart)} \u2013 ${fmt(weekEnd, true)}`;
+  const { rows: users } = await db.query(
+    `SELECT id, name, "telegramChatId" FROM users WHERE "telegramChatId" IS NOT NULL`
+  );
+  let sent = 0;
+  let errors = 0;
+  for (const user of users) {
+    try {
+      const { rows: expenseRows } = await db.query(
+        `SELECT category, SUM(amount) as total
+         FROM expenses
+         WHERE "userId" = $1 AND date >= $2 AND date <= $3
+         GROUP BY category
+         ORDER BY total DESC`,
+        [user.id, weekStartISO, weekEndISO]
+      );
+      const { rows: incomeRows } = await db.query(
+        `SELECT COALESCE(SUM(amount), 0) as total
+         FROM incomes
+         WHERE "userId" = $1 AND date >= $2 AND date <= $3`,
+        [user.id, weekStartISO, weekEndISO]
+      );
+      const totalExpense = expenseRows.reduce((sum, r) => sum + Number(r.total), 0);
+      const totalIncome = Number(incomeRows[0]?.total ?? 0);
+      const sisa = totalIncome - totalExpense;
+      const persentase = totalIncome > 0 ? (sisa / totalIncome * 100).toFixed(1) : "0";
+      const rp = (n) => `Rp ${n.toLocaleString("id-ID")}`;
+      let msg = `\u{1F4CA} <b>Rekap Keuangan ${periodLabel}</b>
+
+`;
+      msg += `\u{1F4B0} Pemasukan: <b>${rp(totalIncome)}</b>
+`;
+      msg += `\u{1F4B8} Pengeluaran: <b>${rp(totalExpense)}</b>
+`;
+      msg += `${sisa >= 0 ? "\u2705" : "\u26A0\uFE0F"} Sisa: <b>${rp(sisa)}</b>`;
+      if (totalIncome > 0) msg += ` (${persentase}%)`;
+      msg += "\n";
+      if (expenseRows.length > 0) {
+        msg += `
+\u{1F4CB} <b>Rincian Pengeluaran:</b>
+`;
+        for (const row of expenseRows) {
+          msg += `\u2022 ${row.category}: ${rp(Number(row.total))}
+`;
+        }
+      }
+      msg += `
+<i>Dikirim otomatis oleh FinanceApp</i>`;
+      await sendTelegram(user.telegramChatId, msg);
+      sent++;
+    } catch {
+      errors++;
+    }
+  }
+  return c.json({ ok: true, sent, errors, period: periodLabel });
+});
+async function sendTelegram(chatId, text) {
+  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN2}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" })
+  });
+  if (!res.ok) throw new Error(`Telegram error ${res.status}: ${await res.text()}`);
+}
+var cron_default = router13;
+
 // api/_source.ts
 var app = new Hono2();
 app.use("*", logger());
@@ -54225,6 +55647,9 @@ app.route("/api/savings", saving_default);
 app.route("/api/wishlists", wishlist_default);
 app.route("/api/budgets", budget_default);
 app.route("/api/dashboard", dashboard_default);
+app.route("/api/notifications", notifications_default);
+app.route("/api/telegram", telegram_default);
+app.route("/api/cron", cron_default);
 function readBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];

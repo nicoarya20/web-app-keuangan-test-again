@@ -63,14 +63,14 @@ export const Dashboard: React.FC = () => {
   if (loading) {
     return (
       <div className="h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-blue-600 dark:text-blue-400 animate-spin" />
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="h-[80vh] flex items-center justify-center text-red-500">
+      <div className="h-[80vh] flex items-center justify-center text-red-500 dark:text-red-400">
         <AlertCircle className="w-6 h-6 mr-2" />
         {error || t.dashboard.dataNotAvailable}
       </div>
@@ -98,8 +98,8 @@ export const Dashboard: React.FC = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.dashboard.title}</h1>
-          <p className="text-gray-500 mt-1">{t.dashboard.subtitle}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.dashboard.title}</h1>
+          <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.dashboard.subtitle}</p>
         </div>
 
         {/* Net Worth Card */}
@@ -126,71 +126,71 @@ export const Dashboard: React.FC = () => {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="p-5 bg-white rounded-2xl shadow-sm">
+          <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-gray-600">{t.dashboard.totalBalance}</p>
+                <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.dashboard.totalBalance}</p>
                 <AmountText
                   amount={stats.totalWalletBalance}
-                  className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                  className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
                 />
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">
                   {t.dashboard.activeWallets(stats.activeWallets)}
                 </p>
               </div>
-              <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-                <Wallet className="w-5 h-5 text-indigo-600" />
+              <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center">
+                <Wallet className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               </div>
             </div>
           </Card>
 
-          <Card className="p-5 bg-white rounded-2xl shadow-sm">
+          <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-gray-600">{t.dashboard.totalIncome}</p>
+                <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.dashboard.totalIncome}</p>
                 <AmountText
                   amount={stats.totalIncome}
-                  className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                  className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
                 />
                 <div className="flex items-center gap-1 mt-2">
-                  <ArrowUpRight className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">+12.5%</span>
+                  <ArrowUpRight className="w-3 h-3 text-green-600 dark:text-green-400" />
+                  <span className="text-xs text-green-600 dark:text-green-400">+12.5%</span>
                 </div>
               </div>
-              <div className="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-green-600" />
+              <div className="w-10 h-10 bg-green-50 dark:bg-green-500/10 rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-green-600 dark:text-green-400" />
               </div>
             </div>
           </Card>
 
-          <Card className="p-5 bg-white rounded-2xl shadow-sm">
+          <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-gray-600">{t.dashboard.totalExpenses}</p>
+                <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.dashboard.totalExpenses}</p>
                 <AmountText
                   amount={stats.totalExpense}
-                  className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                  className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
                 />
                 <div className="flex items-center gap-1 mt-2">
-                  <ArrowDownRight className="w-3 h-3 text-red-600" />
-                  <span className="text-xs text-red-600">+8.2%</span>
+                  <ArrowDownRight className="w-3 h-3 text-red-600 dark:text-red-400" />
+                  <span className="text-xs text-red-600 dark:text-red-400">+8.2%</span>
                 </div>
               </div>
-              <div className="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center">
-                <TrendingDown className="w-5 h-5 text-red-600" />
+              <div className="w-10 h-10 bg-red-50 dark:bg-red-500/10 rounded-xl flex items-center justify-center">
+                <TrendingDown className="w-5 h-5 text-red-600 dark:text-red-400" />
               </div>
             </div>
           </Card>
 
-          <Card className="p-5 bg-white rounded-2xl shadow-sm">
+          <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-gray-600">{t.dashboard.savingRate}</p>
-                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">{stats.savingRate}%</p>
-                <p className="text-xs text-gray-500 mt-2">{t.dashboard.ofIncome}</p>
+                <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.dashboard.savingRate}</p>
+                <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1">{stats.savingRate}%</p>
+                <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.dashboard.ofIncome}</p>
               </div>
-              <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
-                <PiggyBank className="w-5 h-5 text-purple-600" />
+              <div className="w-10 h-10 bg-purple-50 dark:bg-purple-500/10 rounded-xl flex items-center justify-center">
+                <PiggyBank className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               </div>
             </div>
           </Card>
@@ -198,9 +198,9 @@ export const Dashboard: React.FC = () => {
 
         {/* Insights */}
         {(highestCategory || budgetWarnings.length > 0) && (
-          <Card className="p-4 sm:p-5 bg-amber-50 border-amber-200 rounded-2xl">
+          <Card className="p-4 sm:p-5 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 rounded-2xl">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+              <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold text-amber-900">{t.dashboard.quickInsights}</h3>
                 <ul className="mt-2 space-y-1 text-sm text-amber-800">
@@ -226,8 +226,8 @@ export const Dashboard: React.FC = () => {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Expense by Category */}
-          <Card className="p-6 bg-white rounded-2xl shadow-sm">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.dashboard.expensesByCategory}</h3>
+          <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.dashboard.expensesByCategory}</h3>
             {pieData.length > 0 ? (
               <ResponsiveContainer width="100%" height={280}>
                 <PieChart>
@@ -249,15 +249,15 @@ export const Dashboard: React.FC = () => {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-64 flex items-center justify-center text-gray-400">
+              <div className="h-64 flex items-center justify-center text-gray-400 dark:text-muted-foreground">
                 {t.dashboard.noExpenseData}
               </div>
             )}
           </Card>
 
           {/* Cashflow Chart */}
-          <Card className="p-6 bg-white rounded-2xl shadow-sm">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.dashboard.cashflow}</h3>
+          <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.dashboard.cashflow}</h3>
             {cashflow.some((d) => d.income > 0 || d.expense > 0) ? (
               <ResponsiveContainer width="100%" height={280}>
                 <LineChart data={cashflow}>
@@ -270,7 +270,7 @@ export const Dashboard: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-64 flex items-center justify-center text-gray-400">
+              <div className="h-64 flex items-center justify-center text-gray-400 dark:text-muted-foreground">
                 {t.dashboard.noTransactionData}
               </div>
             )}
@@ -278,31 +278,31 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Recent Transactions */}
-        <Card className="p-6 bg-white rounded-2xl shadow-sm">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.dashboard.recentTransactions}</h3>
+        <Card className="p-6 bg-white dark:bg-card rounded-2xl shadow-sm">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-foreground mb-4">{t.dashboard.recentTransactions}</h3>
           <div className="space-y-3">
             {recentTransactions.map((transaction) => {
               const isIncome = transaction.type === 'income';
               return (
                 <div
                   key={transaction.id}
-                  className="flex items-center justify-between gap-3 p-3 bg-gray-50 rounded-xl"
+                  className="flex items-center justify-between gap-3 p-3 bg-gray-50 dark:bg-muted/60 rounded-xl"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div
                       className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                        isIncome ? 'bg-green-50' : 'bg-red-50'
+                        isIncome ? 'bg-green-50 dark:bg-green-500/10' : 'bg-red-50 dark:bg-red-500/10'
                       }`}
                     >
                       {isIncome ? (
-                        <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
+                        <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400" />
                       ) : (
-                        <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5 text-red-600" />
+                        <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5 text-red-600 dark:text-red-400" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-gray-900 truncate">{transaction.category}</p>
-                      <p className="text-xs sm:text-sm text-gray-500">
+                      <p className="font-medium text-gray-900 dark:text-foreground truncate">{transaction.category}</p>
+                      <p className="text-xs sm:text-sm text-gray-500 dark:text-muted-foreground">
                         {format(parseISO(transaction.date), 'MMM dd, yyyy')}
                       </p>
                     </div>
@@ -311,14 +311,14 @@ export const Dashboard: React.FC = () => {
                     amount={transaction.amount}
                     prefix={isIncome ? '+' : '-'}
                     className={`font-semibold text-sm sm:text-base ${
-                      isIncome ? 'text-green-600' : 'text-red-600'
+                      isIncome ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                     } whitespace-nowrap`}
                   />
                 </div>
               );
             })}
             {recentTransactions.length === 0 && (
-              <p className="text-center text-gray-400 py-8">{t.dashboard.noTransactions}</p>
+              <p className="text-center text-gray-400 dark:text-muted-foreground py-8">{t.dashboard.noTransactions}</p>
             )}
           </div>
         </Card>

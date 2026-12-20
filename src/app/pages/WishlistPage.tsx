@@ -115,10 +115,10 @@ export const WishlistPage: React.FC = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-700 border-red-200';
-      case 'medium': return 'bg-amber-100 text-amber-700 border-amber-200';
-      case 'low': return 'bg-green-100 text-green-700 border-green-200';
-      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+      case 'high': return 'bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400 border-red-200 dark:border-red-500/30';
+      case 'medium': return 'bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/30';
+      case 'low': return 'bg-green-100 dark:bg-green-500/15 text-green-700 dark:text-green-400 border-green-200 dark:border-green-500/30';
+      default: return 'bg-gray-100 dark:bg-muted text-gray-700 dark:text-foreground border-gray-200 dark:border-border';
     }
   };
 
@@ -130,8 +130,8 @@ export const WishlistPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t.wishlist.title}</h1>
-          <p className="text-gray-500 mt-1">{t.wishlist.subtitle}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-foreground">{t.wishlist.title}</h1>
+          <p className="text-gray-500 dark:text-muted-foreground mt-1">{t.wishlist.subtitle}</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -243,15 +243,15 @@ export const WishlistPage: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.wishlist.totalValue}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.wishlist.totalValue}</p>
               <AmountText
                 amount={totalWishlistValue}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">{t.wishlist.items(wishlist.length)}</p>
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">{t.wishlist.items(wishlist.length)}</p>
             </div>
             <div className="w-10 h-10 bg-pink-50 rounded-xl flex items-center justify-center">
               <Heart className="w-5 h-5 text-pink-600" />
@@ -259,22 +259,22 @@ export const WishlistPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className="p-5 bg-white rounded-2xl shadow-sm">
+        <Card className="p-5 bg-white dark:bg-card rounded-2xl shadow-sm">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t.wishlist.totalSaved}</p>
+              <p className="text-sm text-gray-600 dark:text-muted-foreground">{t.wishlist.totalSaved}</p>
               <AmountText
                 amount={totalSaved}
-                className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 break-words block"
+                className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-foreground mt-1 break-words block"
               />
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-gray-500 dark:text-muted-foreground mt-2">
                 {totalWishlistValue > 0
                   ? t.wishlist.ofGoal(((totalSaved / totalWishlistValue) * 100).toFixed(1))
                   : t.wishlist.ofGoal('0')}
               </p>
             </div>
-            <div className="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-green-600" />
+            <div className="w-10 h-10 bg-green-50 dark:bg-green-500/10 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </Card>
@@ -283,8 +283,8 @@ export const WishlistPage: React.FC = () => {
       {/* Wishlist Items */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {wishlist.length === 0 ? (
-          <Card className="p-8 col-span-full bg-white rounded-2xl shadow-sm">
-            <p className="text-center text-gray-400">{t.wishlist.noItems}</p>
+          <Card className="p-8 col-span-full bg-white dark:bg-card rounded-2xl shadow-sm">
+            <p className="text-center text-gray-400 dark:text-muted-foreground">{t.wishlist.noItems}</p>
           </Card>
         ) : (
           wishlist.map((item) => {
@@ -295,12 +295,12 @@ export const WishlistPage: React.FC = () => {
             const selectedWallet = wallets.find((w) => w.id === selectedWalletId);
 
             return (
-              <Card key={item.id} className="p-4 sm:p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <Card key={item.id} className="p-4 sm:p-5 bg-white dark:bg-card rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="space-y-3 sm:space-y-4">
                   {/* Header */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-base sm:text-lg text-gray-900 truncate">{item.name}</h3>
+                      <h3 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-foreground truncate">{item.name}</h3>
                       <span
                         className={`inline-block px-2 py-1 text-xs rounded-full mt-2 border ${getPriorityColor(item.priority)}`}
                       >
@@ -312,24 +312,24 @@ export const WishlistPage: React.FC = () => {
                   {/* Target & Progress */}
                   <div>
                     <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-600">{t.wishlist.progress}</span>
-                      <span className="font-medium text-gray-900">
+                      <span className="text-gray-600 dark:text-muted-foreground">{t.wishlist.progress}</span>
+                      <span className="font-medium text-gray-900 dark:text-foreground">
                         {progressPercentage.toFixed(1)}%
                       </span>
                     </div>
                     <Progress value={progressPercentage} className="h-2" />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-gray-500 dark:text-muted-foreground mt-1">
                       <AmountText amount={item.currentProgress} />
                       <AmountText amount={item.targetPrice} />
                     </div>
                   </div>
 
                   {/* Remaining */}
-                  <div className="p-3 bg-gray-50 rounded-xl">
-                    <p className="text-xs sm:text-sm text-gray-600">{t.wishlist.remaining}</p>
+                  <div className="p-3 bg-gray-50 dark:bg-muted/60 rounded-xl">
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-muted-foreground">{t.wishlist.remaining}</p>
                     <AmountText
                       amount={remaining}
-                      className="text-base sm:text-lg font-bold text-gray-900"
+                      className="text-base sm:text-lg font-bold text-gray-900 dark:text-foreground"
                     />
                   </div>
 
@@ -359,9 +359,9 @@ export const WishlistPage: React.FC = () => {
                         </SelectContent>
                       </Select>
                       {selectedWallet && (
-                        <p className="text-xs text-gray-500 flex items-center gap-1">
+                        <p className="text-xs text-gray-500 dark:text-muted-foreground flex items-center gap-1">
                           {t.wishlist.fundFrom} {WALLET_EMOJI[selectedWallet.walletType]} {selectedWallet.name} · {t.wishlist.balanceLabel}:{' '}
-                          <AmountText amount={selectedWallet.currentBalance} className="font-medium text-gray-700" />
+                          <AmountText amount={selectedWallet.currentBalance} className="font-medium text-gray-700 dark:text-foreground" />
                         </p>
                       )}
                       <div className="flex gap-2">
@@ -394,7 +394,7 @@ export const WishlistPage: React.FC = () => {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 rounded-xl border-green-200 text-green-700 hover:bg-green-50"
+                      className="flex-1 rounded-xl border-green-200 dark:border-green-500/30 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-500/10"
                       onClick={() => handleComplete(item.id)}
                     >
                       <Check className="w-4 h-4 mr-1" />
@@ -403,7 +403,7 @@ export const WishlistPage: React.FC = () => {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 rounded-xl border-red-200 text-red-600 hover:bg-red-50"
+                      className="flex-1 rounded-xl border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
                       onClick={() => handleCancel(item.id)}
                     >
                       <Ban className="w-4 h-4 mr-1" />

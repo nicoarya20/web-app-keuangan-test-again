@@ -15,8 +15,8 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({ isOpen, onDismiss 
       <DialogContent className="rounded-2xl max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-100 rounded-xl flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-indigo-600" />
+            <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-500/15 rounded-xl flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             </div>
             <DialogTitle className="text-lg">Yang Baru di Aplikasi</DialogTitle>
           </div>
@@ -29,17 +29,17 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({ isOpen, onDismiss 
                 <span className="text-xs font-semibold px-2 py-0.5 bg-indigo-600 text-white rounded-full">
                   v{entry.version}
                 </span>
-                <span className="text-xs text-gray-400">{entry.date}</span>
+                <span className="text-xs text-gray-400 dark:text-muted-foreground">{entry.date}</span>
                 {i === 0 && (
-                  <span className="text-xs font-medium px-2 py-0.5 bg-green-100 text-green-700 rounded-full">
+                  <span className="text-xs font-medium px-2 py-0.5 bg-green-100 dark:bg-green-500/15 text-green-700 dark:text-green-400 rounded-full">
                     Terbaru
                   </span>
                 )}
               </div>
               <ul className="space-y-1.5">
                 {entry.features.map((feature, j) => (
-                  <li key={j} className="flex items-start gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                  <li key={j} className="flex items-start gap-2 text-sm text-gray-700 dark:text-foreground">
+                    <CheckCircle2 className="w-4 h-4 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
                     {feature}
                   </li>
                 ))}
