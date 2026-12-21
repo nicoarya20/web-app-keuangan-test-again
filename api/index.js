@@ -28026,8 +28026,17 @@ __export(db_exports, {
 });
 import dns from "node:dns/promises";
 import net from "node:net";
+function normalizeConnectionString(raw2) {
+  if (!raw2) return raw2;
+  let v = raw2.trim();
+  v = v.replace(/^(?:DATABASE_URL|MIGRATE_URL)\s*=\s*/, "");
+  if (v.startsWith('"') && v.endsWith('"') || v.startsWith("'") && v.endsWith("'")) {
+    v = v.slice(1, -1).trim();
+  }
+  return v;
+}
 async function resolvePoolConfig() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = normalizeConnectionString(process.env.DATABASE_URL);
   const base = {
     connectionString,
     max: 1,
