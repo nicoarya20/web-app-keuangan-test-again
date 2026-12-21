@@ -54140,7 +54140,20 @@ var auth = betterAuth({
   ],
   database: db,
   // pg.Pool — same connection pool as app routes, no Prisma binary needed
+  // Tabel aplikasi memakai nama jamak (users/sessions/accounts) — mapping ini
+  // wajib ada, default Better Auth memakai nama tunggal (user/session/account)
+  // yang tidak ada di database sehingga get-session gagal "relation ... does not exist".
+  user: {
+    modelName: "users"
+  },
+  account: {
+    modelName: "accounts"
+  },
+  verification: {
+    modelName: "verification"
+  },
   session: {
+    modelName: "sessions",
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
     cookieCache: {
