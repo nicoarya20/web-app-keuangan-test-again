@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Development
 ```bash
-npm install          # Install frontend dependencies (also runs prisma generate)
+npm install          # Install frontend dependencies
 npm run dev          # Start both frontend (port 5173) and backend (port 3000) concurrently
 
 # Frontend only
@@ -20,10 +20,8 @@ npm run build        # Vite production build
 npm run backend:dev  # Start Hono server with hot reload
 
 # Database
-npm run backend:db:push      # Push Prisma schema changes to Supabase
-npm run backend:db:generate  # Regenerate Prisma client after schema changes
-npm run backend:db:studio    # Open Prisma Studio GUI
-npm run backend:db:migrate   # Run Prisma migrations
+npm run backend:db:migrate   # Apply pending SQL migrations (backend/sql/NNNN_*.sql) to Neon
+npm run backend:db:push      # Alias of backend:db:migrate
 ```
 
 ### Backend (from backend/)
@@ -45,7 +43,7 @@ cd backend && npm install  # install pg + @types/pg di backend (untuk dev server
 ### Repo Layout
 ```
 src/           ← React SPA (Vite + TypeScript)
-backend/       ← Hono API server (Node.js + Prisma)
+backend/       ← Hono API server (Node.js + pg, SQL migrations in backend/sql/)
 api/           ← Vercel serverless function entry point
 MIND/          ← Planning docs (PLAN/, TASKS/, SUMMARY/)
 ```
@@ -61,7 +59,7 @@ MIND/          ← Planning docs (PLAN/, TASKS/, SUMMARY/)
 ### Backend (`backend/src/`)
 - Entry: `index.ts` — mounts CORS, logger, error handler, and 9 route modules
 - Routes: per-feature modules in `backend/src/routes/` (user, income, expense, wallet, saving, wishlist, budget, dashboard, auth)
-- DB: singleton Prisma client in `backend/src/lib/prisma.ts`
+- DB: singleton `pg.Pool` in `backend/src/lib/db.ts`
 - Error mapping: `backend/src/middleware/errorHandler.ts`
 
 ### Database Layer
@@ -70,10 +68,10 @@ Semua route aplikasi (income, expense, wallet, dll) pakai **raw SQL via `pg`** (
 
 - **`lib/db.ts`** — `pg.Pool` singleton dengan BIGINT type parser. Satu-satunya cara akses DB di semua routes.
 - **Pattern query**: `db.query('SELECT ... WHERE "userId" = $1', [user.id])` — parameterized, tidak ada string interpolation.
-- **Kolom camelCase**: Kolom PostgreSQL warisan dari Prisma pakai camelCase (`"userId"`, `"createdAt"`, dll) — harus di-quote di SQL.
+- **Kolom camelCase**: Kolom PostgreSQL pakai camelCase (`"userId"`, `"createdAt"`, dll) — harus di-quote di SQL.
 - **Atomic transactions** (wallet): pakai `client = await db.connect()` → `BEGIN/FOR UPDATE/COMMIT/ROLLBACK` → `client.release()` di `finally`. Jangan pakai `db.query()` langsung untuk operasi multi-tabel.
-- **ID generation**: `randomUUID()` dari `'crypto'` (bukan Prisma `cuid()`).
-- **Better Auth** adalah satu-satunya yang masih pakai `prismaAdapter` — jangan ubah `lib/auth.ts`.
+- **ID generation**: `randomUUID()` dari `'crypto'`.
+- **Better Auth** memakai `pg.Pool` yang sama (`lib/auth.ts`: `database: db`) — jangan ubah tanpa memahami perilaku session-nya.
 
 ### Vite Proxy (Dev)
 
@@ -94,7 +92,7 @@ All API types and fetch functions are co-located here. The `api` object has name
 Better Auth handles auth. Backend routes are at `/api/auth/*`. The auth client (`src/lib/auth.ts`) exports `signIn`, `signUp`, `signOut`, `useSession`. `credentials: 'include'` is set on all API requests for cookie-based auth.
 
 ### Database Schema
-`backend/prisma/schema.prisma` is the source of truth. 8 models: `User`, `Session`, `Account`, `Income`, `Expense`, `Wishlist`, `Saving`, `Wallet`, `WalletTransaction`, `Budget`. All monetary `amount` fields are `Int` (whole Rupiah). After any schema change, run `npm run backend:db:generate` (and usually `npm run backend:db:push`).
+Numbered SQL migrations in `backend/sql/` (`NNNN_name.sql`) are the source of truth, applied by `scripts/db-migrate.mjs` (tracker table `_migrations`; uses `MIGRATE_URL` unpooled, falling back to `DATABASE_URL`). Tables: `users`, `sessions`, `accounts`, `verification`, `incomes`, `expenses`, `wishlists`, `savings`, `wallets`, `wallet_transactions`, `budgets`, `notifications`. All monetary `amount` fields are `Int` (whole Rupiah). Never edit an applied migration file — add a new numbered file and run `npm run backend:db:migrate`. (Legacy Supabase-specific `backend/sql/notifications.sql` is reference-only and ignored by the migrator.)
 
 ### Styling
 - Tailwind CSS v4 via `@tailwindcss/vite` plugin — no `tailwind.config.js`
