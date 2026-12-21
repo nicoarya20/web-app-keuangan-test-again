@@ -24574,7 +24574,7 @@ See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode de
 var require_connection_parameters = __commonJS({
   "node_modules/pg/lib/connection-parameters.js"(exports, module) {
     "use strict";
-    var dns = __require("dns");
+    var dns2 = __require("dns");
     var defaults2 = require_defaults();
     var parse4 = require_pg_connection_string().parse;
     var val = function(key, config4, envVar) {
@@ -24710,7 +24710,7 @@ var require_connection_parameters = __commonJS({
         if (this.client_encoding) {
           params.push("client_encoding=" + quoteParamValue(this.client_encoding));
         }
-        dns.lookup(this.host, function(err, address) {
+        dns2.lookup(this.host, function(err, address) {
           if (err) return cb(err, null);
           params.push("hostaddr=" + quoteParamValue(address));
           return cb(null, params.join(" "));
@@ -25920,8 +25920,8 @@ var require_stream = __commonJS({
     };
     function getNodejsStreamFuncs() {
       function getStream2(ssl) {
-        const net = __require("net");
-        return new net.Socket();
+        const net2 = __require("net");
+        return new net2.Socket();
       }
       function getSecureStream2(options) {
         const tls = __require("tls");
@@ -26058,8 +26058,8 @@ var require_connection = __commonJS({
         if (self.sslNegotiation === "direct") {
           options.ALPNProtocols = ["postgresql"];
         }
-        const net = __require("net");
-        if (net.isIP && net.isIP(host) === 0) {
+        const net2 = __require("net");
+        if (net2.isIP && net2.isIP(host) === 0) {
           options.servername = host;
         }
         try {
@@ -28024,21 +28024,53 @@ var db_exports = {};
 __export(db_exports, {
   db: () => db
 });
+import dns from "node:dns/promises";
+import net from "node:net";
+async function resolvePoolConfig() {
+  const connectionString = process.env.DATABASE_URL;
+  const base = {
+    connectionString,
+    max: 1,
+    connectionTimeoutMillis: 5e3,
+    // fail fast if DB unreachable, don't hang forever
+    idleTimeoutMillis: 1e4
+  };
+  if (!connectionString) return base;
+  let url;
+  try {
+    url = new URL(connectionString);
+  } catch {
+    return base;
+  }
+  const hostname = url.hostname;
+  if (!hostname || hostname === "localhost" || net.isIP(hostname)) return base;
+  try {
+    const [ipv43] = await dns.resolve4(hostname);
+    if (!ipv43) return base;
+    const sslmode = url.searchParams.get("sslmode");
+    return {
+      ...base,
+      connectionString: void 0,
+      host: ipv43,
+      port: url.port ? Number(url.port) : 5432,
+      user: decodeURIComponent(url.username),
+      password: decodeURIComponent(url.password),
+      database: decodeURIComponent(url.pathname.replace(/^\//, "")),
+      ...sslmode && sslmode !== "disable" ? { ssl: { servername: hostname } } : {}
+    };
+  } catch {
+    return base;
+  }
+}
 var Pool2, types2, globalForDb, db;
 var init_db = __esm({
-  "src/server/lib/db.ts"() {
+  async "src/server/lib/db.ts"() {
     "use strict";
     init_esm2();
     ({ Pool: Pool2, types: types2 } = esm_default);
     types2.setTypeParser(20, (val) => parseInt(val, 10));
     globalForDb = globalThis;
-    db = globalForDb._db ?? new Pool2({
-      connectionString: process.env.DATABASE_URL,
-      max: 1,
-      connectionTimeoutMillis: 5e3,
-      // fail fast if DB unreachable, don't hang forever
-      idleTimeoutMillis: 1e4
-    });
+    db = globalForDb._db ?? new Pool2(await resolvePoolConfig());
     if (process.env.NODE_ENV !== "production") globalForDb._db = db;
   }
 });
@@ -42259,13 +42291,13 @@ function parseCIDR(value) {
     prefix
   } : null;
 }
-function matchesCIDR(ipBytes, net) {
-  if (ipBytes.length !== net.bytes.length) return false;
-  let bitsRemaining = net.prefix;
+function matchesCIDR(ipBytes, net2) {
+  if (ipBytes.length !== net2.bytes.length) return false;
+  let bitsRemaining = net2.prefix;
   for (let i = 0; i < ipBytes.length && bitsRemaining > 0; i++) {
     const take = bitsRemaining >= 8 ? 8 : bitsRemaining;
     const mask = take === 8 ? 255 : 255 << 8 - take & 255;
-    if (((ipBytes[i] ?? 0) & mask) !== ((net.bytes[i] ?? 0) & mask)) return false;
+    if (((ipBytes[i] ?? 0) & mask) !== ((net2.bytes[i] ?? 0) & mask)) return false;
     bitsRemaining -= 8;
   }
   return true;
@@ -54094,7 +54126,7 @@ init_id();
 init_json();
 
 // src/server/lib/auth.ts
-init_db();
+await init_db();
 var auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: (process.env.BETTER_AUTH_URL || "https://web-app-keuanganku.vercel.app") + "/api/auth",
@@ -54108,7 +54140,20 @@ var auth = betterAuth({
   ],
   database: db,
   // pg.Pool — same connection pool as app routes, no Prisma binary needed
+  // Tabel aplikasi memakai nama jamak (users/sessions/accounts) — mapping ini
+  // wajib ada, default Better Auth memakai nama tunggal (user/session/account)
+  // yang tidak ada di database sehingga get-session gagal "relation ... does not exist".
+  user: {
+    modelName: "users"
+  },
+  account: {
+    modelName: "accounts"
+  },
+  verification: {
+    modelName: "verification"
+  },
   session: {
+    modelName: "sessions",
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
     cookieCache: {
@@ -54200,7 +54245,7 @@ router2.get("/me", authMiddleware, async (c) => {
 var auth_default = router2;
 
 // src/server/routes/user.ts
-init_db();
+await init_db();
 import { randomUUID } from "crypto";
 var router3 = new Hono2();
 router3.get("/email/:email", async (c) => {
@@ -54267,11 +54312,11 @@ router3.delete("/:id", async (c) => {
 var user_default = router3;
 
 // src/server/routes/income.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID3 } from "crypto";
 
 // src/server/lib/idempotency.ts
-init_db();
+await init_db();
 var ensured = null;
 function ensureTable() {
   if (!ensured) {
@@ -54317,7 +54362,7 @@ async function withIdempotency(c, userId, fn) {
 }
 
 // src/server/lib/notifications.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID2 } from "crypto";
 var ensured2 = null;
 function ensureTable2() {
@@ -54526,7 +54571,7 @@ router4.delete("/:id", async (c) => {
 var income_default = router4;
 
 // src/server/routes/expense.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID4 } from "crypto";
 var router5 = new Hono2();
 router5.use("*", authMiddleware);
@@ -54698,7 +54743,7 @@ router5.delete("/:id", async (c) => {
 var expense_default = router5;
 
 // src/server/routes/wallet.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID5 } from "crypto";
 var router6 = new Hono2();
 router6.use("*", authMiddleware);
@@ -54942,7 +54987,7 @@ router6.delete("/transactions/:id", async (c) => {
 var wallet_default = router6;
 
 // src/server/routes/saving.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID6 } from "crypto";
 var router7 = new Hono2();
 router7.use("*", authMiddleware);
@@ -55017,7 +55062,7 @@ router7.delete("/:id", async (c) => {
 var saving_default = router7;
 
 // src/server/routes/wishlist.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID7 } from "crypto";
 var router8 = new Hono2();
 router8.use("*", authMiddleware);
@@ -55261,7 +55306,7 @@ router8.delete("/:id", async (c) => {
 var wishlist_default = router8;
 
 // src/server/routes/budget.ts
-init_db();
+await init_db();
 import { randomUUID as randomUUID8 } from "crypto";
 var router9 = new Hono2();
 router9.use("*", authMiddleware);
@@ -55331,7 +55376,7 @@ router9.delete("/:id", async (c) => {
 var budget_default = router9;
 
 // src/server/routes/dashboard.ts
-init_db();
+await init_db();
 var router10 = new Hono2();
 router10.use("*", authMiddleware);
 router10.get("/", async (c) => {
@@ -55424,7 +55469,7 @@ router10.get("/cashflow", async (c) => {
 var dashboard_default = router10;
 
 // src/server/routes/notifications.ts
-init_db();
+await init_db();
 var router11 = new Hono2();
 router11.use("*", authMiddleware);
 router11.get("/", async (c) => {
@@ -55479,7 +55524,7 @@ router11.get("/token", async (c) => {
 var notifications_default = router11;
 
 // src/server/routes/telegram.ts
-init_db();
+await init_db();
 var router12 = new Hono2();
 var BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 var CRON_SECRET = process.env.CRON_SECRET;
@@ -55545,7 +55590,7 @@ async function sendMessage(chatId, text) {
 var telegram_default = router12;
 
 // src/server/routes/cron.ts
-init_db();
+await init_db();
 var router13 = new Hono2();
 var BOT_TOKEN2 = process.env.TELEGRAM_BOT_TOKEN;
 var CRON_SECRET2 = process.env.CRON_SECRET;
@@ -55631,7 +55676,7 @@ app.use("*", errorHandler2);
 app.get("/", (c) => c.json({ message: "\u{1F680} Backend Web-App Keuangan", version: "2.0.0" }));
 app.get("/api/health", async (c) => {
   try {
-    const { db: db2 } = await Promise.resolve().then(() => (init_db(), db_exports));
+    const { db: db2 } = await init_db().then(() => db_exports);
     const result = await db2.query("SELECT NOW() as time");
     return c.json({ ok: true, db: "connected", time: result.rows[0].time });
   } catch (err) {

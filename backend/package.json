@@ -6,15 +6,12 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "db:push": "prisma db push",
-    "db:migrate": "prisma migrate dev",
-    "db:studio": "prisma studio",
-    "db:generate": "prisma generate"
+    "db:push": "node ../scripts/db-migrate.mjs",
+    "db:migrate": "node ../scripts/db-migrate.mjs"
   },
   "dependencies": {
     "@better-auth/core": "^1.6.2",
     "@hono/node-server": "^1.19.13",
-    "@prisma/client": "^6.19.3",
     "better-auth": "^1.6.2",
     "hono": "^4.12.12",
     "jose": "^6.2.4",
@@ -23,7 +20,6 @@
   "devDependencies": {
     "@types/node": "^25.6.0",
     "@types/pg": "^8.11.11",
-    "prisma": "^6.19.3",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2"
   }
