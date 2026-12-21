@@ -27,7 +27,20 @@ const sqlDir = path.join(rootDir, 'backend', 'sql');
 
 dotenv.config({ path: path.join(rootDir, '.env') });
 
-const connectionString = process.env.MIGRATE_URL || process.env.DATABASE_URL;
+// Nilai env kadang ter-paste dengan tanda kutip/prefix dari snippet Neon
+// (DATABASE_URL="postgresql://...") — tanpa sanitasi ini pg mengurai host
+// secara keliru menjadi "base" (ENOTFOUND getaddrinfo).
+function normalizeConnectionString(raw) {
+  if (!raw) return raw;
+  let v = String(raw).trim();
+  v = v.replace(/^(?:DATABASE_URL|MIGRATE_URL)\s*=\s*/, '');
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    v = v.slice(1, -1).trim();
+  }
+  return v;
+}
+
+const connectionString = normalizeConnectionString(process.env.MIGRATE_URL || process.env.DATABASE_URL);
 if (!connectionString) {
   console.error('DATABASE_URL / MIGRATE_URL is not set (checked project-root .env)');
   process.exit(1);

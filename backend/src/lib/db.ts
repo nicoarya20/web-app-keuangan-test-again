@@ -11,8 +11,21 @@ types.setTypeParser(20, (val: string) => parseInt(val, 10))
 // Paksa jalur IPv4: resolve hostname ke A record, konek ke IP dengan SNI
 // hostname asli agar sertifikat TLS tetap terverifikasi. Fallback ke
 // connectionString apa adanya bila resolusi tidak tersedia.
+// Nilai env di dashboard (mis. Vercel) kadang ter-paste lengkap dengan tanda
+// kutip/prefix dari snippet Neon (DATABASE_URL="postgresql://..."). Tanpa
+// sanitasi ini pg mengurai host secara keliru menjadi "base" (ENOTFOUND).
+function normalizeConnectionString(raw?: string): string | undefined {
+  if (!raw) return raw
+  let v = raw.trim()
+  v = v.replace(/^(?:DATABASE_URL|MIGRATE_URL)\s*=\s*/, '')
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    v = v.slice(1, -1).trim()
+  }
+  return v
+}
+
 async function resolvePoolConfig(): Promise<pg.PoolConfig> {
-  const connectionString = process.env.DATABASE_URL
+  const connectionString = normalizeConnectionString(process.env.DATABASE_URL)
   const base: pg.PoolConfig = { connectionString }
   if (!connectionString) return base
 
