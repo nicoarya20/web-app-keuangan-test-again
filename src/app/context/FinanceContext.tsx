@@ -517,7 +517,7 @@ export const FinanceProvider: React.FC<AuthProviderProps> = ({ children, session
       await api.walletTx.delete(txId)
       // Refresh wallets to get updated balances
       if (!userId) return
-      const walletsRes = await api.wallet.list(userId)
+      const walletsRes = await api.wallet.list()
       setWallets(walletsRes.map(mapWallet))
     },
     [userId]
@@ -532,7 +532,7 @@ export const FinanceProvider: React.FC<AuthProviderProps> = ({ children, session
         if (!isDuplicateError(e)) throw e
       }
       if (!userId) return
-      const walletsRes = await api.wallet.list(userId)
+      const walletsRes = await api.wallet.list()
       setWallets(walletsRes.map(mapWallet))
     },
     [userId]

@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Single-file binary dari `bun run build:binary` (nama dari package.json)
+/my-make-file
 .DS_Store
 *.env
 *.local

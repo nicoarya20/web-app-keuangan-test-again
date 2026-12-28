@@ -7,12 +7,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "allowJs": true,
+    "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "types": ["node"],
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": ["api/**/*", "backend/**/*", "src/**/*"],
+  "include": ["api/**/*", "backend/**/*", "src/**/*", "server/**/*", "scripts/**/*.ts", "types/**/*"],
   "exclude": ["node_modules"]
 }

@@ -80,7 +80,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const request = new Request(url, {
     method: req.method ?? 'GET',
     headers,
-    body: rawBody?.length ? rawBody : undefined,
+    body: rawBody?.length ? new Uint8Array(rawBody) : undefined,
   })
 
   const response = await app.fetch(request)

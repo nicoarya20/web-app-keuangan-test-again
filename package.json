@@ -7,6 +7,10 @@
     "dev": "concurrently \"vite\" \"tsx watch backend/src/index.ts\"",
     "build": "vite build",
     "build:api": "esbuild api/_source.ts --bundle --platform=node --target=node20 --format=esm --outfile=api/index.js --external:pg-native --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "build:binary": "vite build && bun scripts/build-binary.ts",
+    "build:binary:all": "vite build && bun scripts/build-binary.ts --all",
+    "smoke:binary": "bun run build:binary && bun scripts/smoke-server.ts",
+    "typecheck": "tsc --noEmit",
     "backend:dev": "tsx watch backend/src/index.ts",
     "backend:db:push": "node scripts/db-migrate.mjs",
     "backend:db:migrate": "node scripts/db-migrate.mjs"

@@ -26,7 +26,7 @@ function timeAgo(dateStr: string, t: ReturnType<typeof useT>): string {
 }
 
 function notifLabel(n: Notification, t: ReturnType<typeof useT>): string {
-  const map = t.notifications as Record<string, Record<string, string>>
+  const map = t.notifications as unknown as Record<string, Record<string, string>>
   const entityMap = map[n.entity]
   const label = entityMap?.[n.action] ?? `${n.entity} ${n.action}`
 
