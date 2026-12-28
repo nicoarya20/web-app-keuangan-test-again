@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "@figma/my-make-file",
+      "name": "web-app-keuanganku",
       "dependencies": {
         "@better-auth/core": "^1.6.5",
         "@emotion/react": "11.14.0",
